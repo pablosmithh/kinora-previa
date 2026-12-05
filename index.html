@@ -231,6 +231,7 @@ h2{font-weight:400;font-size:clamp(33px,4.2vw,60px);line-height:1.04;letter-spac
 .carr-trilho::-webkit-scrollbar{display:none}
 .carr-trilho:focus-visible{outline-offset:-2px}
 .carr-trilho.arrasta{cursor:grabbing;scroll-snap-type:none}
+.carr-trilho.anda{scroll-snap-type:none}
 .carr-trilho.arrasta>*{pointer-events:none}
 .carr-pe{display:flex;align-items:center;gap:14px;padding-right:var(--pad);margin-top:2px}
 .carr-n{font-family:Mono;font-size:13.5px;letter-spacing:.14em;color:#a6a8ae;min-width:74px}
@@ -1003,6 +1004,10 @@ const mouse=matchMedia("(hover:hover) and (pointer:fine)").matches;
 const poupa=!!(navigator.connection&&navigator.connection.saveData);
 const $=(s,c=d)=>c.querySelector(s),$$=(s,c=d)=>[...c.querySelectorAll(s)];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+/* carrossel de sites: uma cópia dos cartões no fim, para passar sozinho sem fim */
+const trSites=$("#sites .carr-trilho");
+if(trSites&&!reduz){const orig=[...trSites.children];trSites.dataset.n=orig.length;
+ orig.forEach(c=>{const k=c.cloneNode(true);k.classList.add("copia");k.setAttribute("aria-hidden","true");k.tabIndex=-1;trSites.appendChild(k);});}
 const dorme=ms=>new Promise(r=>setTimeout(r,ms));
 let vw=innerWidth,vh=innerHeight;
 
@@ -1309,12 +1314,17 @@ if(mouse&&!reduz)$$(".c,.fone:not(.vaga),.cs").forEach(el=>inclinar(el,el.classL
 
 /* ---------- carrosséis de "O que fazemos": arrastar, setas, contador e o fio de luz ---------- */
 $$(".carr").forEach(cr=>{
- const tr=$(".carr-trilho",cr),itens=[...tr.children],nEl=$(".carr-n b",cr),barra=$(".carr-barra i",cr),ant=$(".carr-ant",cr),prox=$(".carr-prox",cr);
+ const tr=$(".carr-trilho",cr),itens=[...tr.children].filter(x=>!x.classList.contains("copia")),nEl=$(".carr-n b",cr),barra=$(".carr-barra i",cr),ant=$(".carr-ant",cr),prox=$(".carr-prox",cr);
  const passo=()=>itens[1]?itens[1].offsetLeft-itens[0].offsetLeft:(itens[0]?itens[0].offsetWidth:300);
  const suave=reduz?"auto":"smooth";
+ const volta=!!tr.dataset.n,copia1=volta?$(".copia",tr):null;
+ const metade=()=>copia1.offsetLeft-itens[0].offsetLeft;
  let pend=false;
  function atualiza(){
-  pend=false;const max=tr.scrollWidth-tr.clientWidth,fim=tr.scrollLeft>=max-4;
+  pend=false;
+  if(volta){const m=metade(),s=((tr.scrollLeft%m)+m)%m,i=Math.round(s/passo())%itens.length;
+   if(nEl)nEl.textContent=String(i+1).padStart(2,"0");if(barra)barra.style.setProperty("--p",(s/m).toFixed(4));return;}
+  const max=tr.scrollWidth-tr.clientWidth,fim=tr.scrollLeft>=max-4;
   cr.classList.toggle("cabe",max<=4);
   const i=fim?itens.length-1:Math.min(itens.length-1,Math.round(tr.scrollLeft/passo()));
   if(nEl)nEl.textContent=String(i+1).padStart(2,"0");
@@ -1323,8 +1333,30 @@ $$(".carr").forEach(cr=>{
  }
  const pede=()=>{if(!pend){pend=true;requestAnimationFrame(atualiza);}};
  tr.addEventListener("scroll",pede,{passive:true});addEventListener("resize",pede);addEventListener("load",pede);
- if(ant)ant.addEventListener("click",()=>tr.scrollBy({left:-passo(),behavior:suave}));
- if(prox)prox.addEventListener("click",()=>tr.scrollBy({left:passo(),behavior:suave}));
+ /* sites: volta sem fim (perto das pontas, pula uma volta inteira sem mexer na imagem) */
+ const ajeita=dir=>{if(!volta)return;const m=metade();
+  if(dir<0&&tr.scrollLeft<passo()+4)tr.scrollLeft+=m;
+  else if(dir>0&&tr.scrollLeft>=m)tr.scrollLeft-=m;};
+ let mexeu=-1e9;const toque=()=>{mexeu=performance.now();};
+ if(ant)ant.addEventListener("click",()=>{toque();ajeita(-1);tr.scrollBy({left:-passo(),behavior:suave});});
+ if(prox)prox.addEventListener("click",()=>{toque();ajeita(1);tr.scrollBy({left:passo(),behavior:suave});});
+ if(volta){
+  /* passa sozinho como a vitrine do topo: para com o mouse em cima e volta 2,5 s depois de arrastar ou tocar */
+  tr.classList.add("anda");let em=false,vis=false,v=0,pos=tr.scrollLeft,ult=0;const base=vw<=600?26:34;
+  tr.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")em=true;});
+  tr.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")em=false;});
+  ["pointerdown","touchstart","wheel","keydown"].forEach(t=>tr.addEventListener(t,toque,{passive:true}));
+  new IntersectionObserver(es=>{vis=es[0].isIntersecting;},{threshold:.15}).observe(tr);
+  const anda=agora=>{requestAnimationFrame(anda);const dt=Math.min(.05,(agora-(ult||agora))/1000);ult=agora;
+   if(!vis||d.hidden)return;
+   if(Math.abs(tr.scrollLeft-pos)>2){pos=tr.scrollLeft;toque();}
+   if(agora-mexeu<2500||tr.classList.contains("arrasta")){v=0;return;}
+   const livre=!em&&!pausado;
+   v+=((livre?base:0)-v)*Math.min(1,dt*2.5);
+   if(v<.5)return;
+   pos+=v*dt;const m=metade();if(pos>=m)pos-=m;tr.scrollLeft=pos;};
+  requestAnimationFrame(anda);
+ }
  /* com o mouse dá para arrastar; no toque a rolagem nativa já desliza e encaixa */
  let arr=null,moveu=false,tmSolta;
  tr.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button!==0||cr.classList.contains("cabe"))return;arr={x:e.clientX,s:tr.scrollLeft,id:e.pointerId};moveu=false;});
