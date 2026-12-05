@@ -1,373 +1,1319 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="sem-js">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kinora · Estúdio de sites, apps, filmes, motion, 3D e IA</title>
-<meta name="description" content="A Kinora é um estúdio digital: sites, aplicativos, filmes publicitários, motion design, CGI e automações com inteligência artificial, feitos sob medida para a sua marca.">
-<!-- rascunho: tirar o noindex quando o senhor publicar -->
 <meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kinora · Sites com cara de comercial, filmes, motion e 3D</title>
+<meta name="description" content="Estúdio digital: sites com cara de comercial, vídeos UGC, comerciais, motion, 3D, aplicativos e assistentes virtuais para empresas. Você vê uma prévia grátis antes de decidir.">
 <meta name="theme-color" content="#050506">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Kinora · Estúdio digital">
-<meta property="og:description" content="Sites, aplicativos, filmes publicitários, motion design, CGI e automações com IA, feitos sob medida.">
-<meta property="og:image" content="https://pablosmithh.github.io/kinora-previa/img/og-v3.jpg">
+<meta property="og:site_name" content="Kinora">
+<meta property="og:title" content="Kinora · Sites com cara de comercial">
+<meta property="og:description" content="Sites, filmes, motion, 3D, aplicativos e assistentes virtuais no mesmo estúdio. Prévia grátis antes de decidir.">
 <link rel="preload" href="fontes/zalando-sans-expanded-variavel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fontes/host-grotesk-variavel.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css">
-<script>(function(d){d.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('rm');setTimeout(function(){if(!window.KinoraSite)d.classList.add('rm')},5000)})(document.documentElement)</script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"Kinora","email":"hello@kinorastudio.ch","telephone":"+41 76 244 37 76",
- "description":"Estúdio digital de sites, aplicativos, filmes publicitários, motion design, CGI e automações com inteligência artificial.",
- "knowsAbout":["Web Design & Development","Apps & Digital Solutions","Cinematic Films & Advertising","Motion Design","CGI & 3D Production","AI & Automation"]}
-</script>
-<script type="application/json" id="kinora-teste">[
- {"nome":"o nome KINORA termina a entrada assentado","passos":[{"esperar":3200},{"texto":["#topo-estado","pronto"]},{"visivel":".cena-nome"}]},
- {"nome":"a vitrine avança pela seta","passos":[{"rolar":"#vitrine"},{"esperar":1200},{"clicar":"#vit-prox"},{"esperar":1100},{"texto":["#vit-n","02"]},{"texto":["#vit-nicho","Ateliê de moda"]}]},
- {"nome":"a régua leva ao modelo 7","passos":[{"rolar":"#vitrine"},{"esperar":900},{"clicar":".vit-regua button[data-ir='6']"},{"esperar":1100},{"texto":["#vit-n","07"]},{"texto":["#vit-nicho","Chocolataria"]}]},
- {"nome":"pausar a vitrine troca o botão","passos":[{"rolar":"#vitrine"},{"esperar":900},{"clicar":"#vit-pausa"},{"esperar":300},{"texto":["#vit-pausa","Tocar"]},{"clicar":"#vit-pausa"},{"esperar":300},{"texto":["#vit-pausa","Pausar"]}]},
- {"nome":"o vídeo do modelo ativo carrega quando aparece","passos":[{"rolar":"#vitrine"},{"esperar":2500},{"texto":["#vit-estado","video"]}]},
- {"nome":"serviço do ofício chega marcado no formulário","passos":[{"rolar":"#of2"},{"esperar":900},{"clicar":"#of2 .of-cta"},{"esperar":1700},{"texto":["#f-resumo","Apps"]}]},
- {"nome":"formulário vazio mostra os erros","passos":[{"rolar":"#contato"},{"esperar":600},{"clicar":"#form-enviar"},{"esperar":300},{"visivel":"#erro-nome"},{"visivel":"#erro-msg"}]},
- {"nome":"formulário completo mostra sucesso por e-mail","passos":[{"rolar":"#contato"},{"clicar":"label[for='c-email']"},{"texto":["#form-enviar","e-mail"]},{"preencher":["#f-nome","Ana Souza"]},{"preencher":["#f-msg","Quero um site novo para a minha loja de cerâmica."]},{"clicar":"#form-enviar"},{"esperar":400},{"visivel":"#form-ok"}]}
-]</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Kinora","description":"Estúdio digital: sites, filmes, motion, 3D, aplicativos e assistentes virtuais para empresas.","email":"hello@kinorastudio.ch","telephone":"+41 76 244 37 76"}</script>
+<style>
+@font-face{font-family:Zal;src:url(fontes/zalando-sans-expanded-variavel.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Host;src:url(fontes/host-grotesk-variavel.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Mono;src:url(fontes/geist-mono-variavel.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#050506;--tx:#ecedef;--cz:#7c7f87;--cz2:#8e9198;--l1:#15161a;--l2:#1d1e22;--bd:#2a2b30;--pad:56px;
+ --out:cubic-bezier(.16,1,.3,1);--seno:cubic-bezier(.5,0,.5,1);--quad:cubic-bezier(.45,0,.55,1);--volta:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:hidden;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+body{background:var(--bg);color:var(--tx);font-family:Host,system-ui,sans-serif;-webkit-font-smoothing:antialiased;font-size:17px;line-height:1.5;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit}
+img,video,svg{display:block}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pular{position:fixed;left:12px;top:-80px;z-index:60;background:#fff;color:#000;padding:10px 18px;border-radius:99px;font-size:15px}
+.pular:focus{top:12px}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* ---------- navegação ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:30px var(--pad);border-bottom:1px solid transparent;transition:padding .6s var(--out),background-color .5s,border-color .5s}
+.nav.rolou{padding-top:14px;padding-bottom:14px;background:rgba(5,5,6,.74);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-color:var(--l1)}
+.marca{display:inline-flex;align-items:center;min-height:44px;font-family:Zal;font-weight:500;letter-spacing:.42em;font-size:15px}
+.nav nav{display:flex;gap:12px}
+.pill{border:1px solid var(--bd);border-radius:99px;padding:11px 22px;font-size:15px;color:#cfd0d4;background:rgba(5,5,6,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:border-color .3s,background-color .3s,color .3s}
+.pill:hover{border-color:#5b5e65;background:rgba(255,255,255,.04);color:#fff}
+
+/* ---------- topo ---------- */
+.hero{position:relative;padding:134px var(--pad) 34px;overflow:hidden}
+.brilho{position:absolute;left:50%;top:60px;width:1200px;height:520px;transform:translateX(-45%);background:radial-gradient(closest-side,rgba(222,226,235,.17),rgba(150,158,175,.06) 55%,transparent);filter:blur(10px);pointer-events:none;animation:respira 7s var(--seno) infinite alternate}
+@keyframes respira{from{opacity:.72}to{opacity:1}}
+.rotulo{position:relative;font-family:Mono;font-size:14px;letter-spacing:.16em;color:#a6a8ae;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.rotulo:before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#d9dbe0;box-shadow:0 0 12px #fff;transition:box-shadow .6s}
+.so-curto{display:none}
+.nome{position:relative;font-family:Zal;font-weight:600;font-size:min(calc((100vw - 2*var(--pad))/4.78),400px);line-height:.9;letter-spacing:-.01em;margin:34px 0 0 -.03em;white-space:nowrap;width:max-content;max-width:100%;--sx:45;user-select:none;-webkit-user-select:none}
+.nome span{display:block}
+.nome-base{background:linear-gradient(100deg,#6d7079 0%,#a9acb4 28%,#fff 44%,#fff 47%,#b9bcc4 56%,#6f727b 78%,#9a9da5 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nome-brilho,.nome-halo{position:absolute;inset:0;color:transparent;-webkit-background-clip:text;background-clip:text;pointer-events:none}
+.nome-brilho{background-image:linear-gradient(100deg,transparent calc(var(--sx)*1% - 8%),rgba(255,255,255,.98) calc(var(--sx)*1%),transparent calc(var(--sx)*1% + 8%))}
+.nome-halo{background-image:linear-gradient(100deg,transparent calc(var(--sx)*1% - 13%),rgba(255,255,255,.75) calc(var(--sx)*1%),transparent calc(var(--sx)*1% + 13%));filter:blur(9px);opacity:.55}
+.projetor{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.4s var(--seno)}
+.pronto .projetor{opacity:1;transition-delay:1.5s}
+.feixe{position:absolute;left:0;top:0;height:100%;width:min(19vw,300px);margin-left:max(-9.5vw,-150px);background:linear-gradient(90deg,transparent,rgba(214,221,235,.07) 22%,rgba(255,255,255,.2) 50%,rgba(214,221,235,.07) 78%,transparent);-webkit-mask-image:linear-gradient(180deg,#000,#000 55%,rgba(0,0,0,.25));mask-image:linear-gradient(180deg,#000,#000 55%,rgba(0,0,0,.25));filter:blur(11px);mix-blend-mode:screen;transform:translate3d(-400px,0,0) skewX(-16deg)}
+.feixe:after{content:"";position:absolute;left:44%;right:44%;top:0;bottom:0;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.08) 70%,transparent);filter:blur(4px)}
+.poeira{position:absolute;inset:0;width:100%;height:100%}
+/* projetor em WebGL: feixe com volume, poeira e o nome em prata com bisel (o CSS acima fica como reserva) */
+.luz{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:none}
+.hero.gl .luz{display:block}
+.hero.gl .projetor{display:none}
+.hero.gl-nome .nome-base,.hero.gl-nome .nome-brilho,.hero.gl-nome .nome-halo{opacity:0}
+.hero .rotulo{z-index:2}
+.cortina{position:absolute;left:-2%;right:-2%;top:50%;height:1px;opacity:0;pointer-events:none}
+.cortina:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85) 16%,#fff 50%,rgba(255,255,255,.85) 84%,transparent);box-shadow:0 0 14px 1px rgba(255,255,255,.6),0 0 44px 5px rgba(200,210,230,.25);transform:scaleX(0)}
+.js .nome-base,.js .nome-brilho,.js .nome-halo{clip-path:inset(50% 0 50% 0)}
+.pronto .nome-base,.pronto .nome-brilho,.pronto .nome-halo{animation:abre 1.35s var(--out) .62s both}
+@keyframes abre{from{clip-path:inset(49.6% 0 49.6% 0)}to{clip-path:inset(-30% -6% -30% -6%)}}
+.pronto .cortina:before{animation:acende .8s var(--out) .12s both}
+.pronto .c1{animation:cort-cima 1.35s var(--out) .62s both,cort-ve 1.6s linear .1s both}
+.pronto .c2{animation:cort-baixo 1.35s var(--out) .62s both,cort-ve 1.6s linear .1s both}
+@keyframes acende{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes cort-ve{0%{opacity:0}5%{opacity:1}55%{opacity:.8}100%{opacity:0}}
+@keyframes cort-cima{to{transform:translateY(-.42em)}}
+@keyframes cort-baixo{to{transform:translateY(.42em)}}
+.js .entra{opacity:0;transform:translateY(24px)}
+.pronto .entra{animation:sobe 1.05s var(--out) calc(var(--d,0)*1s) both}
+@keyframes sobe{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.linha{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:46px;position:relative;z-index:2}
+h1{font-weight:400;font-size:clamp(30px,3.2vw,50px);line-height:1.14;letter-spacing:-.02em;max-width:19em;text-wrap:balance}
+h1 span{display:block;text-wrap:balance}
+h1 span,h2 span{color:var(--cz)}
+.botoes{display:flex;gap:14px;flex:none}
+.b1,.b2{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:99px;padding:18px 30px;font-size:16px;font-weight:500;line-height:1.2;white-space:nowrap;cursor:pointer;border:0;transition:transform .5s var(--out),box-shadow .5s,background-color .4s,border-color .4s}
+.b1{background:linear-gradient(180deg,#f4f5f7,#bfc2c8);color:#0b0b0d;box-shadow:0 12px 30px -14px rgba(255,255,255,.4)}
+.b1:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.9) 50%,transparent 65%);transform:translateX(-120%)}
+.b1:hover{transform:translateY(-2px);box-shadow:0 18px 40px -14px rgba(255,255,255,.55)}
+.b1:hover:after{transform:translateX(120%);transition:transform .9s var(--seno)}
+.b2{border:1px solid #34363c;background:transparent;font-weight:400}
+.b2:hover{border-color:#6a6d74;background:rgba(255,255,255,.04)}
+
+/* ---------- vitrine de modelos ---------- */
+.vitrine{position:relative;margin-top:34px}
+.janela{display:flex;flex-direction:column;gap:18px;padding:16px 0;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.js .trilho{opacity:0;transform:translateY(40px)}
+.pronto .trilho{animation:sobe-trilho 1.4s var(--out) calc(var(--d,0)*1s) both}
+@keyframes sobe-trilho{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.fila{display:flex;gap:18px;width:max-content;will-change:transform;touch-action:pan-y;cursor:grab}
+.fila.arrasta{cursor:grabbing}
+.c{flex:none;position:relative;height:360px;border-radius:22px;overflow:hidden;background:#0d0d10;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 30px 60px -30px #000;transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--s,1));transition:transform .7s var(--out);-webkit-mask-image:-webkit-radial-gradient(white,black)}
+.c.l{width:640px}.c.m{width:480px}.c.s{width:300px}.c.v{width:203px}
+/* trabalhos da casa no meio dos modelos: selo prata fixo */
+.c.perto .selo{opacity:0}
+.selo{position:absolute;right:12px;bottom:12px;z-index:3;transition:opacity .4s;display:inline-flex;align-items:center;gap:7px;font-family:Mono;font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:6px 11px 6px 9px;border-radius:99px;background:linear-gradient(180deg,#f4f5f7,#c3c6cc);color:#0b0b0d;box-shadow:0 6px 18px -8px rgba(0,0,0,.8)}
+.selo:before{content:"";width:6px;height:6px;border-radius:50%;background:#0b0b0d}
+.c.nosso{box-shadow:0 0 0 1px rgba(236,237,239,.28),0 30px 60px -30px #000}
+.c img,.c video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--op,50% 50%);-webkit-user-drag:none;pointer-events:none}
+.c video,.fone video{opacity:0;transition:opacity .6s}
+.c video.vivo,.fone video.vivo{opacity:1}
+.c:before{content:"";position:absolute;inset:0;z-index:2;background:radial-gradient(60% 80% at var(--gx,50%) 0%,rgba(255,255,255,.16),transparent 60%);opacity:0;transition:opacity .5s;pointer-events:none}
+.c:after,.fone:after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.26) 50%,transparent 70%);transform:translateX(-120%);pointer-events:none;mix-blend-mode:screen}
+.c.varre:after,.fone.varre:after{animation:varre 1.05s var(--seno)}
+@keyframes varre{to{transform:translateX(120%)}}
+.c.perto{--s:1.02;transition:transform .2s linear}
+.c.perto:before{opacity:1}
+.c figcaption{position:absolute;left:14px;bottom:14px;z-index:3;font-family:Mono;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:99px;background:rgba(5,5,6,.66);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#ecedef;opacity:0;transform:translateY(6px);transition:opacity .4s,transform .6s var(--out)}
+.c.perto figcaption{opacity:1;transform:none}
+.vitrine-pe{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px var(--pad) 0}
+.dica{font-family:Mono;font-size:13.5px;letter-spacing:.12em;text-transform:uppercase;color:#a6a8ae}
+.so-toque{display:none}
+@media (hover:none){.so-mouse{display:none}.so-toque{display:inline}}
+.pausa{flex:none;min-height:44px;background:none;border:1px solid var(--bd);border-radius:99px;padding:8px 18px;font-family:Mono;font-size:13.5px;letter-spacing:.12em;text-transform:uppercase;color:#c9cbd0;cursor:pointer;transition:border-color .3s}
+.pausa:hover{border-color:#5b5e65}
+
+/* ---------- fio de luz ---------- */
+.fio{position:absolute;left:calc(var(--pad)/2);top:0;width:1px;height:0;pointer-events:none;z-index:1;background:linear-gradient(180deg,transparent,rgba(255,255,255,.1) 3%,rgba(255,255,255,.1) 97%,transparent)}
+.fio-luz{position:absolute;left:-1px;right:-1px;top:0;bottom:0;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(236,237,239,.35) 60%,rgba(255,255,255,.9));transform-origin:top;transform:scaleY(0);box-shadow:0 0 8px rgba(255,255,255,.18)}
+.fio-ponta{position:absolute;left:-4px;top:-4px;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 14px 3px rgba(255,255,255,.8),0 0 60px 14px rgba(200,210,230,.25);opacity:0;transition:opacity .4s}
+.liga:after{content:"";position:absolute;left:calc(var(--pad)/-2);width:calc(var(--pad)/2);top:50%;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.75),rgba(255,255,255,.25));transform:scaleX(0);transform-origin:left;transition:transform .9s var(--out)}
+.liga.aceso:after{transform:scaleX(1)}
+.liga.aceso:before{box-shadow:0 0 16px 4px #fff}
+
+/* ---------- seções ---------- */
+h2{font-weight:400;font-size:clamp(33px,4.2vw,60px);line-height:1.04;letter-spacing:-.02em;margin-top:26px;max-width:960px}
+.revela .w{color:var(--cz);transition:color .6s}
+.revela .w.on{color:var(--tx)}
+.js .sobe{opacity:0;transform:translateY(44px);transition:opacity 1.1s var(--out),transform 1.3s var(--out);transition-delay:calc(var(--d,0)*1s)}
+.js .sobe.visto{opacity:1;transform:none}
+
+.sec{padding:80px var(--pad) 64px;display:grid;grid-template-columns:1.25fr 1fr;gap:72px;border-top:1px solid var(--l1);margin-top:40px}
+.sec>.sobe{position:sticky;top:100px;align-self:start}
+/* serviços: a tela de projeção mostra o ofício escolhido na lista (mouse, foco ou rolagem); a luz do que passa nela derrama na parede */
+.tela-caixa{position:relative;margin-top:36px}
+.tela-halo{position:absolute;inset:-12% -9%;z-index:0;pointer-events:none;background:radial-gradient(closest-side,rgba(214,222,238,.5),transparent) center/cover no-repeat;filter:blur(64px) saturate(1.35);opacity:.46;transition:opacity .7s var(--out)}
+.tela-halo.troca{opacity:0;transition:none}
+.tela{position:relative;z-index:1;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:#09090b;container-type:inline-size;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 60px 110px -60px rgba(225,232,248,.4),0 30px 60px -30px #000;-webkit-mask-image:-webkit-radial-gradient(white,black)}
+.tela:after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(125% 105% at 50% 38%,transparent 58%,rgba(0,0,0,.5))}
+.tq{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .5s var(--out),visibility 0s .5s}
+.tq.on{opacity:1;visibility:visible;transition:opacity .5s var(--out),visibility 0s;animation:lampada 1s var(--out)}
+@keyframes lampada{0%{filter:brightness(2.1) contrast(.75)}100%{filter:none}}
+.tq img,.tq video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tq video{opacity:0;transition:opacity .5s}
+.tq video.vivo{opacity:1}
+.tq.vert:before{content:"";position:absolute;inset:-12%;background:var(--p) center/cover no-repeat;filter:blur(24px) brightness(.42) saturate(1.1)}
+.tq.vert .frente{left:50%;right:auto;width:35.2cqw;margin-left:-17.6cqw;box-shadow:0 0 60px rgba(0,0,0,.7)}
+.tela-leg{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:18px;font-family:Mono;font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;color:#b4b6bc}
+.tela-leg b{font-weight:400;color:#0b0b0d;background:linear-gradient(180deg,#f4f5f7,#c3c6cc);padding:5px 11px;border-radius:99px}
+/* tela 02: painel e app desenhados em código */
+.ta,.ti{position:absolute;inset:0;background:radial-gradient(90% 80% at 70% 0%,rgba(200,206,218,.11),transparent 60%),#0a0a0c}
+.ta-pc{position:absolute;left:6cqw;top:7cqw;width:66cqw;height:45cqw;border-radius:1.6cqw;background:#0d0d10;border:1px solid #222328;display:grid;grid-template-columns:22% 1fr;overflow:hidden;box-shadow:0 3cqw 6cqw -2cqw #000}
+.ta-lado{border-right:1px solid #1b1c20;padding:2.4cqw 1.8cqw;display:flex;flex-direction:column;gap:1.6cqw;font-size:1.5cqw;color:#8a8d94}
+.ta-lado b{font-family:Zal;font-weight:600;font-size:1.7cqw;color:#ecedef;letter-spacing:.08em;margin-bottom:.6cqw}
+.ta-lado .on{color:#fff}
+.ta-main{padding:2.4cqw 2.6cqw;display:flex;flex-direction:column;gap:2cqw;min-width:0}
+.ta-topo small{display:block;font-size:1.4cqw;color:#8a8d94}
+.ta-topo strong{font-weight:500;font-size:2.6cqw}
+.ta-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2cqw}
+.ta-kpis span{border:1px solid #1e1f24;border-radius:1.1cqw;padding:1.3cqw 1.4cqw;background:linear-gradient(180deg,#131418,#0c0c0f)}
+.ta-kpis small{display:block;font-size:1.25cqw;color:#8a8d94;white-space:nowrap}
+.ta-kpis b{display:block;font-family:Zal;font-weight:500;font-size:3.4cqw;line-height:1.2}
+.ta-barras{flex:1;display:flex;align-items:flex-end;gap:1cqw;min-height:0}
+.ta-barras i{flex:1;height:calc(var(--h)*100%);border-radius:.5cqw .5cqw .2cqw .2cqw;background:linear-gradient(180deg,#ecedef,#4f5259);transform-origin:bottom;transform:scaleY(.05);transition:transform 1.1s var(--out) calc(.2s + var(--i)*.06s)}
+.ta-barras i:last-child{background:linear-gradient(180deg,#fff,#9a9da5);box-shadow:0 0 1.6cqw rgba(255,255,255,.35)}
+.tq.on .ta-barras i{transform:none}
+.ta-cel{position:absolute;right:9cqw;top:12cqw;width:20cqw;height:44cqw;border-radius:3.2cqw;background:#08080a;border:.6cqw solid #1d1e22;padding:4cqw 1.8cqw 2cqw;display:flex;flex-direction:column;gap:1.3cqw;box-shadow:0 0 0 1px rgba(255,255,255,.09),0 4cqw 8cqw -2cqw #000}
+.ta-cel b{font-family:Zal;font-weight:600;font-size:1.9cqw;letter-spacing:.06em}
+.ta-cel small{font-size:1.3cqw;color:#8a8d94;margin-top:-.8cqw}
+.ta-h{border:1px solid #2a2b30;border-radius:1cqw;padding:1cqw 0;text-align:center;font-size:1.4cqw;color:#cfd0d4}
+.ta-h.sel{background:#ecedef;color:#0b0b0d;border-color:#ecedef}
+.ta-ok{margin-top:auto;text-align:center;padding:1.3cqw .4cqw;border-radius:99px;background:#16171a;box-shadow:inset 0 0 0 1px #4a4c53;font-size:1.3cqw;font-weight:600;color:#fff;opacity:0;transform:translateY(1cqw)}
+.tq.on .ta-ok{opacity:1;transform:none;transition:opacity .5s 1s,transform .7s var(--volta) 1s}
+/* tela 06: o assistente desenhado em código */
+.ti{background:radial-gradient(90% 80% at 28% 0%,rgba(200,206,218,.11),transparent 60%),#0a0a0c}
+.ti-cel{position:absolute;left:11cqw;top:4.5cqw;width:31cqw;height:54cqw;border-radius:4cqw;border:.7cqw solid #17181c;background:#060607;padding:2cqw 1.8cqw;display:flex;flex-direction:column;justify-content:flex-end;gap:1.2cqw;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 4cqw 8cqw -2cqw #000}
+.ti-topo{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:1.2cqw;padding:2.2cqw 2cqw 1.6cqw;border-bottom:1px solid #16171a;background:#0d0d10;font-size:1.6cqw;font-weight:600}
+.ti-av{width:3.6cqw;height:3.6cqw;border-radius:50%;display:grid;place-items:center;font-family:Zal;font-weight:600;font-size:1.5cqw;background:linear-gradient(160deg,#f2f3f5,#9a9da5);color:#0b0b0d}
+.ti-m{max-width:88%;padding:1.2cqw 1.5cqw;border-radius:1.8cqw;font-size:1.55cqw;line-height:1.35;opacity:0}
+.ti-m.cli{align-self:flex-end;background:#ecedef;color:#0b0b0d;border-bottom-right-radius:.5cqw}
+.ti-m.ag{align-self:flex-start;background:#17181c;color:#ecedef;box-shadow:inset 0 0 0 1px #25262b;border-bottom-left-radius:.5cqw}
+.tq.on .ti-m{animation:msg .55s var(--out) both;animation-delay:calc(.3s + var(--i)*.6s)}
+.ti-passos{position:absolute;left:50cqw;top:13cqw;width:38cqw;list-style:none;display:grid;gap:1.4cqw}
+.ti-passos li{display:flex;justify-content:space-between;align-items:center;padding:1.6cqw 2cqw;border-radius:1.6cqw;border:1px solid #1d1e22;font-size:1.7cqw;color:#9a9ca3}
+.ti-passos li:after{content:"OK";font-family:Mono;font-size:1.1cqw;padding:.5cqw 1cqw;border-radius:99px;background:#ecedef;color:#0b0b0d;opacity:0;transform:scale(.5)}
+.tq.on .ti-passos li{border-color:#4a4c53;color:#ecedef;background-color:rgba(255,255,255,.04);transition:border-color .5s,color .5s,background-color .5s;transition-delay:calc(.5s + var(--i)*.55s)}
+.tq.on .ti-passos li:after{opacity:1;transform:none;transition:opacity .4s,transform .6s var(--volta);transition-delay:calc(.5s + var(--i)*.55s)}
+.lista{list-style:none;border-top:1px solid var(--l2)}
+.it{position:relative;display:flex;align-items:baseline;gap:28px;padding:26px 16px 26px 0;border-bottom:1px solid var(--l2);transition:padding .6s var(--out)}
+.it:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.06),transparent 70%);opacity:0;transition:opacity .5s}
+.it:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,#fff 40%,transparent);transform:scaleX(0);transform-origin:left;opacity:0}
+.lista.visto .it:after{animation:linha-passa 1.5s var(--quad) calc(var(--i)*.12s) both}
+@keyframes linha-passa{0%{transform:scaleX(0);opacity:1}60%{transform:scaleX(1);opacity:.85}100%{transform:scaleX(1);opacity:0}}
+.it b{font-family:Mono;font-weight:400;color:#a6a8ae;font-size:14px;width:34px;flex:none}
+.it-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.it h3{font-family:Zal;font-weight:500;font-size:26px;line-height:1.15;letter-spacing:.01em;color:#cfd0d4;transition:color .4s}
+.it small{font-size:16px;line-height:1.4;color:#b4b6bc}
+.it .seta{font-size:18px;color:var(--cz2);transition:transform .5s var(--out),color .4s}
+.it:hover,.it:focus-visible,.it.ativo{padding-left:16px}
+.it:hover:before,.it:focus-visible:before,.it.ativo:before{opacity:1}
+.it:hover h3,.it:hover .seta,.it.ativo h3,.it.ativo .seta,.it.ativo b{color:#fff}
+.it:hover .seta,.it.ativo .seta{transform:translateX(6px)}
+
+.oq{padding:80px var(--pad) 0;border-top:1px solid var(--l1)}
+.bloco{display:grid;grid-template-columns:.8fr 1.7fr;gap:60px;padding:60px 0;border-bottom:1px solid var(--l1);align-items:center}
+.bloco:last-child{border-bottom:0;padding-bottom:40px}
+.n{font-family:Mono;font-size:14px;color:#b4b6bc;letter-spacing:.2em;text-transform:uppercase}
+.bloco h3{font-family:Zal;font-weight:500;font-size:clamp(27px,2.8vw,40px);line-height:1.08;margin:18px 0}
+.txt{color:#b8bac0;font-size:18px;line-height:1.55;max-width:440px}
+.tags{list-style:none;display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.tags li{border:1px solid var(--bd);border-radius:99px;padding:8px 15px;font-size:15px;color:#d2d3d7}
+.mini{margin-top:20px;font-size:16px;color:#a6a8ae}
+
+/* vídeos verticais */
+#videos{grid-template-columns:.62fr 2fr;gap:48px}
+.fones{display:flex;gap:18px;align-items:flex-end;padding:48px 0 10px}
+.fone{flex:1;min-width:0;position:relative;aspect-ratio:9/16;border-radius:24px;overflow:hidden;background:#0d0d10;border:0;padding:0;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.09),0 30px 60px -30px #000;transform:perspective(900px) translateY(calc(var(--off,0px) + var(--py,0px))) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--s,1));transition:transform .7s var(--out);-webkit-mask-image:-webkit-radial-gradient(white,black)}
+.fone.alto{--off:-30px}
+.fone.perto{--s:1.03}
+.fone img,.fone video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fone .tag{position:absolute;left:10px;top:10px;z-index:3;font-family:Mono;font-size:11px;letter-spacing:.16em;background:rgba(0,0,0,.62);padding:6px 10px;border-radius:99px;color:#ecedef}
+.fone .som{position:absolute;left:50%;bottom:12px;z-index:3;transform:translate(-50%,8px);opacity:0;white-space:nowrap;font-size:13px;padding:8px 13px;border-radius:99px;background:rgba(236,237,239,.92);color:#0b0b0d;font-weight:500;transition:opacity .4s,transform .5s var(--out)}
+.fone:hover .som,.fone:focus-visible .som{opacity:1;transform:translate(-50%,0)}
+@media (hover:none){.fone .som{opacity:1;transform:translate(-50%,0);font-size:12px;padding:6px 10px}}
+.fone.so-trecho{cursor:default}
+
+/* aplicativos: demonstração desenhada em código */
+.demo{position:relative;container-type:inline-size;aspect-ratio:16/11.2}
+.rot-demo{font-family:Mono;font-size:13.5px;letter-spacing:.2em;text-transform:uppercase;color:#a6a8ae}
+.demo>.rot-demo{position:absolute;right:0;top:0}
+.nb{position:absolute;left:0;top:7%;width:84%}
+.nb-tela{aspect-ratio:16/10;border-radius:1.6cqw 1.6cqw 0 0;background:#0b0b0e;border:.55cqw solid #1a1b1f;border-bottom:0;overflow:hidden;display:grid;grid-template-columns:17% 1fr;box-shadow:0 0 0 1px rgba(255,255,255,.07),0 5cqw 9cqw -4cqw #000}
+.nb-base{height:2.1cqw;margin:0 -4.5%;background:linear-gradient(180deg,#34363c,#141518 60%);border-radius:0 0 1.8cqw 1.8cqw;position:relative}
+.nb-base:before{content:"";position:absolute;left:50%;top:0;width:14%;height:40%;transform:translateX(-50%);background:#0c0c0e;border-radius:0 0 1cqw 1cqw}
+.nb-lado{border-right:1px solid #18191d;padding:2.2cqw 1.5cqw;display:flex;flex-direction:column;gap:1.25cqw;font-size:1.15cqw;color:#8a8d94}
+.nb-logo{font-family:Zal;font-weight:600;font-size:1.45cqw;color:#ecedef;letter-spacing:.08em;margin-bottom:.8cqw}
+.nb-lado .on{color:#fff}
+.nb-lado .on:before{content:"";display:inline-block;width:.6cqw;height:.6cqw;border-radius:50%;background:#fff;margin-right:.6cqw;vertical-align:middle}
+.nb-main{position:relative;padding:2.1cqw 2.3cqw;display:flex;flex-direction:column;gap:1.6cqw;min-width:0}
+.nb-topo{display:flex;justify-content:space-between;align-items:flex-end}
+.nb-topo small{display:block;font-size:1.05cqw;color:#8a8d94}
+.nb-topo strong{font-weight:500;font-size:2.1cqw;letter-spacing:-.01em}
+.nb-vivo{font-family:Mono;font-size:.95cqw;letter-spacing:.12em;text-transform:uppercase;color:#cfd0d4}
+.nb-vivo:before{content:"";display:inline-block;width:.7cqw;height:.7cqw;border-radius:50%;background:#e8e9ec;margin-right:.6cqw;box-shadow:0 0 1cqw #fff;animation:pisca 1.6s ease-in-out infinite}
+@keyframes pisca{50%{opacity:.25}}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1cqw}
+.kpi{border:1px solid #1e1f24;border-radius:1cqw;padding:1.2cqw 1.3cqw;background:linear-gradient(180deg,#131418,#0c0c0f);transition:box-shadow .5s,border-color .5s}
+.kpi small{display:block;font-size:1cqw;color:#8a8d94}
+.kpi b{display:block;font-family:Zal;font-weight:500;font-size:3cqw;line-height:1.15;margin-top:.3cqw}
+.kpi em{font-style:normal;font-size:.95cqw;color:#8a8d94}
+.kpi.pulsa{border-color:#8e9198;box-shadow:0 0 3cqw -1cqw rgba(255,255,255,.45)}
+.nb-grade{display:grid;grid-template-columns:1.2fr 1fr;gap:1.1cqw;flex:1;min-height:0}
+.caixa{border:1px solid #1b1c21;border-radius:1cqw;padding:1.2cqw 1.3cqw;display:flex;flex-direction:column;gap:1cqw;min-height:0;overflow:hidden}
+.caixa>small{font-size:1cqw;color:#8a8d94}
+.barras{flex:1;display:flex;align-items:flex-end;gap:.8cqw;min-height:6cqw}
+.barras i{flex:1;height:calc(var(--h)*100%);border-radius:.45cqw .45cqw .15cqw .15cqw;background:linear-gradient(180deg,#ecedef,#4f5259);transform-origin:bottom;transform:scaleY(.04);transition:transform 1.3s var(--out) calc(var(--i)*.07s)}
+.barras i:last-child{background:linear-gradient(180deg,#fff,#9a9da5);box-shadow:0 0 1.5cqw rgba(255,255,255,.35)}
+.demo.vivo .barras i{transform:scaleY(1)}
+.dias{display:flex;gap:.8cqw;font-family:Mono;font-size:.85cqw;color:#6f727a}
+.dias span{flex:1;text-align:center}
+.lista-vivo{list-style:none;display:flex;flex-direction:column}
+.lista-vivo li{display:grid;grid-template-columns:auto 1fr auto;gap:.8cqw;align-items:baseline;font-size:1cqw;padding:.75cqw 0;border-bottom:1px solid #18191d;white-space:nowrap}
+.lista-vivo li b{font-weight:600;color:#ecedef}
+.lista-vivo li span{color:#9a9ca3;overflow:hidden;text-overflow:ellipsis}
+.lista-vivo li em{font-style:normal;font-family:Mono;font-size:.85cqw;color:#cfd0d4}
+.lista-vivo li.novo{animation:linha-entra .9s var(--out) both;background:linear-gradient(90deg,rgba(255,255,255,.07),transparent)}
+@keyframes linha-entra{from{opacity:0;transform:translateY(-1.2cqw)}to{opacity:1;transform:none}}
+.nb-aviso{position:absolute;right:2.3cqw;top:1.7cqw;font-size:1.1cqw;font-weight:500;padding:.8cqw 1.4cqw;border-radius:99px;background:#ecedef;color:#0b0b0d;opacity:0;transform:translateY(-1cqw);transition:opacity .4s,transform .6s var(--volta);box-shadow:0 1cqw 3cqw -1cqw rgba(0,0,0,.8)}
+.nb-aviso.mostra{opacity:1;transform:none}
+.cel{position:absolute;right:1%;bottom:0;width:25%;aspect-ratio:9/19;border-radius:3.6cqw;background:#08080a;border:.55cqw solid #1d1e22;box-shadow:0 0 0 1px rgba(255,255,255,.09),0 4cqw 9cqw -2cqw #000;overflow:hidden;transform:translateY(var(--py,0px))}
+.cel:before{content:"";position:absolute;left:50%;top:1.1cqw;width:6cqw;height:1.6cqw;transform:translateX(-50%);border-radius:99px;background:#000;z-index:2}
+.cel-tela{position:absolute;inset:0;padding:4.3cqw 1.7cqw 1.9cqw;display:flex;flex-direction:column;gap:1.25cqw;font-size:1.1cqw}
+.cel-topo b{display:block;font-family:Zal;font-weight:600;font-size:1.7cqw;letter-spacing:.06em}
+.cel-topo small{font-size:1.05cqw;color:#8a8d94}
+.cel-dias{display:flex;gap:.6cqw}
+.cel-dias span,.cel-horas span{border:1px solid #2a2b30;border-radius:99px;padding:.55cqw .9cqw;font-size:1cqw;color:#cfd0d4;transition:background-color .35s,color .35s,border-color .35s}
+.cel-dias .sel,.cel-horas .sel{background:#ecedef;color:#0b0b0d;border-color:#ecedef}
+.cel-pess{display:flex;justify-content:space-between;align-items:center;border:1px solid #1f2024;border-radius:1.1cqw;padding:1cqw 1.1cqw;font-size:1.05cqw;color:#a6a8ae}
+.cel-pess b{color:#fff;font-weight:500;letter-spacing:.3em}
+.cel-rot{font-size:1cqw;color:#8a8d94}
+.cel-horas{display:grid;grid-template-columns:1fr 1fr;gap:.6cqw}
+.cel-horas span{border-radius:.9cqw;text-align:center;padding:.85cqw 0}
+.cel-btn{margin-top:auto;text-align:center;padding:1.2cqw .6cqw;border-radius:99px;background:linear-gradient(180deg,#f4f5f7,#bfc2c8);color:#0b0b0d;font-size:1.1cqw;font-weight:600;transition:background .4s,color .4s,box-shadow .4s}
+.cel-btn.ok{background:#16171a;color:#fff;box-shadow:inset 0 0 0 1px #4a4c53}
+.dedo{position:absolute;left:0;top:0;z-index:4;width:3.4cqw;height:3.4cqw;border-radius:50%;background:rgba(255,255,255,.26);box-shadow:0 0 0 1px rgba(255,255,255,.55),0 0 2cqw rgba(255,255,255,.4);opacity:0;transform:translate(var(--dx,8cqw),var(--dy,40cqw));transition:transform 1s var(--out),opacity .4s;pointer-events:none}
+.dedo.ve{opacity:1}
+.dedo.toca{animation:toque .4s var(--quad)}
+@keyframes toque{50%{box-shadow:0 0 0 .9cqw rgba(255,255,255,.25),0 0 2cqw rgba(255,255,255,.5);background:rgba(255,255,255,.5)}}
+.demo.fecha .nb,.demo.fecha .cel{opacity:.35;transition:opacity .5s}
+/* o que dá para criar: em formato de créditos de filme (função à esquerda, o que faz à direita, a luz no meio) */
+.creditos{grid-column:1/-1;position:relative;text-align:center;padding:34px 0 10px}
+.cred-tit{font-family:Mono;font-size:13.5px;letter-spacing:.32em;text-transform:uppercase;color:#a6a8ae}
+.cred{position:relative;margin:34px auto 0;max-width:1040px}
+.cred:before{content:"";position:absolute;left:50%;top:-14px;bottom:-14px;width:1px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.5) 20%,rgba(255,255,255,.5) 80%,transparent);box-shadow:0 0 12px rgba(255,255,255,.25);transform:scaleY(0);transform-origin:top;transition:transform 1.6s var(--out)}
+.cred.visto:before{transform:scaleY(1)}
+.cred div{display:grid;grid-template-columns:1fr 1fr;gap:0 48px;align-items:baseline;padding:11px 0}
+.cred dt{text-align:right;font-family:Zal;font-weight:500;font-size:17px;letter-spacing:.08em;text-transform:uppercase;color:#ecedef}
+.cred dd{text-align:left;font-size:17px;line-height:1.45;color:#d2d3d7}
+.js .cred div{opacity:0;transform:translateY(18px);transition:opacity .9s var(--out),transform 1s var(--out);transition-delay:calc(.25s + var(--i)*.09s)}
+.js .cred.visto div{opacity:1;transform:none}
+.cred-fim{margin-top:40px;font-family:Mono;font-size:13.5px;letter-spacing:.22em;text-transform:uppercase;color:#a6a8ae}
+
+/* assistente virtual */
+.agente{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:56px;align-items:center;padding:40px;border-radius:28px;background:radial-gradient(120% 90% at 85% 0%,rgba(200,206,218,.08),transparent 55%),#09090b;box-shadow:0 0 0 1px rgba(255,255,255,.07),0 40px 80px -40px #000}
+.chat{height:540px;border-radius:38px;border:7px solid #17181c;background:#060607;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 60px -30px #000}
+.chat-topo{display:flex;gap:12px;align-items:center;padding:20px 18px 14px;border-bottom:1px solid #16171a;background:#0d0d10}
+.av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:Zal;font-weight:600;font-size:15px;background:linear-gradient(160deg,#f2f3f5,#9a9da5);color:#0b0b0d}
+.chat-topo b{display:block;font-size:15px}
+.chat-topo small{font-family:Mono;font-size:11px;letter-spacing:.14em;color:#9a9da5;text-transform:uppercase}
+.msgs{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:16px 14px;overflow:hidden;transition:opacity .5s}
+.msgs.some{opacity:0}
+.m{max-width:86%;padding:11px 14px;border-radius:17px;font-size:16px;line-height:1.4;animation:msg .55s var(--out) both}
+@keyframes msg{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.m.cli{align-self:flex-end;background:#ecedef;color:#0b0b0d;border-bottom-right-radius:5px}
+.m.ag{align-self:flex-start;background:#17181c;color:#ecedef;border-bottom-left-radius:5px;box-shadow:inset 0 0 0 1px #25262b}
+.m.ag small{display:block;font-family:Mono;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#a6a8ae;margin-bottom:5px}
+.m.pontos{display:flex;gap:5px;padding:15px 16px}
+.m.pontos i{width:7px;height:7px;border-radius:50%;background:#a6a8ae;animation:ponto 1s infinite}
+.m.pontos i:nth-child(2){animation-delay:.15s}.m.pontos i:nth-child(3){animation-delay:.3s}
+@keyframes ponto{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.chat-campo{margin:0 12px 14px;border:1px solid #232428;border-radius:99px;padding:12px 18px;font-size:15px;min-height:48px;display:flex;align-items:center;gap:2px;color:#ecedef}
+.chat-campo .ph{color:#7c7f87}
+.digita:empty{display:none}
+.digita:after{content:"";display:inline-block;width:1px;height:1.05em;background:#ecedef;margin-left:2px;vertical-align:-2px;animation:pisca .9s steps(1) infinite}
+.ag-tit{font-weight:400;font-size:clamp(28px,3vw,44px);line-height:1.05;letter-spacing:-.02em;margin:14px 0 26px}
+.ag-tit span{color:var(--cz)}
+.ag-passos{list-style:none;display:grid;gap:12px}
+.ag-passos li{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:12px;padding:15px 18px;border-radius:16px;border:1px solid #1d1e22;color:#b4b6bc;transition:border-color .5s,color .5s,background-color .5s,box-shadow .5s}
+.ag-passos li b{font-family:Mono;font-weight:400;font-size:13px}
+.ag-passos strong{display:block;font-weight:600;font-size:17px;line-height:1.25}
+.ag-passos small{display:block;font-size:16px}
+.ag-passos em{font-style:normal;font-family:Mono;font-size:11px;letter-spacing:.1em;padding:6px 10px;border-radius:99px;background:#ecedef;color:#0b0b0d;opacity:0;transform:scale(.5);transition:opacity .4s,transform .6s var(--volta)}
+.ag-passos li.ok{border-color:#4a4c53;color:#ecedef;background:linear-gradient(90deg,rgba(255,255,255,.055),transparent);box-shadow:0 0 34px -20px rgba(255,255,255,.6)}
+.ag-passos li.ok small{color:#b8bac0}
+.ag-passos li.ok em{opacity:1;transform:none}
+.ag-fim{display:inline-flex;align-items:center;gap:10px;margin-top:20px;font-family:Mono;font-size:13.5px;letter-spacing:.18em;text-transform:uppercase;color:#ecedef;opacity:0;transform:translateY(8px);transition:opacity .5s,transform .7s var(--out)}
+.ag-fim:before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff}
+.ag-fim.mostra{opacity:1;transform:none}
+
+/* como trabalhamos e contato */
+.ct{padding:80px var(--pad);border-top:1px solid var(--l1)}
+#como{padding-top:56px;padding-bottom:56px}
+#contato{padding-bottom:64px}
+/* como trabalhamos: uma tira de película 35 mm; a luz do projetor acende cada quadro com a rolagem */
+.pelicula{position:relative;margin-top:52px;padding:42px 14px;border-radius:8px;background:linear-gradient(180deg,#0f0f12,#09090b 50%,#0f0f12);box-shadow:0 0 0 1px #1a1b1f,0 50px 90px -50px #000;overflow:hidden}
+.furos{position:absolute;left:0;right:0;height:42px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='42'%3E%3Crect x='10' y='13' width='14' height='16' rx='3' fill='%23030304'/%3E%3Crect x='10.5' y='13.5' width='13' height='15' rx='2.5' fill='none' stroke='%23fff' stroke-opacity='.08'/%3E%3C/svg%3E") repeat-x 0 0/34px 42px}
+.furos.f1{top:0}.furos.f2{bottom:0}
+.quadros{list-style:none;position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.qf{position:relative;min-height:250px;aspect-ratio:1.37;padding:24px 22px 24px;border-radius:5px;background:#060607;box-shadow:inset 0 0 0 1px #1a1b1f;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;transition:background-color .9s,box-shadow .9s}
+.qf:before{content:"";position:absolute;inset:0;background:radial-gradient(120% 95% at 24% 0%,rgba(232,236,245,.2),rgba(232,236,245,.05) 45%,transparent 72%);opacity:0;transition:opacity 1s var(--out)}
+.qf.aceso{background:#0c0c0f;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 0 70px -26px rgba(230,236,248,.45)}
+.qf.aceso:before{opacity:1}
+.qf-cod{position:absolute;left:14px;top:12px;font-family:Mono;font-size:12px;letter-spacing:.2em;color:#62656d}
+.qf-n{position:absolute;right:16px;top:8px;font-family:Zal;font-weight:600;font-size:clamp(64px,6.4vw,104px);line-height:1;color:rgba(255,255,255,.02);-webkit-text-stroke:1px rgba(255,255,255,.13);transition:color .9s,-webkit-text-stroke-color .9s,text-shadow .9s}
+.qf.aceso .qf-n{color:rgba(255,255,255,.07);-webkit-text-stroke-color:rgba(255,255,255,.6);text-shadow:0 0 34px rgba(255,255,255,.22)}
+.qf h3{position:relative;font-family:Zal;font-weight:500;font-size:24px;margin:0 0 10px;color:#c4c6cb;transition:color .9s}
+.qf p{position:relative;font-size:16px;line-height:1.5;color:#b4b6bc;transition:color .9s}
+.qf.aceso h3{color:#fff}.qf.aceso p{color:#dcdde0}
+.qf .gratis{align-self:flex-start}
+.janela-luz{position:absolute;top:0;bottom:0;left:0;width:200px;margin-left:-100px;z-index:2;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(235,240,250,.06) 32%,rgba(255,255,255,.2) 50%,rgba(235,240,250,.06) 68%,transparent);mix-blend-mode:screen;opacity:var(--go,0);transform:translate3d(var(--gx,0px),0,0);transition:opacity .6s}
+.janela-luz:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(255,255,255,.6);box-shadow:0 0 16px 2px rgba(255,255,255,.35)}
+.gratis{position:relative;overflow:hidden;display:inline-block;margin-top:14px;font-family:Mono;font-size:13.5px;letter-spacing:.16em;padding:6px 11px;border-radius:99px;background:#ecedef;color:#0a0a0c}
+.gratis:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.95) 50%,transparent 70%);transform:translateX(-120%)}
+.qf.aceso .gratis:after{animation:varre 1.2s var(--seno) .5s}
+.campo{display:flex;flex-wrap:wrap;gap:12px;margin-top:44px;max-width:860px}
+.campo input{flex:1;min-width:0;background:transparent;border:1px solid var(--bd);border-radius:99px;padding:19px 28px;color:#fff;font-size:18px;outline:none;transition:border-color .3s,box-shadow .3s}
+.campo input::placeholder{color:#7c7f87}
+.campo input:focus{border-color:#8e9198;box-shadow:0 0 0 4px rgba(255,255,255,.06)}
+.campo input[aria-invalid=true]{border-color:#d7b2b2}
+.form-msg{flex-basis:100%;min-height:24px;font-size:16px;color:#c9cbd0;padding-left:28px}
+.form-msg.erro{color:#e7c3c3}
+.diretos{display:flex;gap:60px;margin-top:44px}
+.diretos small{font-family:Mono;font-size:13.5px;letter-spacing:.2em;color:#a6a8ae;display:block;margin-bottom:10px;text-transform:uppercase}
+.diretos a{display:inline-flex;align-items:center;min-height:44px;font-size:24px;border-bottom:1px solid transparent;transition:border-color .3s}
+.diretos a:hover{border-color:#fff}
+
+/* rodapé */
+.fim{padding:64px var(--pad) 40px;text-align:center;border-top:1px solid var(--l1)}
+.gr{position:relative;display:inline-block;font-family:Zal;font-weight:600;font-size:min(17.4vw,250px);line-height:.85;background:linear-gradient(100deg,#55575e 0%,#8f929a 30%,#fff 46%,#a4a7ae 58%,#55575e 82%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+.gr:after{content:"KINORA";position:absolute;inset:0;background:linear-gradient(100deg,transparent 42%,rgba(255,255,255,.95) 50%,transparent 58%);background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent}
+.fim.ativo .gr:after{animation:varre-fim 6.5s var(--seno) infinite}
+@keyframes varre-fim{0%{background-position:100% 0}72%,100%{background-position:0% 0}}
+.rod{display:flex;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;color:#a6a8ae;font-size:14px;margin-top:40px;font-family:Mono;letter-spacing:.1em;text-transform:uppercase;text-align:left}
+.aviso-rod{margin-top:16px;font-size:16px;color:#a6a8ae;text-align:left;line-height:1.5}
+.priv-btn{display:inline-flex;align-items:center;min-height:44px;background:none;border:0;padding:0;color:#c4c6cb;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:16px}
+
+/* janelas */
+dialog{margin:auto;border:0;padding:0;background:transparent;color:var(--tx);max-width:none;max-height:none;overflow:visible}
+dialog::backdrop{background:rgba(0,0,0,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.tela-video video{height:min(84vh,900px);aspect-ratio:9/16;max-width:92vw;border-radius:20px;background:#000;object-fit:contain}
+.fechar{position:absolute;right:0;top:-54px;width:44px;height:44px;border-radius:50%;border:1px solid #3a3c42;background:rgba(5,5,6,.6);font-size:22px;line-height:1;cursor:pointer}
+.priv{width:min(560px,92vw);background:#0c0c0e;border-radius:22px;padding:34px;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.priv h2{font-size:28px;margin:0 0 16px}
+.priv p{color:#b9bbc1;font-size:16px;margin-top:12px}
+.priv .fechar{top:16px;right:16px}
+
+/* grão de película: só da seção de serviços para baixo (o topo e a vitrine ficam limpos) */
+.grao{position:fixed;inset:-60px;z-index:24;pointer-events:none;opacity:0;transition:opacity .9s var(--seno);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -.55'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E") 0 0/180px 180px}
+.grao.on{opacity:.06;animation:grao .5s steps(4) infinite}
+@keyframes grao{0%{transform:translate3d(0,0,0)}25%{transform:translate3d(-37px,21px,0)}50%{transform:translate3d(23px,-41px,0)}75%{transform:translate3d(-17px,-13px,0)}}
+
+/* ---------- tamanhos ---------- */
+/* no computador largo o assistente vem com a conversa à esquerda: quebra o ritmo texto/demonstração */
+@media (min-width:1321px){
+ #assistente{grid-template-columns:1.7fr .8fr}
+ #assistente>div:first-child{order:2}
+}
+@media (max-width:1320px) and (min-width:1101px){
+ #assistente{grid-template-columns:1fr;gap:40px}
+ .agente{max-width:980px}
+}
+@media (max-width:1100px){
+ .sec{grid-template-columns:1fr;gap:40px}
+ .sec>.sobe{position:static}
+ .bloco,#videos{grid-template-columns:1fr;gap:40px}
+ .agente{grid-template-columns:1fr;max-width:640px}
+ .chat{max-width:380px;width:100%;margin:0 auto}
+ .cred div{gap:0 28px}
+}
+@media (max-width:900px){
+ .c{height:280px}.c.l{width:498px}.c.m{width:373px}.c.s{width:233px}.c.v{width:158px}
+ .linha{flex-direction:column;align-items:flex-start;gap:28px}
+ /* no celular e no tablet a película corre na vertical, como dentro do projetor */
+ .pelicula{padding:14px 44px}
+ .furos{top:0;bottom:0;height:auto;width:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='34'%3E%3Crect x='14' y='10' width='16' height='14' rx='3' fill='%23030304'/%3E%3Crect x='14.5' y='10.5' width='15' height='13' rx='2.5' fill='none' stroke='%23fff' stroke-opacity='.08'/%3E%3C/svg%3E") repeat-y 0 0/44px 34px}
+ .furos.f1{left:0;right:auto}.furos.f2{left:auto;right:0;bottom:0}
+ .quadros{grid-template-columns:1fr}
+ .qf{aspect-ratio:auto;min-height:200px}
+ .janela-luz{left:0;right:0;top:0;bottom:auto;width:auto;height:180px;margin:-90px 0 0;background:linear-gradient(180deg,transparent,rgba(235,240,250,.06) 32%,rgba(255,255,255,.18) 50%,rgba(235,240,250,.06) 68%,transparent);transform:translate3d(0,var(--gy,0px),0)}
+ .janela-luz:after{left:0;right:0;top:50%;bottom:auto;width:auto;height:1px}
+}
+@media (max-width:600px){
+ :root{--pad:20px}
+ body{font-size:16px}
+ .nav{padding:20px var(--pad)}
+ .nav .pill:not(:last-child){display:none}
+ .hero{padding-top:104px}
+ .brilho{width:600px;height:380px;top:40px;transform:translateX(-50%)}
+ .rotulo{font-size:13.5px;letter-spacing:.12em}
+ .so-largo{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ .so-curto{display:inline}
+ .nome{margin:24px 0 0 -.03em}
+ h1{font-size:30px}
+ .botoes{width:100%}
+ .b1,.b2{flex:1;padding:16px 10px;font-size:15px}
+ .vitrine{margin-top:22px}
+ .janela,.fila{gap:12px}
+ .janela{padding:10px 0}
+ .c{height:210px;border-radius:16px}.c.l{width:373px}.c.m{width:280px}.c.s{width:175px}.c.v{width:118px}
+ .selo{display:none}
+ .c.nosso{box-shadow:0 0 0 2px rgba(236,237,239,.62),0 24px 50px -26px #000}
+ .vitrine-pe{padding-top:10px;gap:10px}
+ .dica{letter-spacing:.06em}
+ .sec{padding:56px var(--pad) 48px;margin-top:32px}
+ .tela-caixa{margin-top:28px}
+ .tela{border-radius:12px}
+ .tela-leg{font-size:12.5px;letter-spacing:.1em;margin-top:14px}
+ .it{gap:16px;padding:20px 8px 20px 0}
+ .it h3{font-size:18px}
+ .it small{font-size:14.5px}
+ .tela-halo{filter:blur(40px) saturate(1.3)}
+ .oq{padding:64px var(--pad) 12px}
+ .bloco{padding:52px 0;gap:30px}
+ .txt{font-size:16px}
+ .fones{overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--pad)*-1);padding:34px var(--pad) 22px;gap:10px;scrollbar-width:none}
+ .fones::-webkit-scrollbar{display:none}
+ .fone{flex:0 0 46%;scroll-snap-align:start;border-radius:16px}
+ .fone.alto{--off:0px}
+ .demo{margin:0 calc(var(--pad)*-1 + 8px);aspect-ratio:16/12.2}
+ .demo .nb{top:9%}
+ .demo>.rot-demo{top:-6px;right:12px;letter-spacing:.12em}
+ .creditos{padding-top:10px}
+ .cred{margin-top:26px}
+ .cred:before{display:none}
+ .cred div{grid-template-columns:1fr;gap:6px;padding:13px 0}
+ .cred dt,.cred dd{text-align:center}
+ .cred dt{font-size:15px;letter-spacing:.06em}
+ .cred dd{font-size:16px}
+ .cred-fim{letter-spacing:.12em;font-size:12.5px;line-height:1.6}
+ .agente{padding:14px;border-radius:22px;gap:30px}
+ .chat{height:470px;border-radius:30px;border-width:5px}
+ .ag-lado{padding:0 6px 10px}
+ .ag-passos li{padding:13px 14px;grid-template-columns:28px 1fr auto}
+ .ag-passos strong{font-size:16px}
+ .ct{padding:56px var(--pad)}
+ #como{padding-bottom:40px}
+ .pelicula{margin:36px calc(var(--pad)*-1 + 4px) 0;padding:12px 36px}
+ .furos{width:36px;background-size:36px 28px}
+ .qf{min-height:180px;padding:40px 18px 20px}
+ .qf h3{font-size:20px}
+ .qf-n{font-size:58px;right:12px}
+ .campo{flex-direction:column}
+ .campo input{font-size:16px;padding:17px 22px}
+ .campo .b1{width:100%}
+ .form-msg{padding-left:4px}
+ .diretos{flex-direction:column;gap:24px}
+ .diretos a{font-size:19px}
+ .fim{padding:60px var(--pad) 30px}
+ .gr{font-size:18.6vw}
+ .rod{flex-direction:column;gap:8px;letter-spacing:.06em}
+ .fechar{top:-52px}
+}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+ .js .nome-base,.js .nome-brilho,.js .nome-halo{clip-path:none}
+ .js .entra,.js .trilho,.js .sobe,.js .cred div{opacity:1;transform:none}
+ .cred:before{transform:none}
+ .ti-m,.ta-ok{opacity:1!important;transform:none!important}
+ .cortina,.projetor,.nome-halo{display:none}
+ .grao.on{animation:none}
+}
+</style>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-<header class="menu" id="menu">
-  <a class="marca" href="#topo" aria-label="Kinora, voltar ao início"><span class="marca-nome" translate="no">KINORA</span></a>
-  <nav class="menu-links" aria-label="Principal">
-    <a href="#vitrine">Modelos</a>
-    <a href="#oficios">Ofícios</a>
-    <a href="#processo">Processo</a>
-    <a href="#contato">Contato</a>
-  </nav>
-  <a class="btn btn-linha btn-p menu-wa" href="https://wa.me/41762443776?text=Ol%C3%A1%2C%20Kinora!%20Quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">WhatsApp</a>
-  <button class="menu-abre" type="button" aria-expanded="false" aria-controls="menu-painel">Menu</button>
+<header class="nav entra" id="nav" style="--d:.15">
+ <a class="marca" href="#topo" translate="no" aria-label="Kinora, início">KINORA</a>
+ <nav aria-label="Principal"><a class="pill" href="#modelos">Modelos</a><a class="pill" href="#servicos">Serviços</a><a class="pill" href="#contato">Contato</a></nav>
 </header>
-<div class="menu-painel" id="menu-painel" hidden>
-  <nav aria-label="Menu do celular">
-    <a href="#vitrine">Modelos</a>
-    <a href="#oficios">Ofícios</a>
-    <a href="#processo">Processo</a>
-    <a href="#contato">Contato</a>
-  </nav>
-  <p class="mono menu-painel-cont"><a href="mailto:hello@kinorastudio.ch">hello@kinorastudio.ch</a><br><a href="https://wa.me/41762443776" target="_blank" rel="noopener">+41 76 244 37 76</a></p>
-</div>
+
+<div class="fio" aria-hidden="true"><i class="fio-luz"></i><i class="fio-ponta"></i></div>
+<div class="grao" aria-hidden="true"></div>
 
 <main id="conteudo">
-  <!-- 1 · TOPO: a luz do estúdio acende e revela o nome -->
-  <section class="topo" id="topo" aria-labelledby="titulo">
-    <!-- o estúdio (render do Blender): a cena sem o nome embaixo, a cena com o nome em cima (revelada da linha do chão),
-         e o brilho recortado pela máscara das letras -->
-    <div class="estudio" aria-hidden="true">
-      <picture class="cena cena-fundo">
-        <source media="(max-aspect-ratio: 4/5)" srcset="img/nome-fundo-retrato-v2.webp">
-        <img src="img/nome-fundo-v2.webp" alt="" width="2880" height="1620" decoding="async">
-      </picture>
-      <picture class="cena cena-nome">
-        <source media="(max-aspect-ratio: 4/5)" srcset="img/nome-cena-retrato-v2.webp">
-        <img src="img/nome-cena-v2.webp" alt="" width="2880" height="1620" fetchpriority="high" decoding="async">
-      </picture>
-      <!-- halo das luzes: a mesma cena, desfocada e somada por cima (como o brilho de uma lente) -->
-      <picture class="cena cena-halo">
-        <source media="(max-aspect-ratio: 4/5)" srcset="img/nome-fundo-retrato-v2.webp">
-        <img src="img/nome-fundo-v2.webp" alt="" width="2880" height="1620" decoding="async">
-      </picture>
-      <div class="nome-brilho"><i class="faixa-luz"></i></div>
-      <canvas class="poeira" width="16" height="16" data-decorativo data-pronto="1" data-so-hero></canvas>
-      <span class="horizonte"></span>
-      <span class="risco"></span>
-    </div>
-    <h1 class="vh" id="titulo">Kinora, estúdio digital de sites, aplicativos, filmes, motion, 3D e IA</h1>
-    <span id="topo-estado" hidden>entrando</span>
+<section class="hero" id="topo">
+ <div class="brilho" aria-hidden="true"></div>
+ <p class="rotulo entra" style="--d:.2"><span class="so-largo">Estúdio digital · Sites, filmes, motion, 3D e IA</span><span class="so-curto" aria-hidden="true">Estúdio digital · sites e filmes</span></p>
+ <p class="sr" translate="no">Kinora</p>
+ <div class="nome" aria-hidden="true">
+  <span class="nome-base" translate="no">KINORA</span>
+  <span class="nome-halo" translate="no">KINORA</span>
+  <span class="nome-brilho" translate="no">KINORA</span>
+  <i class="cortina c1"></i><i class="cortina c2"></i>
+ </div>
+ <div class="projetor" aria-hidden="true"><i class="feixe"></i><canvas class="poeira" data-decorativo></canvas></div>
+ <canvas class="luz" aria-hidden="true" data-decorativo></canvas>
+ <div class="linha">
+  <h1 class="entra" style="--d:.7">Sites com cara de comercial. <span>Filmes, motion e 3D no mesmo estúdio.</span></h1>
+  <div class="botoes entra" style="--d:.8"><a class="b1" href="#modelos">Ver os modelos</a><a class="b2" href="https://wa.me/41762443776?text=Ol%C3%A1%2C%20Kinora!%20Vim%20pelo%20site%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">WhatsApp</a></div>
+ </div>
+</section>
 
-    <div class="topo-base">
-      <p class="olho mono"><span class="ponto" aria-hidden="true"></span>Estúdio digital</p>
-      <p class="lead">Sites, aplicativos, filmes publicitários, motion, 3D e automações com IA, feitos sob medida para cada marca.</p>
-      <div class="acoes">
-        <a class="btn btn-prata" href="#vitrine">Ver os modelos de site</a>
-        <a class="btn btn-linha" href="https://wa.me/41762443776?text=Ol%C3%A1%2C%20Kinora!%20Quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">Conversar no WhatsApp</a>
+<section class="vitrine" id="modelos" aria-labelledby="t-modelos">
+ <h2 class="sr" id="t-modelos">Modelos de site animados</h2>
+ <div class="janela">
+  <div class="trilho" style="--d:.95">
+   <div class="fila" data-dir="-1" data-vel="34" data-x0="0" data-x0m="0">
+    <figure class="c v nosso"><img src="media/videos/k-noir-v5.webp" alt="Trabalho da Kinora: filme do perfume Kinora Noir" width="720" height="1280" decoding="async"><video muted playsinline loop preload="none" data-src="media/videos/k-noir-v5.mp4" aria-hidden="true"></video><span class="selo" aria-hidden="true">Kinora</span><figcaption>Filme · Kinora Noir</figcaption></figure>
+    <figure class="c l"><img src="media/modelos/x22-horizon-v5.webp" alt="Modelo de site: ciência e espaço" width="1280" height="720" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos/x22-horizon-v5.mp4" aria-hidden="true"></video><figcaption>Ciência e espaço</figcaption></figure>
+    <figure class="c v nosso"><img src="media/videos/lata-loop-v5.webp" alt="Trabalho da Kinora: comercial Super Lata, a lata abre e o refrigerante espirra" width="720" height="1280" decoding="async"><video muted playsinline loop preload="none" data-src="media/videos/lata-loop-v5.mp4" aria-hidden="true"></video><span class="selo" aria-hidden="true">Kinora</span><figcaption>Comercial · Super Lata</figcaption></figure>
+    <figure class="c l"><img src="media/modelos/x19-molt-v6.webp" alt="Modelo de site: tecnologia" width="1280" height="720" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos/x19-molt-v6.mp4" aria-hidden="true"></video><figcaption>Tecnologia</figcaption></figure>
+    <figure class="c l"><img src="media/modelos/x05-veldrah-v6.webp" alt="Modelo de site: editorial" width="1280" height="720" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos/x05-veldrah-v6.mp4" aria-hidden="true"></video><figcaption>Editorial</figcaption></figure>
+    <figure class="c m"><img src="media/modelos/x01-mayumi-v5.webp" alt="Modelo de site: hospedagem e spa" width="1280" height="720" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos/x01-mayumi-v5.mp4" aria-hidden="true"></video><figcaption>Hospedagem e spa</figcaption></figure>
+    <figure class="c s" style="--op:34% 50%"><img src="media/modelos/x14-cardinal-v5.webp" alt="Modelo de site: moda e tecidos" width="1280" height="720" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos/x14-cardinal-v5.mp4" aria-hidden="true"></video><figcaption>Moda e tecidos</figcaption></figure>
+    <figure class="c l"><img src="media/modelos/x06-mystral-v5.webp" alt="Modelo de site: náutica" width="1280" height="720" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos/x06-mystral-v5.mp4" aria-hidden="true"></video><figcaption>Náutica</figcaption></figure>
+    <figure class="c l nosso"><img src="media/modelos/k-brasa-v6.webp" alt="Trabalho da Kinora: site de uma churrascaria, marca inventada" width="1280" height="720" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos/k-brasa-v6.mp4" aria-hidden="true"></video><span class="selo" aria-hidden="true">Kinora</span><figcaption>Churrascaria · marca inventada</figcaption></figure>
+    <figure class="c m"><img src="media/modelos/p20-ophidia-v5.webp" alt="Modelo de site: joalheria" width="1280" height="720" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos/p20-ophidia-v5.mp4" aria-hidden="true"></video><figcaption>Joalheria</figcaption></figure>
+    <figure class="c l"><img src="media/modelos/x20-refrakt-v6.webp" alt="Modelo de site: laboratório óptico" width="1280" height="720" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos/x20-refrakt-v6.mp4" aria-hidden="true"></video><figcaption>Laboratório óptico</figcaption></figure>
+    <figure class="c s" style="--op:62% 50%"><img src="media/modelos/x13-snobbird-v5.webp" alt="Modelo de site: jogo e aplicativo" width="1280" height="720" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos/x13-snobbird-v5.mp4" aria-hidden="true"></video><figcaption>Jogo e aplicativo</figcaption></figure>
+    <figure class="c l"><img src="media/modelos/x24-ember-v5.webp" alt="Modelo de site: relojoaria" width="1280" height="720" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos/x24-ember-v5.mp4" aria-hidden="true"></video><figcaption>Relojoaria</figcaption></figure>
+    <figure class="c m"><img src="media/modelos/x16-romano-v5.webp" alt="Modelo de site: resort" width="1280" height="720" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos/x16-romano-v5.mp4" aria-hidden="true"></video><figcaption>Resort</figcaption></figure>
+    <figure class="c l"><img src="media/modelos/x03-vyra-v5.webp" alt="Modelo de site: tecnologia vestível" width="1280" height="720" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos/x03-vyra-v5.mp4" aria-hidden="true"></video><figcaption>Tecnologia vestível</figcaption></figure>
+    <figure class="c s" style="--op:48% 50%"><img src="media/modelos/p21-aloohxi-v5.webp" alt="Modelo de site: tratamento de água" width="1280" height="798" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos/p21-aloohxi-v5.mp4" aria-hidden="true"></video><figcaption>Tratamento de água</figcaption></figure>
+    <figure class="c l"><img src="media/modelos/x25-kristall-v6.webp" alt="Modelo de site: hotel de inverno" width="1280" height="720" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos/x25-kristall-v6.mp4" aria-hidden="true"></video><figcaption>Hotel de inverno</figcaption></figure>
+    <figure class="c m"><img src="media/modelos/x18-inkwell-v5.webp" alt="Modelo de site: estúdio de design" width="1280" height="720" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos/x18-inkwell-v5.mp4" aria-hidden="true"></video><figcaption>Estúdio de design</figcaption></figure>
+   </div>
+  </div>
+  <div class="trilho" style="--d:1.05">
+   <div class="fila" data-dir="1" data-vel="26" data-x0="520" data-x0m="300">
+    <figure class="c l"><img src="media/modelos/x10-longyu-v5.webp" alt="Modelo de site: aquarismo" width="1280" height="720" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos/x10-longyu-v5.mp4" aria-hidden="true"></video><figcaption>Aquarismo</figcaption></figure>
+    <figure class="c v nosso"><img src="media/videos/k-grao-v5.webp" alt="Trabalho da Kinora: comercial do café Grão Norte" width="720" height="1280" decoding="async"><video muted playsinline loop preload="none" data-src="media/videos/k-grao-v5.mp4" aria-hidden="true"></video><span class="selo" aria-hidden="true">Kinora</span><figcaption>Comercial · Grão Norte</figcaption></figure>
+    <figure class="c s" style="--op:20% 50%"><img src="media/modelos/x11-paradise-v5.webp" alt="Modelo de site: arte e editorial" width="1280" height="720" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos/x11-paradise-v5.mp4" aria-hidden="true"></video><figcaption>Arte e editorial</figcaption></figure>
+    <figure class="c l nosso"><img src="media/modelos/k-maison-v5.webp" alt="Trabalho da Kinora: site de um ateliê de sobrancelhas, marca inventada" width="1280" height="720" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos/k-maison-v5.mp4" aria-hidden="true"></video><span class="selo" aria-hidden="true">Kinora</span><figcaption>Ateliê de sobrancelhas · marca inventada</figcaption></figure>
+    <figure class="c l"><img src="media/modelos/x08-scarabyte-v5.webp" alt="Modelo de site: cibersegurança" width="1280" height="720" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos/x08-scarabyte-v5.mp4" aria-hidden="true"></video><figcaption>Cibersegurança</figcaption></figure>
+    <figure class="c m"><img src="media/modelos/x12-norro-v6.webp" alt="Modelo de site: hospedagem no Ártico" width="1280" height="720" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos/x12-norro-v6.mp4" aria-hidden="true"></video><figcaption>Hospedagem no Ártico</figcaption></figure>
+    <figure class="c l"><img src="media/modelos/x04-elevation-v5.webp" alt="Modelo de site: refúgio na montanha" width="1280" height="720" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos/x04-elevation-v5.mp4" aria-hidden="true"></video><figcaption>Refúgio na montanha</figcaption></figure>
+    <figure class="c m"><img src="media/modelos/x21-thrml-v6.webp" alt="Modelo de site: esporte e saúde" width="1280" height="720" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos/x21-thrml-v6.mp4" aria-hidden="true"></video><figcaption>Esporte e saúde</figcaption></figure>
+    <figure class="c v nosso"><img src="media/videos/k-orva-v5.webp" alt="Trabalho da Kinora: motion da garrafa ORVA" width="720" height="1280" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/videos/k-orva-v5.mp4" aria-hidden="true"></video><span class="selo" aria-hidden="true">Kinora</span><figcaption>Motion · ORVA</figcaption></figure>
+    <figure class="c l"><img src="media/modelos/p23-yugen-v5.webp" alt="Modelo de site: cutelaria japonesa" width="1280" height="720" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos/p23-yugen-v5.mp4" aria-hidden="true"></video><figcaption>Cutelaria japonesa</figcaption></figure>
+    <figure class="c s"><img src="media/modelos/x09-vulka-v5.webp" alt="Modelo de site: esqui e aventura" width="1280" height="720" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos/x09-vulka-v5.mp4" aria-hidden="true"></video><figcaption>Esqui e aventura</figcaption></figure>
+    <figure class="c l"><img src="media/modelos/x15-grecow-v5.webp" alt="Modelo de site: chocolateria" width="1280" height="720" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos/x15-grecow-v5.mp4" aria-hidden="true"></video><figcaption>Chocolateria</figcaption></figure>
+    <figure class="c m"><img src="media/modelos/x23-kleos-v6.webp" alt="Modelo de site: consultoria" width="1280" height="720" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos/x23-kleos-v6.mp4" aria-hidden="true"></video><figcaption>Consultoria</figcaption></figure>
+    <figure class="c m"><img src="media/modelos/x07-altura-v5.webp" alt="Modelo de site: imóveis de luxo" width="1280" height="720" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos/x07-altura-v5.mp4" aria-hidden="true"></video><figcaption>Imóveis de luxo</figcaption></figure>
+    <figure class="c s" style="--op:30% 50%"><img src="media/modelos/p22-atom-v5.webp" alt="Modelo de site: consultoria ESG" width="1280" height="756" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos/p22-atom-v5.mp4" aria-hidden="true"></video><figcaption>Consultoria ESG</figcaption></figure>
+    <figure class="c l"><img src="media/modelos/x02-pierce-v5.webp" alt="Modelo de site: destilaria" width="1280" height="720" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos/x02-pierce-v5.mp4" aria-hidden="true"></video><figcaption>Destilaria</figcaption></figure>
+    <figure class="c m"><img src="media/modelos/x26-lumare-v6.webp" alt="Modelo de site: cosméticos" width="1280" height="720" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos/x26-lumare-v6.mp4" aria-hidden="true"></video><figcaption>Cosméticos</figcaption></figure>
+    <figure class="c l"><img src="media/modelos/x17-sora-v5.webp" alt="Modelo de site: arquitetura" width="1280" height="720" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos/x17-sora-v5.mp4" aria-hidden="true"></video><figcaption>Arquitetura</figcaption></figure>
+   </div>
+  </div>
+ </div>
+ <div class="vitrine-pe entra" style="--d:1.2">
+  <p class="dica"><span class="so-mouse">6 trabalhos nossos e 30 modelos · passe o mouse para pausar · arraste</span><span class="so-toque">Trabalhos nossos e modelos · toque para pausar</span></p>
+  <button class="pausa" type="button" aria-pressed="false">Pausar</button>
+ </div>
+</section>
+
+<section class="sec" id="servicos">
+ <div class="sobe">
+  <p class="rotulo liga">Serviços</p><h2>Um estúdio, seis ofícios. Escolha o que entra em cena.</h2>
+  <div class="tela-caixa" aria-hidden="true">
+  <div class="tela-halo"></div>
+  <div class="tela">
+   <div class="tq on" data-leg="Site · churrascaria"><img src="media/modelos/k-brasa-v6.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos/k-brasa-v6.mp4"></video></div>
+   <div class="tq" data-leg="Painel e app de reservas">
+    <div class="ta">
+     <div class="ta-pc">
+      <div class="ta-lado"><b translate="no">AURELIA</b><span class="on">Painel</span><span>Pedidos</span><span>Reservas</span><span>Estoque</span></div>
+      <div class="ta-main">
+       <div class="ta-topo"><small>Bistrô Aurelia</small><strong>Painel de hoje</strong></div>
+       <div class="ta-kpis"><span><small>Pedidos</small><b>128</b></span><span><small>Reservas</small><b>37</b></span><span><small>Estoque baixo</small><b>3</b></span></div>
+       <div class="ta-barras"><i style="--h:.46;--i:0"></i><i style="--h:.58;--i:1"></i><i style="--h:.5;--i:2"></i><i style="--h:.7;--i:3"></i><i style="--h:.82;--i:4"></i><i style="--h:1;--i:5"></i><i style="--h:.74;--i:6"></i></div>
       </div>
+     </div>
+     <div class="ta-cel"><b translate="no">AURELIA</b><small>Reservar mesa</small><span class="ta-h">19:30</span><span class="ta-h sel">20:00</span><span class="ta-h">20:30</span><span class="ta-ok">Reserva confirmada ✓</span></div>
     </div>
-  </section>
-
-  <!-- 2 · VITRINE: carrossel grande dos modelos de site -->
-  <section class="vitrine" id="vitrine" aria-labelledby="tit-vit">
-    <div class="vit-estudio" aria-hidden="true"></div>
-    <header class="sec-cab vit-cab">
-      <p class="olho mono"><span class="ponto" aria-hidden="true"></span>Modelos de site</p>
-      <h2 class="h2" id="tit-vit">Sites que parecem <span class="fraco">um comercial da marca.</span></h2>
-      <p class="sec-txt">Uma vitrine de modelos de referência, com imagem de cinema e movimento desenhado. É desse nível que partimos para criar o site da sua marca.</p>
-    </header>
-
-    <div class="vit-palco" id="vit-palco" role="region" aria-roledescription="carrossel" aria-label="Modelos de site. Use as setas do teclado para trocar." tabindex="0">
-      <div class="vit-cone" aria-hidden="true"></div>
-      <ul class="vit-trilho">
-        <li class="vit-item" data-v="modelos/m01-refrakt" data-nicho="Óptica e tecnologia" data-desc="Um prisma de vidro abre a luz em espectro; cada seção ganha uma cor." aria-roledescription="slide" aria-label="1 de 12: Óptica e tecnologia">
-          <div class="vit-tela"><div class="vit-barra" aria-hidden="true"><i></i><i></i><i></i><span class="mono" translate="no">refrakt</span></div>
-            <div class="vit-midia"><img class="vit-poster" src="modelos/m01-refrakt-1600.webp" width="1600" height="900" alt="Modelo de site para um laboratório de óptica: prisma de vidro e luz em arco-íris sobre fundo preto" decoding="async"><video muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div>
-          </div>
-        </li>
-        <li class="vit-item" data-v="modelos/m02-cardinal" data-nicho="Ateliê de moda" data-desc="Um cardeal vermelho atravessa a tela e vira a cor da coleção." aria-roledescription="slide" aria-label="2 de 12: Ateliê de moda">
-          <div class="vit-tela"><div class="vit-barra" aria-hidden="true"><i></i><i></i><i></i><span class="mono" translate="no">maison cardinal</span></div>
-            <div class="vit-midia"><img class="vit-poster" src="modelos/m02-cardinal-1600.webp" width="1600" height="900" alt="Modelo de site para um ateliê de alfaiataria: cardeal vermelho sobre fundo creme" loading="lazy" decoding="async"><video muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div>
-          </div>
-        </li>
-        <li class="vit-item" data-v="modelos/m03-romano" data-nicho="Clube privado" data-desc="Uma cidade submersa que a câmera atravessa até chegar ao salão." aria-roledescription="slide" aria-label="3 de 12: Clube privado">
-          <div class="vit-tela"><div class="vit-barra" aria-hidden="true"><i></i><i></i><i></i><span class="mono" translate="no">romano reserve</span></div>
-            <div class="vit-midia"><img class="vit-poster" src="modelos/m03-romano-1600.webp" width="1600" height="900" alt="Modelo de site para um clube privado: cidade submersa com cúpulas douradas e um tubarão" loading="lazy" decoding="async"><video muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div>
-          </div>
-        </li>
-        <li class="vit-item" data-v="modelos/m04-elevation" data-nicho="Imobiliária de montanha" data-desc="Montanhas em luz dourada e um título que se abre sobre a paisagem." aria-roledescription="slide" aria-label="4 de 12: Imobiliária de montanha">
-          <div class="vit-tela"><div class="vit-barra" aria-hidden="true"><i></i><i></i><i></i><span class="mono" translate="no">elevation house</span></div>
-            <div class="vit-midia"><img class="vit-poster" src="modelos/m04-elevation-1600.webp" width="1600" height="900" alt="Modelo de site para uma imobiliária alpina: montanhas e lago em luz de fim de tarde" loading="lazy" decoding="async"><video muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div>
-          </div>
-        </li>
-        <li class="vit-item" data-v="modelos/m05-snobbird" data-nicho="Marca jovem com mascote" data-desc="Um personagem em 3D que reage a quem visita, com humor e cor." aria-roledescription="slide" aria-label="5 de 12: Marca jovem com mascote">
-          <div class="vit-tela"><div class="vit-barra" aria-hidden="true"><i></i><i></i><i></i><span class="mono" translate="no">snobbird</span></div>
-            <div class="vit-midia"><img class="vit-poster" src="modelos/m05-snobbird-1600.webp" width="1600" height="900" alt="Modelo de site para uma marca jovem: avestruz em 3D de suéter vermelho sobre fundo amarelo" loading="lazy" decoding="async"><video muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div>
-          </div>
-        </li>
-        <li class="vit-item" data-v="modelos/m06-horizon" data-nicho="Ciência e deep-tech" data-desc="Um buraco negro com anel de luz e os dados entrando em cascata." aria-roledescription="slide" aria-label="6 de 12: Ciência e deep-tech">
-          <div class="vit-tela"><div class="vit-barra" aria-hidden="true"><i></i><i></i><i></i><span class="mono" translate="no">horizon</span></div>
-            <div class="vit-midia"><img class="vit-poster" src="modelos/m06-horizon-1600.webp" width="1600" height="900" alt="Modelo de site para uma empresa de ciência: buraco negro com anel de luz dourada" loading="lazy" decoding="async"><video muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div>
-          </div>
-        </li>
-        <li class="vit-item" data-v="modelos/m07-grecow" data-nicho="Chocolataria" data-desc="Um rio de chocolate num vale e, depois, a fábrica por dentro." aria-roledescription="slide" aria-label="7 de 12: Chocolataria">
-          <div class="vit-tela"><div class="vit-barra" aria-hidden="true"><i></i><i></i><i></i><span class="mono" translate="no">grecow valley</span></div>
-            <div class="vit-midia"><img class="vit-poster" src="modelos/m07-grecow-1600.webp" width="1600" height="900" alt="Modelo de site para uma chocolataria: rio de chocolate com doces nas margens" loading="lazy" decoding="async"><video muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div>
-          </div>
-        </li>
-        <li class="vit-item" data-v="modelos/m08-norro" data-nicho="Cabanas e hospedagem" data-desc="Uma cabana de vidro sob a aurora: do frio de fora ao fogo de dentro." aria-roledescription="slide" aria-label="8 de 12: Cabanas e hospedagem">
-          <div class="vit-tela"><div class="vit-barra" aria-hidden="true"><i></i><i></i><i></i><span class="mono" translate="no">norrø lodge</span></div>
-            <div class="vit-midia"><img class="vit-poster" src="modelos/m08-norro-1600.webp" width="1600" height="900" alt="Modelo de site para cabanas nórdicas: janela de vidro com aurora boreal e gelo" loading="lazy" decoding="async"><video muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div>
-          </div>
-        </li>
-        <li class="vit-item" data-v="modelos/m09-scarabyte" data-nicho="Cibersegurança" data-desc="Um escaravelho de ouro e rubi como símbolo de proteção." aria-roledescription="slide" aria-label="9 de 12: Cibersegurança">
-          <div class="vit-tela"><div class="vit-barra" aria-hidden="true"><i></i><i></i><i></i><span class="mono" translate="no">scarabyte</span></div>
-            <div class="vit-midia"><img class="vit-poster" src="modelos/m09-scarabyte-1600.webp" width="1600" height="900" alt="Modelo de site para cibersegurança: escaravelho dourado com olhos de rubi" loading="lazy" decoding="async"><video muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div>
-          </div>
-        </li>
-        <li class="vit-item" data-v="modelos/m10-kristall" data-nicho="Hotel de inverno" data-desc="Uma vila de neve dentro de um globo de vidro, com luz de lareira." aria-roledescription="slide" aria-label="10 de 12: Hotel de inverno">
-          <div class="vit-tela"><div class="vit-barra" aria-hidden="true"><i></i><i></i><i></i><span class="mono" translate="no">kristall</span></div>
-            <div class="vit-midia"><img class="vit-poster" src="modelos/m10-kristall-1600.webp" width="1600" height="900" alt="Modelo de site para um hotel de inverno: vila com neve dentro de um globo de vidro" loading="lazy" decoding="async"><video muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div>
-          </div>
-        </li>
-        <li class="vit-item" data-v="modelos/m11-molt" data-poster="-v2" data-nicho="Tecnologia e IA" data-desc="Metal líquido que muda de forma, como o próprio produto." aria-roledescription="slide" aria-label="11 de 12: Tecnologia e IA">
-          <div class="vit-tela"><div class="vit-barra" aria-hidden="true"><i></i><i></i><i></i><span class="mono" translate="no">mölt</span></div>
-            <div class="vit-midia"><img class="vit-poster" src="modelos/m11-molt-1600-v2.webp" width="1600" height="900" alt="Modelo de site para uma empresa de tecnologia: painel de metal líquido prateado" loading="lazy" decoding="async"><video muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div>
-          </div>
-        </li>
-        <li class="vit-item" data-v="modelos/m12-pierce" data-nicho="Bebida premium" data-desc="Tempestade, navio e garrafa: a história antes do rótulo." aria-roledescription="slide" aria-label="12 de 12: Bebida premium">
-          <div class="vit-tela"><div class="vit-barra" aria-hidden="true"><i></i><i></i><i></i><span class="mono" translate="no">pierce</span></div>
-            <div class="vit-midia"><img class="vit-poster" src="modelos/m12-pierce-1600.webp" width="1600" height="900" alt="Modelo de site para uma marca de rum: navio na tempestade em mar escuro" loading="lazy" decoding="async"><video muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video></div>
-          </div>
-        </li>
-      </ul>
-      <div class="vit-reflexo" aria-hidden="true"></div>
-      <div class="vit-piso" aria-hidden="true"></div>
+   </div>
+   <div class="tq vert" data-leg="Filme · Kinora Noir" style="--p:url(media/videos/k-noir-v5.webp)"><img class="frente" src="media/videos/k-noir-v5.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"><video class="frente" muted playsinline loop preload="none" data-src="media/videos/k-noir-v5.mp4"></video></div>
+   <div class="tq vert" data-leg="Motion · ORVA" style="--p:url(media/videos/k-orva-v5.webp)"><img class="frente" src="media/videos/k-orva-v5.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"><video class="frente" muted playsinline loop preload="none" data-src="media/videos/k-orva-v5.mp4"></video></div>
+   <div class="tq vert" data-leg="Garrafa em 3D · ORVA" style="--p:url(media/videos/orva-loop-v2.webp)"><img class="frente" src="media/videos/orva-loop-v2.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"><video class="frente" muted playsinline loop preload="none" data-src="media/videos/orva-loop-v2.mp4"></video></div>
+   <div class="tq" data-leg="Assistente no WhatsApp">
+    <div class="ti">
+     <div class="ti-cel">
+      <div class="ti-topo"><span class="ti-av">T</span><span translate="no">Torra Alta</span></div>
+      <p class="ti-m cli" style="--i:0">Vocês entregam café em grão em Zurique na sexta?</p>
+      <p class="ti-m ag" style="--i:1">Entregamos, sim. Quer repetir o último pedido?</p>
+      <p class="ti-m cli" style="--i:2">Quero, por favor.</p>
+      <p class="ti-m ag" style="--i:3">Pedido 2417 confirmado ✓</p>
+     </div>
+     <ul class="ti-passos"><li style="--i:0">Mensagem recebida</li><li style="--i:1">Entende o pedido</li><li style="--i:2">Agenda a entrega</li><li style="--i:3">Envia o recibo</li></ul>
     </div>
+   </div>
+  </div>
+  </div>
+  <p class="tela-leg" aria-hidden="true"><b>Na tela · <span class="tela-n">01</span></b><span class="tela-t">Site · churrascaria</span></p>
+ </div>
+ <ol class="lista">
+  <li style="--i:0"><a class="it" href="#modelos"><b>01</b><span class="it-t"><h3>Sites e lojas virtuais</h3><small>Site da empresa, loja e página de venda</small></span><span class="seta" aria-hidden="true">→</span></a></li>
+  <li style="--i:1"><a class="it" href="#apps"><b>02</b><span class="it-t"><h3>Aplicativos e sistemas</h3><small>Agendamento, pedidos, painel e área do cliente</small></span><span class="seta" aria-hidden="true">→</span></a></li>
+  <li style="--i:2"><a class="it" href="#videos"><b>03</b><span class="it-t"><h3>Filmes e comerciais</h3><small>Comerciais, vídeos UGC e filmes de marca</small></span><span class="seta" aria-hidden="true">→</span></a></li>
+  <li style="--i:3"><a class="it" href="#videos"><b>04</b><span class="it-t"><h3>Animação e motion</h3><small>Logos, títulos e anúncios animados</small></span><span class="seta" aria-hidden="true">→</span></a></li>
+  <li style="--i:4"><a class="it" href="#videos"><b>05</b><span class="it-t"><h3>Produção em 3D</h3><small>O seu produto em 3D, em vídeo ou no site</small></span><span class="seta" aria-hidden="true">→</span></a></li>
+  <li style="--i:5"><a class="it" href="#assistente"><b>06</b><span class="it-t"><h3>Inteligência artificial e automação</h3><small>Assistente que atende e tarefas que se fazem sozinhas</small></span><span class="seta" aria-hidden="true">→</span></a></li>
+ </ol>
+</section>
 
-    <div class="vit-info">
-      <div class="vit-legenda">
-        <p class="vit-conta mono"><span id="vit-n">01</span><span class="vit-de"> / 12</span></p>
-        <div class="vit-txt" aria-live="polite">
-          <h3 class="vit-nicho" id="vit-nicho">Óptica e tecnologia</h3>
-          <p class="vit-desc" id="vit-desc">Um prisma de vidro abre a luz em espectro; cada seção ganha uma cor.</p>
-        </div>
+<section class="oq" id="o-que-fazemos">
+ <div class="sobe"><p class="rotulo liga">O que fazemos</p><h2 class="revela">O site é a estreia. <span>Vídeos, aplicativos e um assistente mantêm a sua marca em cartaz.</span></h2></div>
+
+ <article class="bloco" id="videos">
+  <div class="sobe">
+   <p class="n">01 · Vídeos</p>
+   <h3>UGC, comerciais e motion</h3>
+   <p class="txt">Vídeos verticais feitos para o Instagram, o TikTok e os anúncios: com cara de gente real, de comercial de cinema ou animados.</p>
+   <ul class="tags"><li>Vídeos UGC</li><li>Comerciais</li><li>Motion design</li><li>Reels e anúncios</li></ul>
+   <p class="mini"><span class="so-mouse">Clique num vídeo para ver com som.</span><span class="so-toque">Toque num vídeo para ver com som.</span></p>
+  </div>
+  <div class="fones sobe" style="--d:.12">
+   <div class="fone alto so-trecho" role="img" aria-label="Trecho do comercial Super Lata: a lata abre e o refrigerante espirra"><img src="media/videos/lata-loop-v5.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/videos/lata-loop-v5.mp4" aria-hidden="true"></video><span class="tag" aria-hidden="true">COMERCIAL</span></div>
+   <button class="fone" type="button" data-full="media/videos/grao-full.mp4" aria-label="Ver o comercial Grão Norte com som"><img src="media/videos/grao-loop.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/videos/grao-loop.mp4" aria-hidden="true"></video><span class="tag" aria-hidden="true">COMERCIAL</span><span class="som" aria-hidden="true">▶ Ver com som</span></button>
+   <button class="fone alto" type="button" data-full="media/videos/noir-full.mp4" aria-label="Ver o filme Kinora Noir com som"><img src="media/videos/noir-loop.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/videos/noir-loop.mp4" aria-hidden="true"></video><span class="tag" aria-hidden="true">FILME</span><span class="som" aria-hidden="true">▶ Ver com som</span></button>
+   <button class="fone" type="button" data-full="media/videos/orva-full.mp4" aria-label="Ver o motion ORVA com som"><img src="media/videos/orva-loop-v2.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/videos/orva-loop-v2.mp4" aria-hidden="true"></video><span class="tag" aria-hidden="true">MOTION</span><span class="som" aria-hidden="true">▶ Ver com som</span></button>
+  </div>
+ </article>
+
+ <article class="bloco" id="apps">
+  <div class="sobe">
+   <p class="n">02 · Apps</p>
+   <h3>Aplicativos e sistemas</h3>
+   <p class="txt">Feitos sob medida para a sua empresa, do pedido ao pagamento, no celular e no computador.</p>
+   <ul class="tags"><li>Apps para celular</li><li>Sistemas para empresas</li><li>Lojas e pagamentos</li></ul>
+  </div>
+  <div class="demo sobe" style="--d:.12" role="img" aria-label="Demonstração de uma marca inventada: no celular, o cliente reserva uma mesa; no computador, o painel do restaurante recebe a reserva na hora.">
+   <p class="rot-demo" data-aviso aria-hidden="true">Demonstração</p>
+   <div class="nb" aria-hidden="true">
+    <div class="nb-tela">
+     <div class="nb-lado"><span class="nb-logo" translate="no">AURELIA</span><span class="on">Painel</span><span>Pedidos</span><span>Reservas</span><span>Estoque</span><span>Equipe</span></div>
+     <div class="nb-main">
+      <div class="nb-topo"><div><small>Bistrô Aurelia</small><strong>Painel de hoje</strong></div><span class="nb-vivo">ao vivo</span></div>
+      <div class="kpis">
+       <div class="kpi"><small>Pedidos</small><b data-k="pedidos">128</b><em>hoje</em></div>
+       <div class="kpi"><small>Reservas</small><b data-k="reservas">37</b><em>hoje</em></div>
+       <div class="kpi"><small>Estoque baixo</small><b>3</b><em>itens</em></div>
       </div>
-      <div class="vit-ctrl">
-        <button class="redondo" id="vit-ant" type="button" aria-label="Modelo anterior"><span aria-hidden="true">←</span></button>
-        <button class="vit-pausa mono" id="vit-pausa" type="button" aria-pressed="false">Pausar</button>
-        <button class="redondo" id="vit-prox" type="button" aria-label="Próximo modelo"><span aria-hidden="true">→</span></button>
+      <div class="nb-grade">
+       <div class="caixa"><small>Vendas da semana</small><div class="barras"><i style="--h:.46;--i:0"></i><i style="--h:.58;--i:1"></i><i style="--h:.5;--i:2"></i><i style="--h:.7;--i:3"></i><i style="--h:.82;--i:4"></i><i style="--h:1;--i:5"></i><i style="--h:.74;--i:6"></i></div><div class="dias"><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span><span>D</span></div></div>
+       <div class="caixa"><small>Agora</small><ul class="lista-vivo"><li class="novo fixo"><b>Reserva</b><span>Hoje, 20h · 4 pessoas</span><em>confirmada</em></li><li><b>Mesa 6</b><span>Risoto de cogumelos</span><em>na cozinha</em></li><li><b>Retirada</b><span>2 × focaccia</span><em>pronto</em></li><li><b>Entrega</b><span>Pedido 2416</span><em>a caminho</em></li></ul></div>
       </div>
+      <div class="nb-aviso">Nova reserva · hoje, 20h · 4 pessoas</div>
+     </div>
     </div>
-    <div class="vit-regua" role="group" aria-label="Escolher modelo"></div>
-    <span id="vit-estado" hidden>poster</span>
-  </section>
-
-  <!-- 3 · OFÍCIOS: cartões empilhados -->
-  <section class="oficios" id="oficios" aria-labelledby="tit-of">
-    <div class="of-estudio" aria-hidden="true"></div>
-    <header class="sec-cab">
-      <p class="olho mono"><span class="ponto" aria-hidden="true"></span>O que fazemos</p>
-      <h2 class="h2" id="tit-of">Um estúdio. <span class="fraco">Seis ofícios.</span></h2>
-      <p class="sec-txt">Escolha um ou junte vários. Cada cartão traz um trabalho nosso tocando ao lado.</p>
-    </header>
-
-    <div class="of-pilha">
-      <article class="of" id="of1" aria-labelledby="t1" style="--i:0">
-        <div class="of-texto">
-          <p class="of-num mono">01 · <span translate="no">Web Design &amp; Development</span></p>
-          <h3 class="h3" id="t1">Um site com ideia própria, imagem de cinema e movimento desenhado.</h3>
-          <ul class="of-itens"><li>Sites profissionais</li><li>Landing pages</li><li>Sites cinematográficos 3D</li><li>Lojas virtuais</li><li>Experiências interativas</li></ul>
-          <a class="of-cta" href="#contato" data-servico="Sites">Pedir um orçamento de site <span aria-hidden="true">→</span></a>
-        </div>
-        <figure class="of-obra">
-          <div class="of-tela of-tela-web" data-forma="larga">
-            <div class="vit-barra" aria-hidden="true"><i></i><i></i><i></i><span class="mono" id="janela-nome" translate="no">röstwerk</span></div>
-            <div class="of-rola">
-              <img src="img/p-roestwerk.webp" alt="Página inteira do site-modelo Röstwerk, uma torrefação" width="1200" height="4500" loading="lazy" decoding="async" class="ativa">
-              <img src="img/p-maisonarc.webp" alt="Página inteira do site-modelo Maison Arc, um estúdio de sobrancelhas" width="1200" height="4500" loading="lazy" decoding="async">
-              <img src="img/p-brasalenta.webp" alt="Página inteira do site-modelo Brasa Lenta, uma churrascaria" width="1200" height="3000" loading="lazy" decoding="async">
-              <img src="img/p-glanzwerk.webp" alt="Página inteira do site-modelo Glanzwerk, estética automotiva" width="1200" height="3000" loading="lazy" decoding="async">
-            </div>
-          </div>
-          <figcaption><b>Sites-modelo da Kinora</b><span translate="no">Röstwerk · Maison Arc · Brasa Lenta · Glanzwerk</span></figcaption>
-        </figure>
-      </article>
-
-      <article class="of" id="of2" aria-labelledby="t2" style="--i:1">
-        <div class="of-texto">
-          <p class="of-num mono">02 · <span translate="no">Apps &amp; Digital Solutions</span></p>
-          <h3 class="h3" id="t2">Aplicativos desenhados em volta da tarefa do seu cliente.</h3>
-          <ul class="of-itens"><li>Aplicativos</li><li>Plataformas SaaS</li><li>Sistemas personalizados</li><li>Soluções digitais para empresas</li></ul>
-          <a class="of-cta" href="#contato" data-servico="Apps">Pedir um orçamento de app <span aria-hidden="true">→</span></a>
-        </div>
-        <figure class="of-obra">
-          <div class="of-tela" data-forma="larga"><video muted loop playsinline preload="none" poster="vid/momentli.webp" src="vid/momentli.mp4" aria-label="O app Momentli em uso, sem som"></video></div>
-          <figcaption><b translate="no">Momentli</b><span>App de vídeo-presente criado pela Kinora</span></figcaption>
-        </figure>
-      </article>
-
-      <article class="of" id="of3" aria-labelledby="t3" style="--i:2">
-        <div class="of-texto">
-          <p class="of-num mono">03 · <span translate="no">Cinematic Films &amp; Advertising</span></p>
-          <h3 class="h3" id="t3">Filmes curtos para o celular, com luz e som pensados quadro a quadro.</h3>
-          <ul class="of-itens"><li>Vídeos publicitários</li><li>Comerciais de produtos</li><li>Campanhas cinematográficas</li><li>Conteúdo para redes sociais</li></ul>
-          <a class="of-cta" href="#contato" data-servico="Filmes">Pedir um orçamento de filme <span aria-hidden="true">→</span></a>
-        </div>
-        <figure class="of-obra">
-          <div class="of-tela" data-forma="alta"><video muted loop playsinline preload="none" poster="vid/noir.webp" src="vid/noir.mp4" aria-label="Filme do perfume Kinora Noir, sem som"></video></div>
-          <figcaption><b translate="no">Kinora Noir</b><span>Filme de perfume, 15 s, vertical</span></figcaption>
-        </figure>
-      </article>
-
-      <article class="of" id="of4" aria-labelledby="t4" style="--i:3">
-        <div class="of-texto">
-          <p class="of-num mono">04 · <span translate="no">Motion Design</span></p>
-          <h3 class="h3" id="t4">A sua marca em movimento: logotipo, produto e explicação.</h3>
-          <ul class="of-itens"><li>Animações 2D e 3D</li><li>Animação de logotipos</li><li>Apresentações de produtos</li><li>Identidade visual animada</li></ul>
-          <a class="of-cta" href="#contato" data-servico="Motion">Pedir um orçamento de motion <span aria-hidden="true">→</span></a>
-        </div>
-        <figure class="of-obra">
-          <div class="of-tela" data-forma="alta"><video muted loop playsinline preload="none" poster="vid/orva.webp" src="vid/orva.mp4" aria-label="Comercial animado da garrafa ORVA, sem som"></video></div>
-          <figcaption><b translate="no">ORVA</b><span>Comercial animado da garrafa · pessoas geradas por IA</span></figcaption>
-        </figure>
-      </article>
-
-      <article class="of" id="of5" aria-labelledby="t5" style="--i:4">
-        <div class="of-texto">
-          <p class="of-num mono">05 · <span translate="no">CGI &amp; 3D Production</span></p>
-          <h3 class="h3" id="t5">O seu produto modelado em 3D, sob luz de estúdio.</h3>
-          <ul class="of-itens"><li>Modelagem 3D</li><li>Renderizações fotorrealistas</li><li>Visualização de produtos</li><li>Efeitos visuais</li></ul>
-          <a class="of-cta" href="#contato" data-servico="CGI e 3D">Pedir um orçamento de 3D <span aria-hidden="true">→</span></a>
-        </div>
-        <figure class="of-obra">
-          <div class="of-tela" data-forma="larga"><video muted loop playsinline preload="none" poster="vid/cartao-limpo.webp" src="vid/cartao.mp4" data-inicio="9.5" aria-label="Render 3D do cartão de metal Kinora, sem som"></video></div>
-          <figcaption><b>Cartão de metal <span translate="no">Kinora</span></b><span>Render 3D com luz de estúdio</span></figcaption>
-        </figure>
-      </article>
-
-      <article class="of" id="of6" aria-labelledby="t6" style="--i:5">
-        <div class="of-texto">
-          <p class="of-num mono">06 · <span translate="no">AI &amp; Automation</span></p>
-          <h3 class="h3" id="t6">Agentes que respondem seus clientes e cuidam das tarefas repetidas.</h3>
-          <ul class="of-itens"><li>Assistentes inteligentes</li><li>Agentes de IA</li><li>Atendimento automatizado</li><li>Automações empresariais</li></ul>
-          <a class="of-cta" href="#contato" data-servico="IA e automação">Pedir um orçamento de IA <span aria-hidden="true">→</span></a>
-        </div>
-        <figure class="of-obra">
-          <div class="of-tela" data-forma="quadro"><video muted loop playsinline preload="none" poster="vid/agente.webp" src="vid/agente.mp4" aria-label="Agente de IA atendendo e fechando um pedido, sem som"></video></div>
-          <figcaption><b>Agente de atendimento</b><span>Recebe a mensagem, entende o pedido e fecha a venda</span></figcaption>
-        </figure>
-      </article>
+    <div class="nb-base"></div>
+   </div>
+   <div class="cel" aria-hidden="true">
+    <div class="cel-tela">
+     <div class="cel-topo"><b translate="no">AURELIA</b><small>Reservar mesa</small></div>
+     <div class="cel-dias"><span class="sel">Hoje</span><span>Sáb</span><span>Dom</span></div>
+     <div class="cel-pess"><span>Pessoas</span><b>− 4 +</b></div>
+     <span class="cel-rot">Horário</span>
+     <div class="cel-horas"><span>19:00</span><span>19:30</span><span class="sel" data-alvo>20:00</span><span>20:30</span><span>21:00</span><span>21:30</span></div>
+     <div class="cel-btn ok">Reserva confirmada ✓</div>
     </div>
-  </section>
+    <i class="dedo"></i>
+   </div>
+  </div>
+  <div class="creditos">
+   <p class="cred-tit" id="t-cred">O que dá para criar</p>
+   <dl class="cred" aria-labelledby="t-cred">
+    <div style="--i:0"><dt>Agendamento online</dt><dd>O cliente marca o horário sozinho, a qualquer hora.</dd></div>
+    <div style="--i:1"><dt>Loja e pedidos com pagamento</dt><dd>Pedido, pagamento e confirmação no mesmo lugar.</dd></div>
+    <div style="--i:2"><dt>Cardápio digital</dt><dd>Atualizado na hora e aberto pelo QR code da mesa.</dd></div>
+    <div style="--i:3"><dt>Área do cliente</dt><dd>Pedidos, faturas e arquivos com login próprio.</dd></div>
+    <div style="--i:4"><dt>Sistema de gestão</dt><dd>Estoque, vendas e equipe na mesma tela.</dd></div>
+    <div style="--i:5"><dt>Painel de números</dt><dd>Os números do dia em gráficos, sem planilha.</dd></div>
+    <div style="--i:6"><dt>Fidelidade e cupons</dt><dd>Pontos, cupons e um lembrete para o cliente voltar.</dd></div>
+    <div style="--i:7"><dt>Reservas</dt><dd>Mesa, quarto ou sala com confirmação automática.</dd></div>
+   </dl>
+   <p class="cred-fim">Uma produção <span translate="no">Kinora</span>, sob medida para a sua empresa.</p>
+  </div>
+ </article>
 
-
-  <!-- 5 · CONTATO -->
-  <section class="contato" id="contato" aria-labelledby="tit-cont">
-    <div class="cont-texto">
-      <p class="olho mono"><span class="ponto" aria-hidden="true"></span>Contato</p>
-      <h2 class="h2" id="tit-cont">Conte o que você quer criar. <span class="fraco">Site, filme, app ou automação.</span></h2>
-      <p class="sec-txt">Conte em poucas linhas o que você precisa. A mensagem sai pronta no seu WhatsApp ou no seu e-mail.</p>
-
-      <form class="form" id="form" novalidate>
-        <fieldset class="canal">
-          <legend class="mono">Enviar por</legend>
-          <input type="radio" name="canal" id="c-wa" value="wa" checked><label for="c-wa">WhatsApp</label>
-          <input type="radio" name="canal" id="c-email" value="email"><label for="c-email">E-mail</label>
-        </fieldset>
-        <div class="campo">
-          <label for="f-nome">Seu nome</label>
-          <input id="f-nome" name="nome" type="text" autocomplete="name" maxlength="80" aria-describedby="erro-nome" required>
-          <p class="erro" id="erro-nome" hidden>Escreva o seu nome para sabermos com quem falamos.</p>
-        </div>
-        <fieldset class="campo servs">
-          <legend>O que você precisa? <span class="opc">(opcional)</span></legend>
-          <div class="chips">
-            <button type="button" class="chip" aria-pressed="false" data-servico="Sites">Sites</button>
-            <button type="button" class="chip" aria-pressed="false" data-servico="Apps">Apps</button>
-            <button type="button" class="chip" aria-pressed="false" data-servico="Filmes">Filmes</button>
-            <button type="button" class="chip" aria-pressed="false" data-servico="Motion">Motion</button>
-            <button type="button" class="chip" aria-pressed="false" data-servico="CGI e 3D">CGI e 3D</button>
-            <button type="button" class="chip" aria-pressed="false" data-servico="IA e automação">IA e automação</button>
-          </div>
-          <p class="mono resumo" id="f-resumo" aria-live="polite">Nenhum serviço marcado</p>
-        </fieldset>
-        <div class="campo">
-          <label for="f-msg">Sua ideia, em poucas linhas</label>
-          <textarea id="f-msg" name="mensagem" rows="4" maxlength="800" aria-describedby="erro-msg f-conta" required></textarea>
-          <div class="campo-pe"><p class="erro" id="erro-msg" hidden>Conte um pouco mais (pelo menos 15 letras).</p><span class="mono conta" id="f-conta">0 / 800</span></div>
-        </div>
-        <button class="btn btn-prata btn-g" id="form-enviar" type="submit">Enviar pelo WhatsApp</button>
-        <div class="form-ok" id="form-ok" role="status" hidden>
-          <p><b>Pronto.</b> <span id="form-ok-txt">Abrimos o WhatsApp com a sua mensagem. É só tocar em enviar.</span></p>
-          <p class="mono">Não abriu? <a id="form-link" href="#">Abrir de novo</a></p>
-        </div>
-      </form>
+ <article class="bloco" id="assistente">
+  <div class="sobe">
+   <p class="n">03 · Assistente virtual</p>
+   <h3>Assistente virtual para empresas</h3>
+   <p class="txt">Um assistente que responde os seus clientes no WhatsApp e no site, entende o pedido e resolve, a qualquer hora.</p>
+   <ul class="tags"><li>WhatsApp</li><li>Atendimento automático</li><li>Agendamentos e pedidos</li></ul>
+  </div>
+  <div class="agente sobe" style="--d:.12">
+   <div class="chat" aria-label="Conversa de demonstração com o assistente de uma marca inventada">
+    <div class="chat-topo"><span class="av" aria-hidden="true">T</span><div><b translate="no">Torra Alta</b><small>Assistente · online</small></div></div>
+    <div class="msgs">
+     <div class="m cli">Oi! Vocês entregam café em grão em Zurique na sexta?</div>
+     <div class="m ag"><small>Assistente virtual</small>Entregamos, sim. Para sexta, o pedido fecha na quinta às 18h. Quer repetir o último: 2 × 500 g, torra média?</div>
+     <div class="m cli">Quero, por favor.</div>
+     <div class="m ag"><small>Assistente virtual</small>Pronto! Pedido 2417 confirmado, entrega na sexta entre 9h e 12h. O recibo já está no seu e-mail.</div>
     </div>
-    <aside class="cont-lado" aria-label="Contato direto">
-      <p class="mono cont-rot">Fale direto com o estúdio</p>
-      <a class="direto" href="mailto:hello@kinorastudio.ch"><span class="mono">E-mail</span><b>hello@kinorastudio.ch</b></a>
-      <a class="direto" href="https://wa.me/41762443776" target="_blank" rel="noopener"><span class="mono">WhatsApp</span><b>+41 76 244 37 76</b></a>
-      <!-- o que acontece depois da mensagem: o processo mora junto do contato -->
-      <div class="depois" id="processo" aria-labelledby="tit-proc">
-        <h3 class="depois-tit mono" id="tit-proc">Depois da sua mensagem</h3>
-        <div class="linha-luz" data-vertical>
-          <span class="linha-trilho" aria-hidden="true"><i class="linha-cheia"></i><i class="linha-ponta"></i></span>
-          <ol class="passos">
-            <li class="passo"><span class="passo-num mono" aria-hidden="true">01</span><h4>Conversa</h4><p>Você traz a ideia como ela está. Entendemos a sua marca, quem você quer alcançar e o que precisa acontecer.</p></li>
-            <li class="passo"><span class="passo-num mono" aria-hidden="true">02</span><h4>Direção</h4><p>Antes de produzir, você vê o caminho: referências, a primeira tela ou os primeiros quadros.</p></li>
-            <li class="passo"><span class="passo-num mono" aria-hidden="true">03</span><h4>Produção</h4><p>Desenhamos, filmamos, animamos e programamos, e testamos no celular e no computador.</p></li>
-            <li class="passo"><span class="passo-num mono" aria-hidden="true">04</span><h4>Estreia</h4><p>Colocamos no ar, entregamos os arquivos e ajustamos o que for preciso.</p></li>
-          </ol>
-        </div>
-      </div>
-    </aside>
-  </section>
+    <div class="chat-campo" aria-hidden="true"><span class="digita"></span><span class="ph">Mensagem</span></div>
+   </div>
+   <div class="ag-lado">
+    <p class="ag-tit">Atende, entende e resolve.</p>
+    <ol class="ag-passos">
+     <li class="ok"><b>01</b><div><strong>Mensagem recebida</strong><small>WhatsApp, site ou e-mail</small></div><em>OK</em></li>
+     <li class="ok"><b>02</b><div><strong>Entende o pedido</strong><small>produto, cidade e data</small></div><em>OK</em></li>
+     <li class="ok"><b>03</b><div><strong>Confere estoque e prazo</strong><small>no sistema da loja</small></div><em>OK</em></li>
+     <li class="ok"><b>04</b><div><strong>Agenda a entrega</strong><small>e avisa a equipe</small></div><em>OK</em></li>
+     <li class="ok"><b>05</b><div><strong>Envia o recibo</strong><small>por e-mail, na hora</small></div><em>OK</em></li>
+    </ol>
+    <p class="ag-fim mostra">Pedido resolvido</p>
+   </div>
+  </div>
+ </article>
+</section>
+
+<section class="ct" id="como">
+ <div class="sobe"><p class="rotulo liga">Como trabalhamos</p><h2>Da conversa à entrega, em quatro quadros.</h2></div>
+ <div class="pelicula sobe" style="--d:.1">
+  <i class="furos f1" aria-hidden="true"></i><i class="furos f2" aria-hidden="true"></i>
+  <ol class="quadros">
+   <li class="qf"><span class="qf-cod" aria-hidden="true">KINORA 35 ▸ 01A</span><b class="qf-n" aria-hidden="true">01</b><h3>Conversa</h3><p>Você conta o que precisa, pelo WhatsApp ou por e-mail.</p></li>
+   <li class="qf"><span class="qf-cod" aria-hidden="true">KINORA 35 ▸ 02A</span><b class="qf-n" aria-hidden="true">02</b><h3>Prévia</h3><p>Você assiste à primeira tela ou aos primeiros segundos, como um trailer, antes de decidir.</p><span class="gratis">GRÁTIS</span></li>
+   <li class="qf"><span class="qf-cod" aria-hidden="true">KINORA 35 ▸ 03A</span><b class="qf-n" aria-hidden="true">03</b><h3>Produção</h3><p>Desenhamos, filmamos, animamos, programamos e testamos.</p></li>
+   <li class="qf"><span class="qf-cod" aria-hidden="true">KINORA 35 ▸ 04A</span><b class="qf-n" aria-hidden="true">04</b><h3>Entrega</h3><p>Tudo no ar e nas suas mãos, com ajustes incluídos.</p></li>
+  </ol>
+  <i class="janela-luz" aria-hidden="true"></i>
+ </div>
+</section>
+
+<section class="ct" id="contato">
+ <div class="sobe"><p class="rotulo liga">Contato</p><h2 class="revela">Próxima sessão: a sua marca. <span>Mande o nome e assista ao trailer antes de decidir, por nossa conta.</span></h2></div>
+ <form class="campo sobe" id="form-contato" novalidate style="--d:.1">
+  <label class="sr" for="empresa">Nome da sua empresa ou @instagram</label>
+  <input id="empresa" name="empresa" type="text" maxlength="80" autocomplete="organization" placeholder="Nome da sua empresa ou @instagram" aria-describedby="form-msg">
+  <button class="b1" type="submit">Chamar no WhatsApp</button>
+  <p id="form-msg" class="form-msg" role="status" aria-live="polite"></p>
+ </form>
+ <div class="diretos sobe" style="--d:.18">
+  <div><small>E-mail</small><a href="mailto:hello@kinorastudio.ch">hello@kinorastudio.ch</a></div>
+  <div><small>WhatsApp</small><a href="https://wa.me/41762443776" target="_blank" rel="noopener">+41 76 244 37 76</a></div>
+ </div>
+</section>
 </main>
 
-<footer class="rodape">
-  <div class="rodape-grade">
-    <div><p class="mono">Kinora</p><p>Estúdio digital de sites, apps, filmes, motion, 3D e IA.</p></div>
-    <div><p class="mono">Ofícios</p><ul><li><a href="#of1">Sites</a></li><li><a href="#of2">Apps</a></li><li><a href="#of3">Filmes</a></li><li><a href="#of4">Motion</a></li><li><a href="#of5">CGI &amp; 3D</a></li><li><a href="#of6">IA &amp; automação</a></li></ul></div>
-    <div><p class="mono">Fale com a gente</p><ul><li><a href="mailto:hello@kinorastudio.ch">hello@kinorastudio.ch</a></li><li><a href="https://wa.me/41762443776" target="_blank" rel="noopener">+41 76 244 37 76</a></li><li><a href="#processo">Como trabalhamos</a></li></ul></div>
-    <div id="privacidade"><p class="mono">Privacidade</p><p>Este site não usa cookies e não guarda o que você escreve: a mensagem do formulário vai direto para o seu WhatsApp ou e-mail.</p></div>
-  </div>
-  <p class="faixa-aviso mono" data-aviso>Os sites da vitrine são modelos de demonstração de terceiros, licenciados, com marcas fictícias; os trabalhos dos ofícios são peças de demonstração feitas pela Kinora.</p>
-  <div class="rodape-pe">
-    <p>© 2026 <span translate="no">Kinora</span></p>
-    <p><a href="#topo">Voltar ao topo ↑</a></p>
-  </div>
+<footer class="fim">
+ <div class="gr" aria-hidden="true" translate="no">KINORA</div>
+ <div class="rod"><span>Estúdio digital · Sites, vídeos, apps e IA</span><span>© 2026 <span translate="no">Kinora</span></span></div>
+ <p class="aviso-rod"><span data-aviso>Os cartões do carrossel com o selo Kinora e o que passa na tela de serviços são trabalhos do nosso estúdio, feitos para marcas inventadas ou para a própria Kinora; os demais cartões são modelos licenciados de terceiros. As marcas das demonstrações de aplicativo e de assistente também são inventadas.</span> · <button class="priv-btn" type="button">Privacidade</button></p>
 </footer>
 
-<script src="kit/gsap-3.14.2.min.js"></script>
-<script src="kit/ScrollTrigger-3.14.2.min.js"></script>
-<script src="kit/lenis-1.3.15.min.js"></script>
-<script src="site.js"></script>
+<dialog class="tela-video" id="tela" aria-label="Vídeo com som">
+ <button class="fechar" type="button" aria-label="Fechar o vídeo">×</button>
+ <video controls playsinline preload="none"></video>
+</dialog>
+
+<dialog class="priv" id="privacidade" aria-labelledby="t-priv">
+ <button class="fechar" type="button" aria-label="Fechar">×</button>
+ <h2 id="t-priv">Privacidade</h2>
+ <p>Este site não usa cookies, não faz rastreamento e não guarda o que você escreve.</p>
+ <p>O campo de contato só abre o WhatsApp com a sua mensagem pronta: nada é enviado até você tocar em enviar no próprio WhatsApp.</p>
+ <p>As fontes e os vídeos vêm do próprio site, sem serviços de terceiros.</p>
+ <p>Dúvidas: <a href="mailto:hello@kinorastudio.ch">hello@kinorastudio.ch</a></p>
+</dialog>
+
+<script type="application/json" id="kinora-teste">[
+ {"nome":"contato vazio avisa","passos":[{"rolar":"#contato"},{"clicar":"#form-contato button"},{"texto":["#form-msg","Escreva"]}]},
+ {"nome":"contato preenchido abre o WhatsApp","passos":[{"rolar":"#contato"},{"preencher":["#empresa","Padaria Sol"]},{"clicar":"#form-contato button"},{"texto":["#form-msg","WhatsApp"]}]},
+ {"nome":"a tela projeta o ofício escolhido","passos":[{"rolar":"#servicos"},{"esperar":600},{"passar":".lista li:nth-child(3) .it"},{"esperar":700},{"texto":[".tela-t","Kinora Noir"]},{"visivel":".tq.on .frente"},{"passar":".lista li:nth-child(6) .it"},{"esperar":700},{"texto":[".tela-t","Assistente"]}]},
+ {"nome":"pausar o carrossel","passos":[{"rolar":"#modelos"},{"clicar":".pausa"},{"texto":[".pausa","Continuar"]},{"clicar":".pausa"},{"texto":[".pausa","Pausar"]}]},
+ {"nome":"vídeo abre com som","passos":[{"rolar":"#videos"},{"esperar":800},{"clicar":".fone[data-full]"},{"visivel":"#tela video"},{"clicar":"#tela .fechar"},{"some":"#tela"}]},
+ {"nome":"assistente escreve sozinho","passos":[{"rolar":"#assistente"},{"esperar":5000},{"conta":[".msgs .m",1]}]},
+ {"nome":"demonstração de app reserva","passos":[{"rolar":"#apps"},{"esperar":5000},{"esperar":2500},{"texto":[".cel-btn","confirmada"]}]},
+ {"nome":"película acende com a rolagem","passos":[{"rolar":".pelicula"},{"esperar":900},{"conta":[".qf.aceso",1]}]},
+ {"nome":"privacidade abre e fecha","passos":[{"rolar":".fim"},{"clicar":".priv-btn"},{"visivel":"#privacidade"},{"clicar":"#privacidade .fechar"},{"some":"#privacidade"}]}
+]</script>
+
+<script>
+(()=>{
+"use strict";
+const d=document,html=d.documentElement;
+html.classList.remove("sem-js");html.classList.add("js");
+const reduz=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const mouse=matchMedia("(hover:hover) and (pointer:fine)").matches;
+const poupa=!!(navigator.connection&&navigator.connection.saveData);
+const $=(s,c=d)=>c.querySelector(s),$$=(s,c=d)=>[...c.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const dorme=ms=>new Promise(r=>setTimeout(r,ms));
+let vw=innerWidth,vh=innerHeight;
+
+/* ---------- entrada ---------- */
+let inicioLuz=Infinity,tPronto=Infinity,comecou=false;
+const comecar=()=>{if(comecou)return;comecou=true;html.classList.add("pronto");tPronto=performance.now()/1000;inicioLuz=tPronto+1.25;};
+if(d.fonts&&d.fonts.ready)d.fonts.ready.then(comecar);
+setTimeout(comecar,600);
+
+/* ---------- luz do projetor no nome ---------- */
+const hero=$(".hero"),nome=$(".nome",hero),feixe=$(".feixe",hero),poeira=$(".poeira",hero),pc=poeira.getContext("2d");
+let sx=4,modoP=false,alvoP=50,ultimoP=0,pausaLuz=0,nomeW=nome.offsetWidth,nomeX=0,nomeCY=0,feixeW=200;
+/* poeira no ar: só brilha quando o feixe passa por ela */
+const TAN=Math.tan(16*Math.PI/180),TOPO_P=vw<=600?80:100;let pW=0,pH=0,dpr=1,graos=[];
+function medirPoeira(){
+ dpr=Math.min(2,devicePixelRatio||1);const w=hero.clientWidth,h=hero.clientHeight;
+ if(Math.abs(w-pW)>40||!graos.length){const n=vw<=600?48:100;graos=Array.from({length:n},()=>({x:Math.random()*w,y:TOPO_P+Math.random()*(h-TOPO_P),r:.5+Math.random()*1.5,vx:(Math.random()-.5)*7,vy:-(2+Math.random()*8),f:Math.random()*6.283}));}
+ pW=w;pH=h;poeira.width=Math.round(w*dpr);poeira.height=Math.round(h*dpr);
+}
+function desenharPoeira(dt,cx){
+ pc.setTransform(dpr,0,0,dpr,0,0);pc.clearRect(0,0,pW,pH);pc.fillStyle="#fff";const meia=feixeW*.3;
+ for(const g of graos){
+  g.f+=dt*.8;g.x+=(g.vx+Math.sin(g.f)*3)*dt;g.y+=g.vy*dt;
+  if(g.y<TOPO_P){g.y=pH+4;g.x=Math.random()*pW;}if(g.x<-4)g.x=pW+4;else if(g.x>pW+4)g.x=-4;
+  const d=(g.x-(cx-TAN*(g.y-nomeCY)))/meia,dentro=Math.exp(-d*d);
+  pc.globalAlpha=.045+.8*dentro;pc.beginPath();pc.arc(g.x,g.y,g.r*(1+dentro*.7),0,6.283);pc.fill();
+ }
+ pc.globalAlpha=1;
+}
+const puxar=x=>{const r=nome.getBoundingClientRect();alvoP=clamp((x-r.left)/r.width*100,-30,130);modoP=true;pausaLuz=0;ultimoP=performance.now()/1000;};
+if(!reduz){
+ nome.style.setProperty("--sx",String(sx));
+ hero.addEventListener("pointermove",e=>{if(e.pointerType==="mouse")puxar(e.clientX);});
+ hero.addEventListener("touchstart",e=>puxar(e.touches[0].clientX),{passive:true});
+ hero.addEventListener("touchmove",e=>puxar(e.touches[0].clientX),{passive:true});
+}
+/* projetor de verdade (WebGL): cone de luz com raios e fumaça, poeira que só brilha dentro do feixe,
+   e o nome em prata com bisel que acende onde a luz bate e guarda um rastro. Sem WebGL: o CSS de reserva. */
+let G=null,passe=0,ligado=0,dirP=1,fase=0;
+const FRAG=`precision highp float;
+uniform vec2 uRes,uSrc,uAxis;uniform float uDpr,uT,uOn,uHalf,uClip,uNomeOn,uDir,uBeamX,uRastro,uBase,uGlint;uniform vec4 uNome,uSpan;uniform sampler2D uTex;
+float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1.,0.)),u.x),mix(h21(i+vec2(0.,1.)),h21(i+vec2(1.,1.)),u.x),u.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*vn(p);p=p*2.03+vec2(17.1,9.2);a*=.5;}return s;}
+vec3 estudio(float u){vec3 c=mix(vec3(.427,.439,.475),vec3(.663,.675,.706),smoothstep(0.,.28,u));c=mix(c,vec3(.9,.91,.93),smoothstep(.28,.44,u));c=mix(c,vec3(.725,.737,.769),smoothstep(.47,.56,u));c=mix(c,vec3(.435,.447,.482),smoothstep(.56,.78,u));return mix(c,vec3(.604,.616,.647),smoothstep(.78,1.,u));}
+float grao(vec2 pc,float cel,float tam,float vel,float sem){vec2 g=(pc+vec2(0.,uT*vel*cel))/cel+sem;vec2 id=floor(g),f=fract(g);float on=step(.52,h21(id+sem));vec2 r=vec2(h21(id+3.1),h21(id+7.7));
+ vec2 pos=.2+.6*r+.12*vec2(sin(uT*.6+r.x*6.28),cos(uT*.45+r.y*6.28));float d=length((f-pos)*cel);float s=tam*(.5+h21(id+1.3));float tw=.55+.45*sin(uT*(1.3+r.x*2.7)+r.y*30.);return on*tw*smoothstep(s,s*.15,d);}
+void main(){
+ vec2 P=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y),pc=P/uDpr;
+ vec2 dv=P-uSrc;float dist=length(dv);vec2 dn=dv/dist;
+ float ang=atan(dn.x*uAxis.y-dn.y*uAxis.x,dot(dn,uAxis)),q=ang/uHalf;
+ float nucleo=exp(-q*q*2.2),halo=exp(-q*q*.3);
+ float raios=fbm(vec2(ang*80.,dist/uDpr*.0025-uT*.05)),fumo=fbm(pc*.0045+vec2(uT*.018,-uT*.03));
+ float perto=1.5/(1.+dist/(uRes.x*.45));
+ float fundo=1.-smoothstep(uRes.y*.72,uRes.y*.99,P.y);
+ float desce=(1.-smoothstep(uRes.y*.5,uRes.y,P.y)*.6)*fundo,tremor=1.+.07*(h21(vec2(floor(uT*24.),3.))-.5);
+ /* a lente do projetor: ponto quente na borda de cima e o risco anamórfico */
+ float lente=exp(-dist/(uRes.x*.045))*.95+exp(-dist/(uRes.x*.15))*.22;
+ float risco=exp(-abs(P.y-uSrc.y)/(2.5*uDpr))*exp(-abs(P.x-uSrc.x)/(uRes.x*.2))*.45;
+ float ar=(nucleo*(.45+1.1*raios*raios)*(.5+fumo)+halo*.14*(.6+.8*fumo))*perto*desce*tremor;
+ float pz=grao(pc,15.,1.2,.10,0.)+grao(pc+31.,23.,1.6,.06,5.)*.8;
+ float luz=(ar*.5+(lente+risco)*tremor*fundo+pz*nucleo*perto*1.5*desce)*uOn;
+ float frente=(grao(pc+77.,70.,7.,.03,9.)+grao(pc+13.,110.,11.,.02,4.)*.6)*(nucleo*perto+halo*.15)*uOn*desce*.85;
+ vec3 cor=vec3(0.);float al=0.;vec2 tuv=(P-uNome.xy)/uNome.zw;
+ if(uNomeOn>.5&&tuv.x>0.&&tuv.y>0.&&tuv.x<1.&&tuv.y<1.){
+  vec4 tx=texture2D(uTex,tuv);float yr=(P.y-uSpan.y)/uSpan.w;
+  float corte=smoothstep(uClip-.004,uClip+.004,yr)*smoothstep(1.-uClip+.004,1.-uClip-.004,yr),a=tx.r*corte;
+  vec2 nn=tx.gb*2.-1.;vec3 n=vec3(nn,sqrt(max(0.,1.-dot(nn,nn))));
+  float u=clamp((P.x-uSpan.x)/uSpan.z,0.,1.);
+  float esc=.17*clamp(uSpan.w/uDpr/260.,.3,1.);
+  vec3 base=estudio(u)*vec3(.95,.965,1.)*(1.-esc*.5+esc*fbm(vec2(pc.x*.006,pc.y*1.1)));
+  vec3 L=normalize(vec3(normalize(vec2(uSrc.x-P.x,P.y-uSrc.y))*.8,.6));
+  float dif=max(dot(n,L),0.),spec=pow(max(dot(reflect(-L,n),vec3(0.,0.,1.)),0.),22.),bord=1.-n.z;
+  float aqui=nucleo*(.65+.5*fumo)*min(perto,1.2)*uOn,atras=(uBeamX-P.x)*uDir;
+  float rastro=uRastro*uOn*smoothstep(0.,uSpan.z*.12,atras)*exp(-max(atras,0.)/(uSpan.z*.3));
+  float brilho=exp(-pow((u-uGlint)/.05,2.));
+  /* borda acesa do lado de onde vem a luz: dá espessura à letra */
+  float aro=pow(bord,1.4)*max(dot(normalize(n.xy+1e-4),normalize(L.xy)),0.);
+  float lado=dot(n.xy,normalize(L.xy));
+  vec3 c=base*(.8+.3*n.y)*(1.-bord*.42)*(1.+bord*lado*.75);
+  c+=vec3(.88,.93,1.)*(aqui*(.3*dif+.16)+rastro*.2);
+  c=mix(c,vec3(.94,.96,1.),clamp(aqui*.14+brilho*.22,0.,.35));
+  c+=vec3(.95,.97,1.)*(spec*(aqui*1.8+.38+brilho*1.5)+aro*(aqui*1.4+brilho*.6+.12)+bord*aqui*.15);
+  /* teto suave pela luminância (não por canal), para o metal não esquentar nem virar branco liso */
+  float lu=dot(c,vec3(.299,.587,.114));c*=(lu>.78?(.78+(lu-.78)/(1.+(lu-.78)*2.2))/lu:1.);
+  cor=c*a;al=a;luz+=tx.a*aqui*.5*(1.-tx.r);luz*=1.-a*.88;
+ }
+ float lz=max(luz*(1.+(h21(P+fract(uT*7.3)*311.)-.5)*.12),0.);
+ float A=clamp(al+lz*(1.-al),0.,1.);
+ vec3 rgb=cor+vec3(.86,.9,1.)*lz;
+ A=clamp(A+frente*(1.-A),0.,1.);rgb+=vec3(.9,.93,1.)*frente;
+ gl_FragColor=vec4(min(rgb,vec3(A)),A);
+}`;
+function iniciarGL(){
+ if(reduz)return;
+ const cv=$(".luz",hero);let g=null;
+ try{g=cv.getContext("webgl",{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false,powerPreference:"high-performance"});}catch(_){}
+ if(!g)return;
+ const sh=(tipo,src)=>{const s=g.createShader(tipo);g.shaderSource(s,src);g.compileShader(s);return g.getShaderParameter(s,g.COMPILE_STATUS)?s:null;};
+ const vs=sh(g.VERTEX_SHADER,"attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"),fs=sh(g.FRAGMENT_SHADER,FRAG);
+ if(!vs||!fs)return;
+ const pr=g.createProgram();g.attachShader(pr,vs);g.attachShader(pr,fs);g.linkProgram(pr);
+ if(!g.getProgramParameter(pr,g.LINK_STATUS))return;
+ g.useProgram(pr);
+ const bf=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,bf);g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);
+ const la=g.getAttribLocation(pr,"a");g.enableVertexAttribArray(la);g.vertexAttribPointer(la,2,g.FLOAT,false,0,0);
+ const tex=g.createTexture();g.bindTexture(g.TEXTURE_2D,tex);
+ [[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]].forEach(([k,v])=>g.texParameteri(g.TEXTURE_2D,k,v));
+ g.texImage2D(g.TEXTURE_2D,0,g.RGBA,1,1,0,g.RGBA,g.UNSIGNED_BYTE,new Uint8Array(4));
+ const U={};["uRes","uSrc","uAxis","uDpr","uT","uOn","uHalf","uClip","uNomeOn","uDir","uBeamX","uRastro","uBase","uGlint","uNome","uSpan","uTex"].forEach(n=>U[n]=g.getUniformLocation(pr,n));
+ g.uniform1i(U.uTex,0);
+ G={g,cv,U,tex,dpr:Math.min(2,devicePixelRatio||1)*(vw<=600?.9:1),nomeOk:false,larg:0,tempos:[],baixou:false,src:[0,0],half:.1,span:[0,0,1,1],nomeH:1};
+ cv.addEventListener("webglcontextlost",e=>{e.preventDefault();G=null;hero.classList.remove("gl","gl-nome");});
+ hero.classList.add("gl");sx=.9;
+ medirGL(true);
+ const fonte=d.fonts&&d.fonts.load?d.fonts.load('600 100px Zal'):Promise.resolve();
+ fonte.then(()=>{if(G){texNome();}}).catch(()=>{});
+}
+/* desfoque de caixa em 3 passadas (≈ gaussiano), para o bisel e o brilho do nome */
+function caixaH(s,t,w,h,r){const ia=1/(r+r+1);for(let i=0;i<h;i++){let ti=i*w,li=ti,ri=ti+r;const fv=s[ti],lv=s[ti+w-1];let v=(r+1)*fv;for(let j=0;j<r;j++)v+=s[ti+j];
+ for(let j=0;j<=r;j++){v+=s[ri++]-fv;t[ti++]=v*ia;}for(let j=r+1;j<w-r;j++){v+=s[ri++]-s[li++];t[ti++]=v*ia;}for(let j=w-r;j<w;j++){v+=lv-s[li++];t[ti++]=v*ia;}}}
+function caixaV(s,t,w,h,r){const ia=1/(r+r+1);for(let i=0;i<w;i++){let ti=i,li=ti,ri=ti+r*w;const fv=s[ti],lv=s[ti+w*(h-1)];let v=(r+1)*fv;for(let j=0;j<r;j++)v+=s[ti+j*w];
+ for(let j=0;j<=r;j++){v+=s[ri]-fv;t[ti]=v*ia;ri+=w;ti+=w;}for(let j=r+1;j<h-r;j++){v+=s[ri]-s[li];t[ti]=v*ia;li+=w;ri+=w;ti+=w;}for(let j=h-r;j<h;j++){v+=lv-s[li];t[ti]=v*ia;li+=w;ti+=w;}}}
+function borrar(src,w,h,r){const a=Float32Array.from(src),b=new Float32Array(w*h);for(let k=0;k<3;k++){caixaH(a,b,w,h,r);caixaV(b,a,w,h,r);}return a;}
+function texNome(){
+ const {g,dpr}=G,sp=$(".nome-base",hero),fsz=parseFloat(getComputedStyle(sp).fontSize);
+ const hr=hero.getBoundingClientRect(),r=sp.getBoundingClientRect(),pad=Math.ceil(fsz*.2);
+ const W=Math.ceil((r.width+pad*2)*dpr),H=Math.ceil((r.height+pad*2)*dpr);
+ const c2=d.createElement("canvas");c2.width=W;c2.height=H;const x=c2.getContext("2d",{willReadFrequently:true});
+ x.font="600 "+(fsz*dpr)+"px Zal";if("letterSpacing" in x)x.letterSpacing=(-.01*fsz*dpr)+"px";
+ x.textBaseline="alphabetic";x.fillStyle="#fff";
+ const m=x.measureText("KINORA"),asc=m.fontBoundingBoxAscent||fsz*dpr*.9,des=m.fontBoundingBoxDescent||fsz*dpr*.25;
+ const linhaBase=pad*dpr+(r.height*dpr-(asc+des))/2+asc;
+ x.fillText("KINORA",pad*dpr,linhaBase);
+ const px=x.getImageData(0,0,W,H).data,N=W*H,A=new Float32Array(N);
+ for(let i=0;i<N;i++)A[i]=px[i*4+3]/255;
+ const rb=Math.max(2,Math.round(fsz*dpr*.024)),hb=borrar(A,W,H,rb),gw=borrar(A,W,H,Math.max(4,Math.round(fsz*dpr*.08)));
+ const out=new Uint8Array(N*4),k=rb*2.6;
+ for(let y=0;y<H;y++)for(let xx=0;xx<W;xx++){const i=y*W+xx;
+  const hx=(hb[xx<W-1?i+1:i]-hb[xx>0?i-1:i])*.5,hy=(hb[y<H-1?i+W:i]-hb[y>0?i-W:i])*.5;
+  let nx=-hx*k,ny=hy*k;const l=Math.hypot(nx,ny,1);nx/=l;ny/=l;
+  out[i*4]=px[i*4+3];out[i*4+1]=Math.round((nx*.5+.5)*255);out[i*4+2]=Math.round((ny*.5+.5)*255);out[i*4+3]=Math.min(255,Math.round(gw[i]*400));}
+ g.bindTexture(g.TEXTURE_2D,G.tex);g.pixelStorei(g.UNPACK_ALIGNMENT,1);
+ g.texImage2D(g.TEXTURE_2D,0,g.RGBA,W,H,0,g.RGBA,g.UNSIGNED_BYTE,out);
+ G.nome=[(r.left-hr.left-pad)*dpr,(r.top-hr.top-pad)*dpr,W,H];
+ G.span=[(r.left-hr.left)*dpr,(r.top-hr.top)*dpr,r.width*dpr,r.height*dpr];
+ G.base=G.nome[1]+linhaBase;
+ G.nomeOk=true;G.larg=hero.clientWidth;hero.classList.add("gl-nome");
+}
+function medirGL(primeira){
+ if(!G)return;const w=hero.clientWidth,h=hero.clientHeight,{cv,dpr}=G;
+ cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);G.g.viewport(0,0,cv.width,cv.height);
+ /* a lente do projetor fica na borda de cima (como a janela da cabine), um pouco à direita do centro */
+ G.src=[w*(vw<=600?.62:.6)*dpr,-Math.min(h*.03,22)*dpr];
+ if(!primeira&&G.nomeOk&&Math.abs(w-G.larg)>2)texNome();
+}
+/* curva da cortina (a mesma do CSS: cubic-bezier(.16,1,.3,1)) para abrir o nome no WebGL */
+function bez(x){let lo=0,hi=1,t=x;for(let i=0;i<22;i++){t=(lo+hi)/2;const bx=3*(1-t)*(1-t)*t*.16+3*(1-t)*t*t*.3+t*t*t;if(bx<x)lo=t;else hi=t;}return 3*(1-t)*(1-t)*t+3*(1-t)*t*t+t*t*t;}
+function desenharGL(t,f){
+ const {g,U,cv,dpr}=G;
+ const u=clamp((t-tPronto-.62)/1.35,0,1),clip=t<tPronto?.5:.496+(-.3-.496)*bez(u);
+ const nyc=G.span[1]+G.span[3]*.55,bx=G.span[0]+f*G.span[2],dx=bx-G.src[0],dy=nyc-G.src[1],D=Math.hypot(dx,dy)||1;
+ const half=Math.atan(Math.max(G.span[3]*.62,70*dpr)/D);
+ g.uniform1f(U.uBase,G.base||-1e4);
+ /* na abertura, um brilho corre pelas letras da esquerda para a direita logo depois da cortina */
+ const gl0=(t-tPronto-.8)/1.3;g.uniform1f(U.uGlint,gl0>-.1&&gl0<1.1?gl0:-9);
+ g.uniform2f(U.uRes,cv.width,cv.height);g.uniform2f(U.uSrc,G.src[0],G.src[1]);g.uniform2f(U.uAxis,dx/D,dy/D);
+ g.uniform1f(U.uDpr,dpr);g.uniform1f(U.uT,t%1000);g.uniform1f(U.uOn,ligado);g.uniform1f(U.uHalf,half);g.uniform1f(U.uClip,clip);
+ g.uniform1f(U.uNomeOn,G.nomeOk?1:0);g.uniform1f(U.uDir,dirP);g.uniform1f(U.uBeamX,bx);g.uniform1f(U.uRastro,modoP?.5:1);
+ g.uniform4fv(U.uNome,G.nome||[0,0,1,1]);g.uniform4fv(U.uSpan,G.span);
+ g.drawArrays(g.TRIANGLES,0,3);
+}
+function luz(dt,t){
+ if(G){
+  /* a lente acende e o feixe atravessa o nome em diagonal: entra pelo A e varre até o K, volta devagar, sempre sobre as letras.
+     O mouse ou o dedo puxam a luz; ao soltar, ela volta ao vaivém sem salto. */
+  let alvoOn=0;
+  if(t>=inicioLuz){
+   fase+=dt*Math.PI*2/(passe?11:8);if(fase>=Math.PI*2){fase-=Math.PI*2;passe++;}
+   const pend=.9-.82*(.5-.5*Math.cos(fase)),ant=sx;
+   if(modoP){sx+=(clamp(alvoP/100,0,1)-sx)*Math.min(1,dt*6);if(t-ultimoP>1.4)modoP=false;}
+   else sx+=(pend-sx)*Math.min(1,dt*(t<inicioLuz+.2?60:1.6));
+   if(Math.abs(sx-ant)>1e-5)dirP=sx>ant?1:-1;
+   alvoOn=clamp((t-inicioLuz)/.9,0,1);
+  }
+  ligado+=(alvoOn-ligado)*Math.min(1,dt*3);
+  desenharGL(t,sx);
+  /* aparelho lento: baixa a resolução da luz uma vez (o nome continua nítido o bastante) */
+  if(!G.baixou&&t>inicioLuz){G.tempos.push(dt);if(G.tempos.length>=40){const m=G.tempos.reduce((a,b)=>a+b,0)/G.tempos.length;G.tempos=[];if(m>.034){G.baixou=true;G.dpr=Math.max(1,G.dpr*.7);medirGL(true);if(G.nomeOk)texNome();}}}
+  return;
+ }
+ if(t<inicioLuz)return;
+ if(modoP){sx+=(alvoP-sx)*Math.min(1,dt*6);if(t-ultimoP>1.4)modoP=false;}
+ else if(pausaLuz>0){pausaLuz-=dt;if(pausaLuz<=0)sx=-30;}
+ else{const u=clamp((sx+30)/160,0,1);sx+=dt*(11+23*Math.sin(Math.PI*u));if(sx>=130){sx=130;pausaLuz=2.6;}}
+ nome.style.setProperty("--sx",sx.toFixed(2));
+ const cx=nomeX+sx/100*nomeW;
+ feixe.style.transform="translate3d("+cx.toFixed(1)+"px,0,0) skewX(-16deg)";
+ desenharPoeira(dt,cx);
+}
+
+/* ---------- vitrine: duas fileiras ---------- */
+let pausado=false;
+class Fila{
+ constructor(el){
+  this.el=el;this.dir=+el.dataset.dir||-1;this.base=reduz?0:(+el.dataset.vel||30);this.v=0;this.alvo=this.base;
+  this.inercia=0;this.arr=null;this.larg=new Map();this.medir();
+  this.x=-(vw<=600?+el.dataset.x0m:+el.dataset.x0)||0;
+  el.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse")this.alvo=0;});
+  el.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse"&&!this.arr)this.alvo=pausado?0:this.base;});
+  el.addEventListener("pointerdown",e=>this.pegar(e));
+  el.addEventListener("pointermove",e=>this.arrastar(e));
+  el.addEventListener("pointerup",e=>this.soltar(e,false));
+  el.addEventListener("pointercancel",e=>this.soltar(e,true));
+  el.addEventListener("dragstart",e=>e.preventDefault());
+ }
+ medir(){this.gap=parseFloat(getComputedStyle(this.el).columnGap)||18;this.larg.clear();for(const c of this.el.children)this.larg.set(c,c.offsetWidth);}
+ w(c){let v=this.larg.get(c);if(v==null){v=c.offsetWidth;this.larg.set(c,v);}return v+this.gap;}
+ pegar(e){if(e.pointerType==="mouse"&&e.button!==0)return;this.arr={id:e.pointerId,x:e.clientX,t:performance.now(),vel:0,tipo:e.pointerType};this.alvo=0;this.v=0;this.inercia=0;clearTimeout(this.tm);
+  if(e.pointerType==="mouse"){try{this.el.setPointerCapture(e.pointerId)}catch(_){}this.el.classList.add("arrasta");}}
+ arrastar(e){const a=this.arr;if(!a||a.id!==e.pointerId)return;const agora=performance.now(),dx=e.clientX-a.x;this.x+=dx;a.vel=a.vel*.55+(dx/Math.max(1,agora-a.t)*1000)*.45;a.x=e.clientX;a.t=agora;}
+ soltar(e,cancelou){const a=this.arr;if(!a||a.id!==e.pointerId)return;this.arr=null;this.el.classList.remove("arrasta");
+  if(!cancelou&&performance.now()-a.t<120)this.inercia=clamp(a.vel,-2400,2400);
+  if(a.tipo!=="mouse"){this.tm=setTimeout(()=>{if(!this.arr)this.alvo=pausado?0:this.base;},2200);}}
+ retomar(){if(!this.arr)this.alvo=pausado?0:this.base;}
+ passo(dt){
+  if(!this.arr){this.v+=(this.alvo-this.v)*Math.min(1,dt*2.5);this.x+=this.dir*this.v*dt+this.inercia*dt;this.inercia*=Math.pow(.05,dt);if(Math.abs(this.inercia)<4)this.inercia=0;}
+  let n=0,f=this.el.firstElementChild,wf=this.w(f);
+  while(this.x<-wf&&n++<40){this.el.appendChild(f);this.x+=wf;f=this.el.firstElementChild;wf=this.w(f);}
+  while(this.x>0&&n++<40){const l=this.el.lastElementChild;this.el.insertBefore(l,this.el.firstElementChild);this.x-=this.w(l);}
+  this.el.style.transform="translate3d("+this.x.toFixed(2)+"px,0,0)";
+ }
+}
+const filas=$$(".fila").map(el=>new Fila(el));
+const btnPausa=$(".pausa");
+btnPausa.addEventListener("click",()=>{
+ pausado=!pausado;btnPausa.setAttribute("aria-pressed",String(pausado));btnPausa.textContent=pausado?"Continuar":"Pausar";
+ filas.forEach(f=>f.retomar());
+ $$(".janela video").forEach(v=>{if(pausado)v.pause();else if(v.closest(".c")._vis&&liberado&&!reduz&&!poupa)tocar(v);});
+});
+
+/* ---------- vídeos: só toca o que está à vista ---------- */
+let liberado=false;
+function tocar(v){
+ if(!v)return;
+ if(pausado&&v.closest(".janela"))return;
+ if(!v.getAttribute("src")){
+  const t=parseFloat(v.parentElement.dataset.t)||0;
+  v.addEventListener("loadedmetadata",()=>{if(t)try{v.currentTime=t}catch(_){}} ,{once:true});
+  v.addEventListener("playing",()=>v.classList.add("vivo"),{once:true});
+  v.src=v.dataset.src;
+ }
+ const p=v.play();if(p&&p.catch)p.catch(()=>{});
+}
+/* ---------- serviços: a tela projeta o ofício escolhido ---------- */
+const telaEl=$(".tela"),tqs=$$(".tq",telaEl),its=$$(".lista .it"),telaN=$(".tela-n"),telaT=$(".tela-t");
+let ativo=0,porMouse=false,telaVis=false;
+const telaPode=()=>telaVis&&liberado&&!reduz&&!poupa;
+function telaVideo(){tqs.forEach((q,k)=>{const v=$("video",q);if(!v)return;if(k===ativo&&telaPode())tocar(v);else if(!v.paused)v.pause();});}
+/* a luz do que está na tela derrama na parede: a própria imagem, bem desfocada, atrás da tela */
+const halo=$(".tela-halo");
+function luzDaTela(i){
+ const q=tqs[i],im=$("img",q),src=im?im.getAttribute("src"):"";
+ halo.classList.add("troca");
+ halo.style.backgroundImage=src?'url("'+src+'")':"";
+ void halo.offsetWidth;halo.classList.remove("troca");
+}
+luzDaTela(0);
+function projetar(i){
+ if(i===ativo||i<0||i>=tqs.length)return;ativo=i;
+ tqs.forEach((q,k)=>q.classList.toggle("on",k===i));
+ its.forEach((it,k)=>it.classList.toggle("ativo",k===i));
+ telaN.textContent=String(i+1).padStart(2,"0");telaT.textContent=tqs[i].dataset.leg;
+ luzDaTela(i);telaVideo();
+}
+its[0]&&its[0].classList.add("ativo");
+its.forEach((it,k)=>{
+ it.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"){porMouse=true;projetar(k);}});
+ it.addEventListener("focus",()=>projetar(k));
+});
+$(".lista").addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")porMouse=false;});
+new IntersectionObserver(([e])=>{telaVis=e.isIntersecting;telaVideo();},{threshold:.2}).observe(telaEl);
+function telaRolagem(){
+ if(porMouse)return;const rl=$(".lista").getBoundingClientRect();if(rl.bottom<0||rl.top>vh)return;
+ let m=1e9,k=0;its.forEach((it,i)=>{const r=it.getBoundingClientRect(),dd=Math.abs(r.top+r.height/2-vh*.5);if(dd<m){m=dd;k=i;}});projetar(k);
+}
+const ioV=new IntersectionObserver(es=>{for(const e of es){const v=$("video",e.target);if(!v)continue;e.target._vis=e.isIntersecting;
+ if(e.isIntersecting){if(liberado&&!reduz&&!poupa)tocar(v);}else if(!v.paused)v.pause();}},{threshold:.3});
+$$(".c,.fone").forEach(c=>{if($("video",c))ioV.observe(c);});
+const liberar=()=>setTimeout(()=>{liberado=true;$$(".c,.fone").forEach(c=>{if(c._vis&&!reduz&&!poupa)tocar($("video",c));});telaVideo();},1400);
+if(d.readyState==="complete")liberar();else addEventListener("load",liberar,{once:true});
+if(reduz||poupa){$(".janela").addEventListener("click",e=>{const c=e.target.closest(".c");if(!c)return;const v=$("video",c);if(v.paused)tocar(v);else v.pause();});}
+
+/* ---------- cartões: inclinam e a luz passa ---------- */
+function inclinar(el,max){
+ el.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  el.style.setProperty("--ry",(x*max).toFixed(2)+"deg");el.style.setProperty("--rx",(-y*max).toFixed(2)+"deg");el.style.setProperty("--gx",((x+.5)*100).toFixed(1)+"%");});
+ el.addEventListener("pointerenter",e=>{if(e.pointerType!=="mouse")return;el.classList.add("perto");el.classList.remove("varre");void el.offsetWidth;el.classList.add("varre");});
+ el.addEventListener("pointerleave",()=>{el.classList.remove("perto");el.style.setProperty("--rx","0deg");el.style.setProperty("--ry","0deg");});
+ el.addEventListener("animationend",()=>el.classList.remove("varre"));
+}
+if(mouse&&!reduz)$$(".c,.fone:not(.ugc)").forEach(el=>inclinar(el,el.classList.contains("c")?5:8));
+
+/* ---------- seções entram de baixo ---------- */
+const ioS=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visto");ioS.unobserve(e.target);}}),{rootMargin:"0px 0px -10% 0px"});
+$$(".sobe,.lista,.cred").forEach(el=>ioS.observe(el));
+
+/* ---------- títulos: o cinza vira branco com a rolagem ---------- */
+const revelas=$$(".revela span").map(sp=>{const ws=sp.textContent.trim().split(/\s+/);sp.innerHTML=ws.map(w=>'<span class="w">'+w+"</span>").join(" ");return{sp,ws:$$(".w",sp),n:-1};});
+
+/* ---------- fio de luz ---------- */
+const fio=$(".fio"),fioLuz=$(".fio-luz"),fioPonta=$(".fio-ponta");
+let fioTop=0,fioH=1,ligas=[];
+const topoAbs=el=>{let y=0;while(el){y+=el.offsetTop;el=el.offsetParent;}return y;};
+function medirTudo(){
+ nomeW=nome.offsetWidth;nomeX=nome.offsetLeft;nomeCY=nome.offsetTop+nome.offsetHeight/2;feixeW=feixe.offsetWidth;
+ feixe.style.transformOrigin="50% "+nomeCY.toFixed(0)+"px";if(!reduz&&!G)medirPoeira();
+ if(G)medirGL(false);
+ filas.forEach(f=>f.medir());
+ fioTop=topoAbs($("#servicos"));fioH=Math.max(1,topoAbs($(".fim"))-fioTop);
+ fio.style.top=fioTop+"px";fio.style.height=fioH+"px";
+ ligas=$$(".liga").map(el=>({el,y:topoAbs(el)+el.offsetHeight/2}));
+}
+
+/* ---------- profundidade: celulares e telas andam com a rolagem ---------- */
+const fonesEl=$(".fones"),fones=$$(".fone",fonesEl),KS=[.6,-1,.8,-.7,1],celDemo=$(".cel");
+const nav=$("#nav");
+/* película: a janela de luz percorre a tira e acende cada quadro que já passou por ela */
+const pel=$(".pelicula"),qfs=$$(".qf",pel),jLuz=$(".janela-luz",pel);
+if(reduz)qfs.forEach(q=>q.classList.add("aceso"));
+function pelicula(){
+ const r=pel.getBoundingClientRect();if(r.bottom<-100||r.top>vh+100)return;
+ const vert=vw<=900,p=clamp((vh*.8-r.top)/(r.height*.85+vh*.15),0,1),pos=p*(vert?r.height:r.width);
+ jLuz.style.setProperty(vert?"--gy":"--gx",pos.toFixed(1)+"px");
+ jLuz.style.setProperty("--go",p>0&&p<1?"1":"0");
+ for(const q of qfs){const c=vert?q.offsetTop+q.offsetHeight*.45:q.offsetLeft+q.offsetWidth*.45;q.classList.toggle("aceso",pos>c);}
+}
+const grao=$(".grao"),secServ=$("#servicos");
+function rolagem(){
+ if(!reduz)pelicula();
+ telaRolagem();
+ grao.classList.toggle("on",secServ.getBoundingClientRect().top<vh*.6);
+ const y=scrollY,meio=y+vh*.55;
+ nav.classList.toggle("rolou",y>40);
+ const head=meio-fioTop,p=clamp(head/fioH,0,1);
+ fioLuz.style.transform="scaleY("+p.toFixed(4)+")";
+ fioPonta.style.transform="translate3d(0,"+(p*fioH).toFixed(1)+"px,0)";
+ fioPonta.style.opacity=head>0&&head<fioH?"1":"0";
+ for(const l of ligas)l.el.classList.toggle("aceso",l.y<meio);
+ for(const r of revelas){const top=r.sp.getBoundingClientRect().top,pp=clamp((vh*.9-top)/(vh*.42),0,1),n=Math.round(pp*r.ws.length);
+  if(n!==r.n){r.n=n;r.ws.forEach((w,i)=>w.classList.toggle("on",i<n));}}
+ if(!reduz){
+  const r=fonesEl.getBoundingClientRect();
+  if(r.bottom>-200&&r.top<vh+200){const pp=clamp((r.top+r.height/2-vh/2)/vh,-1.2,1.2),amp=vw<=600?12:44;fones.forEach((f,i)=>f.style.setProperty("--py",(pp*amp*KS[i%KS.length]).toFixed(1)+"px"));}
+  const rc=celDemo.getBoundingClientRect();
+  if(rc.bottom>-200&&rc.top<vh+200){const pp=clamp((rc.top+rc.height/2-vh/2)/vh,-1.2,1.2);celDemo.style.setProperty("--py",(pp*(vw<=600?-10:-34)).toFixed(1)+"px");}
+ }
+}
+let precisa=true;
+addEventListener("scroll",()=>{precisa=true;},{passive:true});
+let tmResize;addEventListener("resize",()=>{clearTimeout(tmResize);tmResize=setTimeout(()=>{vw=innerWidth;vh=innerHeight;medirTudo();precisa=true;},150);});
+
+/* ---------- laço de quadros ---------- */
+let heroVis=true,vitrineVis=true,ultimo=performance.now();
+new IntersectionObserver(([e])=>{heroVis=e.isIntersecting;}).observe(hero);
+new IntersectionObserver(([e])=>{vitrineVis=e.isIntersecting;}).observe($(".janela"));
+function quadro(agora){
+ const dt=Math.min(.05,(agora-ultimo)/1000);ultimo=agora;
+ if(heroVis&&!reduz&&!d.hidden)luz(dt,agora/1000);
+ if(vitrineVis&&!d.hidden)for(const f of filas)f.passo(dt);
+ if(precisa){precisa=false;rolagem();}
+ requestAnimationFrame(quadro);
+}
+iniciarGL();
+medirTudo();
+if(d.fonts&&d.fonts.ready)d.fonts.ready.then(()=>{medirTudo();precisa=true;});
+addEventListener("load",()=>{medirTudo();precisa=true;});
+requestAnimationFrame(quadro);
+
+/* ---------- rodapé: a luz passa no nome ---------- */
+const fim=$(".fim");
+new IntersectionObserver(([e])=>fim.classList.toggle("ativo",e.isIntersecting&&!reduz)).observe(fim);
+
+/* ---------- cenas que se repetem enquanto estão à vista ---------- */
+function cena(el,roteiro){
+ let vis=false,ger=0;
+ new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis){const g=++ger;(async()=>{while(vis&&g===ger){await roteiro(()=>vis&&g===ger);}})();}else ger++;},{threshold:.3}).observe(el);
+}
+
+/* demonstração de app: o celular reserva, o painel recebe */
+const demo=$(".demo"),kRes=$("[data-k=reservas]",demo),kPed=$("[data-k=pedidos]",demo),listaVivo=$(".lista-vivo",demo),aviso=$(".nb-aviso",demo),
+ hora=$(".cel-horas [data-alvo]",demo),btnCel=$(".cel-btn",demo),dedo=$(".dedo",demo),cel=$(".cel",demo);
+const novaLinha=$(".lista-vivo .fixo",demo);
+function conta(el,de,ate,ms){const t0=performance.now();return new Promise(r=>{const f=n=>{const u=Math.min(1,(n-t0)/ms),e=1-Math.pow(1-u,3);el.textContent=Math.round(de+(ate-de)*e);u<1?requestAnimationFrame(f):r();};requestAnimationFrame(f);});}
+function dedoEm(alvo){const rc=cel.getBoundingClientRect(),ra=alvo.getBoundingClientRect(),s=cel.offsetWidth/rc.width||1;
+ dedo.style.setProperty("--dx",((ra.left-rc.left+ra.width/2)*s-dedo.offsetWidth/2)+"px");dedo.style.setProperty("--dy",((ra.top-rc.top+ra.height/2)*s-dedo.offsetHeight/2)+"px");}
+async function tocarDedo(){dedo.classList.remove("toca");void dedo.offsetWidth;dedo.classList.add("toca");await dorme(220);}
+if(reduz){demo.classList.add("vivo");}
+else{
+ novaLinha.remove();novaLinha.classList.remove("fixo");
+ hora.classList.remove("sel");btnCel.classList.remove("ok");btnCel.textContent="Confirmar reserva";
+ cena(demo,async ok=>{
+  demo.classList.remove("vivo","fecha");hora.classList.remove("sel");btnCel.classList.remove("ok");btnCel.textContent="Confirmar reserva";
+  aviso.classList.remove("mostra");if(novaLinha.isConnected)novaLinha.remove();kRes.textContent="0";kPed.textContent="0";dedo.classList.remove("ve");
+  await dorme(250);if(!ok())return;
+  demo.classList.add("vivo");conta(kPed,0,128,1300);await conta(kRes,0,36,1300);if(!ok())return;
+  dedoEm($(".cel-pess",demo));await dorme(80);dedo.classList.add("ve");await dorme(350);
+  dedoEm(hora);await dorme(900);if(!ok())return;
+  await tocarDedo();hora.classList.add("sel");await dorme(600);if(!ok())return;
+  dedoEm(btnCel);await dorme(900);if(!ok())return;
+  await tocarDedo();btnCel.classList.add("ok");btnCel.textContent="Reserva confirmada ✓";await dorme(450);if(!ok())return;
+  dedo.classList.remove("ve");
+  listaVivo.prepend(novaLinha);aviso.classList.add("mostra");kRes.parentElement.classList.add("pulsa");kRes.textContent="37";
+  await dorme(1100);kRes.parentElement.classList.remove("pulsa");
+  await dorme(4200);if(!ok())return;
+  aviso.classList.remove("mostra");demo.classList.add("fecha");await dorme(650);
+ });
+}
+
+/* assistente: a conversa se escreve sozinha */
+const msgs=$(".msgs"),campoChat=$(".digita"),ph=$(".chat-campo .ph"),passosAg=$$(".ag-passos li"),agFim=$(".ag-fim");
+const falas=$$(".m",msgs).map(m=>({quem:m.classList.contains("cli")?"cli":"ag",txt:(m.classList.contains("ag")?m.lastChild.textContent:m.textContent).trim()}));
+function bolha(quem){const m=d.createElement("div");m.className="m "+quem;if(quem==="ag")m.innerHTML="<small>Assistente virtual</small>";const s=d.createElement("span");m.appendChild(s);msgs.appendChild(m);return s;}
+function pontos(){const m=d.createElement("div");m.className="m ag pontos";m.innerHTML="<i></i><i></i><i></i>";msgs.appendChild(m);return m;}
+const passoOk=i=>passosAg[i]&&passosAg[i].classList.add("ok");
+async function cliente(txt,ok){ph.hidden=true;campoChat.textContent="";for(const ch of txt){if(!ok())return false;campoChat.textContent+=ch;await dorme(ch===" "?45:26+Math.random()*34);}
+ await dorme(380);if(!ok())return false;campoChat.textContent="";ph.hidden=false;bolha("cli").textContent=txt;return true;}
+async function agente(txt,ok,antes){const p=pontos();await antes();p.remove();if(!ok())return false;const s=bolha("ag"),ws=txt.split(" ");
+ for(let i=0;i<ws.length;i++){if(!ok())return false;s.textContent+=(i?" ":"")+ws[i];await dorme(48);}return true;}
+if(!reduz){
+ /* a conversa nunca aparece vazia: antes de chegar, já mostra a primeira mensagem do cliente */
+ let primeira=true;
+ const preparar=()=>{msgs.classList.remove("some");msgs.innerHTML="";bolha("cli").textContent=falas[0].txt;passosAg.forEach((li,i)=>li.classList.toggle("ok",i===0));agFim.classList.remove("mostra");campoChat.textContent="";ph.hidden=false;};
+ const ioPre=new IntersectionObserver(([e])=>{if(e.isIntersecting){if(primeira)preparar();ioPre.disconnect();}},{rootMargin:"0px 0px 45% 0px"});
+ ioPre.observe($(".agente"));
+ cena($(".agente"),async ok=>{
+  if(primeira){primeira=false;preparar();await dorme(400);if(!ok())return;}
+  else{
+   msgs.classList.remove("some");msgs.innerHTML="";passosAg.forEach(li=>li.classList.remove("ok"));agFim.classList.remove("mostra");campoChat.textContent="";ph.hidden=false;
+   await dorme(600);if(!ok())return;
+   if(!await cliente(falas[0].txt,ok))return;passoOk(0);
+  }
+  if(!await agente(falas[1].txt,ok,async()=>{await dorme(500);passoOk(1);await dorme(600);passoOk(2);await dorme(300);}))return;
+  await dorme(1100);if(!ok())return;
+  if(!await cliente(falas[2].txt,ok))return;
+  if(!await agente(falas[3].txt,ok,async()=>{await dorme(700);passoOk(3);await dorme(500);}))return;
+  passoOk(4);await dorme(500);agFim.classList.add("mostra");
+  await dorme(5200);if(!ok())return;
+  msgs.classList.add("some");await dorme(600);
+ });
+}
+
+/* ---------- vídeo com som ---------- */
+const tela=$("#tela"),vTela=$("video",tela);
+$$(".fone[data-full]").forEach(b=>b.addEventListener("click",()=>{vTela.src=b.dataset.full;vTela.muted=false;if(tela.showModal)tela.showModal();else tela.setAttribute("open","");const p=vTela.play();if(p&&p.catch)p.catch(()=>{});}));
+const fecharTela=()=>{if(tela.open)tela.close();};
+$(".fechar",tela).addEventListener("click",fecharTela);
+tela.addEventListener("click",e=>{if(e.target===tela)fecharTela();});
+tela.addEventListener("close",()=>{vTela.pause();vTela.removeAttribute("src");vTela.load();});
+
+/* ---------- privacidade ---------- */
+const priv=$("#privacidade");
+$(".priv-btn").addEventListener("click",()=>{if(priv.showModal)priv.showModal();else priv.setAttribute("open","");});
+$(".fechar",priv).addEventListener("click",()=>priv.close());
+priv.addEventListener("click",e=>{if(e.target===priv)priv.close();});
+
+/* ---------- contato: abre o WhatsApp com a mensagem pronta ---------- */
+const form=$("#form-contato"),campo=$("#empresa"),msg=$("#form-msg");
+form.addEventListener("submit",e=>{
+ e.preventDefault();const v=campo.value.trim().replace(/\s+/g," ");
+ if(v.length<2){campo.setAttribute("aria-invalid","true");msg.className="form-msg erro";msg.textContent="Escreva o nome da sua empresa ou o seu @ do Instagram.";campo.focus();return;}
+ campo.removeAttribute("aria-invalid");
+ const texto=v.startsWith("@")?"Olá, Kinora! Aqui é "+v+" (Instagram) e quero conversar sobre um projeto.":"Olá, Kinora! Sou da "+v+" e quero conversar sobre um projeto.";
+ window.open("https://wa.me/41762443776?text="+encodeURIComponent(texto),"_blank","noopener");
+ msg.className="form-msg";msg.textContent="Abrimos o WhatsApp com a sua mensagem pronta. É só enviar.";
+});
+campo.addEventListener("input",()=>{if(campo.getAttribute("aria-invalid")){campo.removeAttribute("aria-invalid");msg.textContent="";}});
+})();
+</script>
 </body>
 </html>
