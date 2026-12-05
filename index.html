@@ -112,8 +112,8 @@ h1 span,h2 span{color:var(--cz)}
 .c video,.fone video{opacity:0;transition:opacity .6s}
 .c video.vivo,.fone video.vivo{opacity:1}
 .c:before{content:"";position:absolute;inset:0;z-index:2;background:radial-gradient(60% 80% at var(--gx,50%) 0%,rgba(255,255,255,.16),transparent 60%);opacity:0;transition:opacity .5s;pointer-events:none}
-.c:after,.fone:after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.26) 50%,transparent 70%);transform:translateX(-120%);pointer-events:none;mix-blend-mode:screen}
-.c.varre:after,.fone.varre:after{animation:varre 1.05s var(--seno)}
+.c:after,.fone:after,.cs:after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.26) 50%,transparent 70%);transform:translateX(-120%);pointer-events:none;mix-blend-mode:screen}
+.c.varre:after,.fone.varre:after,.cs.varre:after{animation:varre 1.05s var(--seno)}
 @keyframes varre{to{transform:translateX(120%)}}
 .c.perto{--s:1.02;transition:transform .2s linear}
 .c.perto:before{opacity:1}
@@ -223,18 +223,78 @@ h2{font-weight:400;font-size:clamp(33px,4.2vw,60px);line-height:1.04;letter-spac
 .tags li{border:1px solid var(--bd);border-radius:99px;padding:8px 15px;font-size:15px;color:#d2d3d7}
 .mini{margin-top:20px;font-size:16px;color:#a6a8ae}
 
-/* vídeos verticais */
-#videos{grid-template-columns:.62fr 2fr;gap:48px}
-.fones{display:flex;gap:18px;align-items:flex-end;padding:48px 0 10px}
-.fone{flex:1;min-width:0;position:relative;aspect-ratio:9/16;border-radius:24px;overflow:hidden;background:#0d0d10;border:0;padding:0;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.09),0 30px 60px -30px #000;transform:perspective(900px) translateY(calc(var(--off,0px) + var(--py,0px))) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--s,1));transition:transform .7s var(--out);-webkit-mask-image:-webkit-radial-gradient(white,black)}
-.fone.alto{--off:-30px}
+/* carrosséis de "O que fazemos": trilho com encaixe, arrastar com o mouse, setas e um fio de luz que mostra onde você está */
+#sites,#videos{grid-template-columns:.62fr 2fr;gap:48px}
+.carr{position:relative;min-width:0}
+#sites .carr,.parte .carr{margin-right:calc(var(--pad)*-1)}
+.carr-trilho{position:relative;display:flex;align-items:flex-start;gap:18px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-left:2px;padding:14px var(--pad) 22px 2px;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab;-webkit-mask:linear-gradient(90deg,#000 calc(100% - var(--pad) - 60px),transparent);mask:linear-gradient(90deg,#000 calc(100% - var(--pad) - 60px),transparent)}
+.carr-trilho::-webkit-scrollbar{display:none}
+.carr-trilho:focus-visible{outline-offset:-2px}
+.carr-trilho.arrasta{cursor:grabbing;scroll-snap-type:none}
+.carr-trilho.arrasta>*{pointer-events:none}
+.carr-pe{display:flex;align-items:center;gap:14px;padding-right:var(--pad);margin-top:2px}
+.carr-n{font-family:Mono;font-size:13.5px;letter-spacing:.14em;color:#a6a8ae;min-width:74px}
+.carr-n b{font-weight:400;color:#ecedef}
+.carr-barra{flex:1;max-width:460px;height:1px;position:relative;background:var(--l2)}
+.carr-barra i{position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.25),#fff);transform-origin:left;transform:scaleX(var(--p,0));box-shadow:0 0 8px rgba(255,255,255,.45);transition:transform .25s linear}
+.carr-bt{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--bd);background:rgba(5,5,6,.4);color:#ecedef;font-size:17px;line-height:1;cursor:pointer;transition:border-color .3s,opacity .3s,background-color .3s}
+.carr-bt:hover{border-color:#6a6d74;background:rgba(255,255,255,.05)}
+.carr-bt:disabled{opacity:.28;cursor:default}
+.carr.cabe .carr-pe{display:none}
+.carr.cabe .carr-trilho{cursor:default}
+/* 01 · sites: cada cartão é o vídeo do site rodando (o pôster só cobre enquanto carrega) */
+.cs{flex:none;position:relative;width:min(600px,42vw);aspect-ratio:3/2;scroll-snap-align:start;border:0;padding:0;border-radius:18px;overflow:hidden;background:#0d0d10;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 30px 60px -30px #000;transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--s,1));transition:transform .7s var(--out);-webkit-mask-image:-webkit-radial-gradient(white,black)}
+.cs.perto{--s:1.015;transition:transform .2s linear}
+.cs img,.cs video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;-webkit-user-drag:none;pointer-events:none}
+.cs video{opacity:0;transition:opacity .6s}
+.cs video.vivo{opacity:1}
+.cs:before{content:"";position:absolute;inset:0;z-index:2;background:radial-gradient(60% 80% at var(--gx,50%) 0%,rgba(255,255,255,.14),transparent 60%);opacity:0;transition:opacity .5s;pointer-events:none}
+.cs.perto:before{opacity:1}
+.cs-leg{position:absolute;left:12px;bottom:12px;z-index:3;font-family:Mono;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:99px;background:rgba(5,5,6,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#ecedef}
+/* vídeos verticais (cartões de comerciais, motion e UGC) */
+.fone{flex:0 0 clamp(220px,21vw,300px);min-width:0;position:relative;aspect-ratio:9/16;scroll-snap-align:start;border-radius:24px;overflow:hidden;background:#0d0d10;border:0;padding:0;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.09),0 30px 60px -30px #000;transform:perspective(900px) translateY(var(--off,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--s,1));transition:transform .7s var(--out);-webkit-mask-image:-webkit-radial-gradient(white,black)}
+.parte .carr-trilho{padding-top:40px}
+.parte .fone:nth-child(odd){--off:-24px}
 .fone.perto{--s:1.03}
 .fone img,.fone video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .fone .tag{position:absolute;left:10px;top:10px;z-index:3;font-family:Mono;font-size:11px;letter-spacing:.16em;background:rgba(0,0,0,.62);padding:6px 10px;border-radius:99px;color:#ecedef}
-.fone .som{position:absolute;left:50%;bottom:12px;z-index:3;transform:translate(-50%,8px);opacity:0;white-space:nowrap;font-size:13px;padding:8px 13px;border-radius:99px;background:rgba(236,237,239,.92);color:#0b0b0d;font-weight:500;transition:opacity .4s,transform .5s var(--out)}
+.fone .som,.cs .som{position:absolute;left:50%;bottom:12px;z-index:3;transform:translate(-50%,8px);opacity:0;white-space:nowrap;font-size:13px;padding:8px 13px;border-radius:99px;background:rgba(236,237,239,.92);color:#0b0b0d;font-weight:500;transition:opacity .4s,transform .5s var(--out)}
+.cs .som{left:auto;right:12px;transform:translateY(8px)}
 .fone:hover .som,.fone:focus-visible .som{opacity:1;transform:translate(-50%,0)}
-@media (hover:none){.fone .som{opacity:1;transform:translate(-50%,0);font-size:12px;padding:6px 10px}}
+.cs:hover .som,.cs:focus-visible .som{opacity:1;transform:none}
+@media (hover:none){.fone .som{opacity:1;transform:translate(-50%,0);font-size:12px;padding:6px 10px}.cs .som{display:none}}
 .fone.so-trecho{cursor:default}
+/* vídeo principal: a tela no escuro, a luz do próprio filme derrama em volta e o feixe do projetor chega por cima */
+.palco{position:relative;display:block;width:100%;aspect-ratio:4/3;border:0;padding:0;border-radius:24px;overflow:hidden;background:#060607;color:inherit;text-align:left;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 60px 110px -60px rgba(225,232,248,.3),0 30px 60px -30px #000;-webkit-mask-image:-webkit-radial-gradient(white,black)}
+/* a luz em volta vem do próprio filme: um quadro pequeno do vídeo, redesenhado enquanto ele toca, espalhado e desfocado */
+.palco-luz{position:absolute;left:-16%;top:-16%;width:132%;height:132%;filter:blur(42px) saturate(1.35) brightness(.62);transform:translate3d(0,var(--pl,0px),0)}
+.palco:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:conic-gradient(from 90deg at 0 0,transparent 0deg,rgba(235,240,250,.15) 7deg,rgba(235,240,250,.08) 26deg,rgba(235,240,250,.04) 42deg,transparent 52deg,transparent);-webkit-mask:linear-gradient(105deg,#000 15%,transparent 68%);mask:linear-gradient(105deg,#000 15%,transparent 68%);mix-blend-mode:screen}
+.palco:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(110% 95% at 72% 50%,transparent 42%,rgba(0,0,0,.62))}
+.palco-tela{position:absolute;z-index:2;right:9%;top:5%;height:90%;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#0d0d10;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 40px 80px -20px rgba(0,0,0,.9),0 0 110px -30px rgba(230,236,248,.4);transform:translate3d(0,var(--pt,0px),0) scale(var(--s,1));transition:transform .9s var(--out);-webkit-mask-image:-webkit-radial-gradient(white,black)}
+.palco:hover .palco-tela{--s:1.02}
+.palco-tela img,.palco-tela video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.palco-tela video{opacity:0;transition:opacity .6s}
+.palco-tela video.vivo{opacity:1}
+.palco-info{position:absolute;z-index:2;left:7%;bottom:9%;right:52%;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.palco-info small{font-family:Mono;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#d2d3d7}
+.palco-info b{font-family:Zal;font-weight:500;font-size:clamp(30px,3.3vw,50px);line-height:1;color:#fff}
+.palco-som{margin-top:8px;font-size:15px;font-weight:500;padding:13px 20px;border-radius:99px;background:linear-gradient(180deg,#f4f5f7,#bfc2c8);color:#0b0b0d;box-shadow:0 12px 30px -14px rgba(255,255,255,.4);transition:transform .5s var(--out),box-shadow .5s}
+.palco:hover .palco-som{transform:translateY(-2px);box-shadow:0 18px 40px -14px rgba(255,255,255,.55)}
+/* as três partes dos vídeos: comerciais, motion e UGC, cada uma com o seu carrossel */
+.partes{grid-column:1/-1;margin-top:10px}
+.parte{display:grid;grid-template-columns:.62fr 2fr;gap:48px;align-items:center;padding:30px 0;border-top:1px solid var(--l1)}
+.parte h4{font-family:Zal;font-weight:500;font-size:clamp(22px,2vw,28px);line-height:1.1;margin-bottom:12px}
+.parte h4 span{display:block;font-family:Host;font-weight:400;font-size:16px;letter-spacing:0;color:#a6a8ae;margin-top:8px}
+.parte p{color:#b8bac0;font-size:17px;line-height:1.55;max-width:400px}
+/* a luz dos vídeos derrama na parede atrás de cada carrossel (cor tirada dos próprios filmes) */
+.parte .carr:before{content:"";position:absolute;left:-6%;right:calc(var(--pad) - 2%);top:-6%;bottom:-4%;z-index:0;pointer-events:none;background:radial-gradient(40% 62% at 20% 48%,var(--l1,transparent),transparent 74%),radial-gradient(40% 62% at 50% 50%,var(--l2,transparent),transparent 74%),radial-gradient(40% 62% at 80% 48%,var(--l3,transparent),transparent 74%);filter:blur(44px)}
+.parte .carr>*{position:relative;z-index:1}
+#comerciais .carr{--l1:rgba(205,62,52,.3);--l2:rgba(196,140,64,.26);--l3:rgba(214,170,96,.28)}
+#motion .carr{--l1:rgba(64,110,220,.32);--l2:rgba(50,140,230,.3);--l3:rgba(236,226,214,.18)}
+/* UGC: por enquanto só o texto, em linha; o carrossel já está pronto no código (escondido) */
+.parte.so-texto{align-items:baseline;padding:28px 0 34px}
+.parte.so-texto h4{margin:0}
+.parte.so-texto p{max-width:620px}
 
 /* aplicativos: demonstração desenhada em código */
 .demo{position:relative;container-type:inline-size;aspect-ratio:16/11.2}
@@ -358,12 +418,12 @@ h2{font-weight:400;font-size:clamp(33px,4.2vw,60px);line-height:1.04;letter-spac
 .furos{position:absolute;left:0;right:0;height:42px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='42'%3E%3Crect x='10' y='13' width='14' height='16' rx='3' fill='%23030304'/%3E%3Crect x='10.5' y='13.5' width='13' height='15' rx='2.5' fill='none' stroke='%23fff' stroke-opacity='.08'/%3E%3C/svg%3E") repeat-x 0 0/34px 42px}
 .furos.f1{top:0}.furos.f2{bottom:0}
 .quadros{list-style:none;position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.qf{position:relative;min-height:250px;aspect-ratio:1.37;padding:24px 22px 24px;border-radius:5px;background:#060607;box-shadow:inset 0 0 0 1px #1a1b1f;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;transition:background-color .9s,box-shadow .9s}
+.qf{position:relative;min-height:250px;aspect-ratio:1.1;padding:24px 22px 24px;border-radius:5px;background:#060607;box-shadow:inset 0 0 0 1px #1a1b1f;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;transition:background-color .9s,box-shadow .9s}
 .qf:before{content:"";position:absolute;inset:0;background:radial-gradient(120% 95% at 24% 0%,rgba(232,236,245,.2),rgba(232,236,245,.05) 45%,transparent 72%);opacity:0;transition:opacity 1s var(--out)}
 .qf.aceso{background:#0c0c0f;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 0 70px -26px rgba(230,236,248,.45)}
 .qf.aceso:before{opacity:1}
 .qf-cod{position:absolute;left:14px;top:12px;font-family:Mono;font-size:12px;letter-spacing:.2em;color:#62656d}
-.qf-n{position:absolute;right:16px;top:8px;font-family:Zal;font-weight:600;font-size:clamp(64px,6.4vw,104px);line-height:1;color:rgba(255,255,255,.02);-webkit-text-stroke:1px rgba(255,255,255,.13);transition:color .9s,-webkit-text-stroke-color .9s,text-shadow .9s}
+.qf-n{position:absolute;right:16px;top:8px;font-family:Zal;font-weight:600;font-size:clamp(56px,5vw,88px);line-height:1;color:rgba(255,255,255,.02);-webkit-text-stroke:1px rgba(255,255,255,.13);transition:color .9s,-webkit-text-stroke-color .9s,text-shadow .9s}
 .qf.aceso .qf-n{color:rgba(255,255,255,.07);-webkit-text-stroke-color:rgba(255,255,255,.6);text-shadow:0 0 34px rgba(255,255,255,.22)}
 .qf h3{position:relative;font-family:Zal;font-weight:500;font-size:24px;margin:0 0 10px;color:#c4c6cb;transition:color .9s}
 .qf p{position:relative;font-size:16px;line-height:1.5;color:#b4b6bc;transition:color .9s}
@@ -400,6 +460,7 @@ h2{font-weight:400;font-size:clamp(33px,4.2vw,60px);line-height:1.04;letter-spac
 dialog{margin:auto;border:0;padding:0;background:transparent;color:var(--tx);max-width:none;max-height:none;overflow:visible}
 dialog::backdrop{background:rgba(0,0,0,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .tela-video video{height:min(84vh,900px);aspect-ratio:9/16;max-width:92vw;border-radius:20px;background:#000;object-fit:contain}
+.tela-video.largo video{width:min(92vw,1500px);height:auto;max-height:84vh;aspect-ratio:3/2;border-radius:16px}
 .fechar{position:absolute;right:0;top:-54px;width:44px;height:44px;border-radius:50%;border:1px solid #3a3c42;background:rgba(5,5,6,.6);font-size:22px;line-height:1;cursor:pointer}
 .priv{width:min(560px,92vw);background:#0c0c0e;border-radius:22px;padding:34px;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
 .priv h2{font-size:28px;margin:0 0 16px}
@@ -424,7 +485,13 @@ dialog::backdrop{background:rgba(0,0,0,.86);-webkit-backdrop-filter:blur(6px);ba
 @media (max-width:1100px){
  .sec{grid-template-columns:1fr;gap:40px}
  .sec>.sobe{position:static}
- .bloco,#videos{grid-template-columns:1fr;gap:40px}
+ .bloco,#videos,#sites{grid-template-columns:1fr;gap:40px}
+ .parte{grid-template-columns:1fr;gap:14px}
+ #sites .carr,.parte .carr{margin:0 calc(var(--pad)*-1)}
+ .carr-trilho{padding-left:var(--pad);scroll-padding-left:var(--pad)}
+ .carr-pe{padding:0 var(--pad)}
+ .parte .carr:before{left:4%;right:4%}
+ .cs{width:min(600px,62vw)}
  .agente{grid-template-columns:1fr;max-width:640px}
  .chat{max-width:380px;width:100%;margin:0 auto}
  .cred div{gap:0 28px}
@@ -471,27 +538,50 @@ dialog::backdrop{background:rgba(0,0,0,.86);-webkit-backdrop-filter:blur(6px);ba
  .it h3{font-size:18px}
  .it small{font-size:14.5px}
  .tela-halo{filter:blur(40px) saturate(1.3)}
- .oq{padding:64px var(--pad) 12px}
- .bloco{padding:52px 0;gap:30px}
+ .oq{padding:56px var(--pad) 0}
+ .bloco{padding:40px 0;gap:24px}
+ .bloco:last-child{padding-bottom:28px}
+ .bloco h3{margin:12px 0}
  .txt{font-size:16px}
- .fones{overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--pad)*-1);padding:34px var(--pad) 22px;gap:10px;scrollbar-width:none}
- .fones::-webkit-scrollbar{display:none}
- .fone{flex:0 0 46%;scroll-snap-align:start;border-radius:16px}
- .fone.alto{--off:0px}
+ .mini{margin-top:14px}
+ .carr-trilho{gap:12px;padding-top:6px;padding-bottom:14px;-webkit-mask:none;mask:none}
+ .cs{width:84vw;border-radius:14px}
+ .cs-leg{left:10px;bottom:10px;font-size:11px;padding:6px 10px}
+ .carr-n{min-width:64px;font-size:12.5px}
+ .parte{padding:26px 0 20px}
+ .parte h4{margin-bottom:8px}
+ .parte p{font-size:16px}
+ .parte .carr-trilho{padding-top:6px}
+ .parte .fone:nth-child(odd){--off:0px}
+ .fone{flex:0 0 52vw;border-radius:16px}
+ .fone .tag{font-size:10.5px;letter-spacing:.1em;padding:5px 8px;white-space:nowrap}
+ .parte.so-texto{padding:24px 0 26px}
+ .parte.so-texto h4{margin-bottom:4px}
+ .ugc-nota{font-size:12px}
+ .palco{aspect-ratio:auto;display:flex;flex-direction:column;align-items:center;gap:18px;padding:22px 20px 24px;border-radius:20px}
+ .palco:before{display:none}
+ .palco-tela{position:relative;right:auto;top:auto;height:auto;width:62%;border-radius:14px}
+ .palco-info{position:relative;left:auto;right:auto;bottom:auto;align-items:center;text-align:center;gap:8px}
+ .palco-info b{font-size:28px}
+ .palco-som{margin-top:6px;padding:12px 18px}
  .demo{margin:0 calc(var(--pad)*-1 + 8px);aspect-ratio:16/12.2}
  .demo .nb{top:9%}
  .demo>.rot-demo{top:-6px;right:12px;letter-spacing:.12em}
- .creditos{padding-top:10px}
- .cred{margin-top:26px}
+ .creditos{padding:4px 0 0}
+ .cred-fim{margin-top:24px}
+ .cred{margin-top:22px}
  .cred:before{display:none}
  .cred div{grid-template-columns:1fr;gap:6px;padding:13px 0}
  .cred dt,.cred dd{text-align:center}
  .cred dt{font-size:15px;letter-spacing:.06em}
  .cred dd{font-size:16px}
  .cred-fim{letter-spacing:.12em;font-size:12.5px;line-height:1.6}
- .agente{padding:14px;border-radius:22px;gap:30px}
- .chat{height:470px;border-radius:30px;border-width:5px}
- .ag-lado{padding:0 6px 10px}
+ .agente{padding:12px;border-radius:22px;gap:20px}
+ .chat{height:450px;border-radius:30px;border-width:5px}
+ .ag-lado{padding:0 6px 4px}
+ .ag-tit{margin:4px 0 16px}
+ .ag-passos{gap:9px}
+ .ag-fim{margin-top:12px}
  .ag-passos li{padding:13px 14px;grid-template-columns:28px 1fr auto}
  .ag-passos strong{font-size:16px}
  .ct{padding:56px var(--pad)}
@@ -648,39 +738,119 @@ dialog::backdrop{background:rgba(0,0,0,.86);-webkit-backdrop-filter:blur(6px);ba
   <p class="tela-leg" aria-hidden="true"><b>Na tela · <span class="tela-n">01</span></b><span class="tela-t">Site · churrascaria</span></p>
  </div>
  <ol class="lista">
-  <li style="--i:0"><a class="it" href="#modelos"><b>01</b><span class="it-t"><h3>Sites e lojas virtuais</h3><small>Site da empresa, loja e página de venda</small></span><span class="seta" aria-hidden="true">→</span></a></li>
+  <li style="--i:0"><a class="it" href="#sites"><b>01</b><span class="it-t"><h3>Sites e lojas virtuais</h3><small>Site da empresa, loja e página de venda</small></span><span class="seta" aria-hidden="true">→</span></a></li>
   <li style="--i:1"><a class="it" href="#apps"><b>02</b><span class="it-t"><h3>Aplicativos e sistemas</h3><small>Agendamento, pedidos, painel e área do cliente</small></span><span class="seta" aria-hidden="true">→</span></a></li>
-  <li style="--i:2"><a class="it" href="#videos"><b>03</b><span class="it-t"><h3>Filmes e comerciais</h3><small>Comerciais, vídeos UGC e filmes de marca</small></span><span class="seta" aria-hidden="true">→</span></a></li>
-  <li style="--i:3"><a class="it" href="#videos"><b>04</b><span class="it-t"><h3>Animação e motion</h3><small>Logos, títulos e anúncios animados</small></span><span class="seta" aria-hidden="true">→</span></a></li>
-  <li style="--i:4"><a class="it" href="#videos"><b>05</b><span class="it-t"><h3>Produção em 3D</h3><small>O seu produto em 3D, em vídeo ou no site</small></span><span class="seta" aria-hidden="true">→</span></a></li>
-  <li style="--i:5"><a class="it" href="#assistente"><b>06</b><span class="it-t"><h3>Inteligência artificial e automação</h3><small>Assistente que atende e tarefas que se fazem sozinhas</small></span><span class="seta" aria-hidden="true">→</span></a></li>
+  <li style="--i:2"><a class="it" href="#comerciais"><b>03</b><span class="it-t"><h3>Filmes e comerciais</h3><small>Comerciais, filmes de marca e vídeos com gente real</small></span><span class="seta" aria-hidden="true">→</span></a></li>
+  <li style="--i:3"><a class="it" href="#motion"><b>04</b><span class="it-t"><h3>Animação e motion</h3><small>Logos, títulos e anúncios animados</small></span><span class="seta" aria-hidden="true">→</span></a></li>
+  <li style="--i:4"><a class="it" href="#motion"><b>05</b><span class="it-t"><h3>Produção em 3D</h3><small>O seu produto em 3D, em vídeo ou no site</small></span><span class="seta" aria-hidden="true">→</span></a></li>
+  <li style="--i:5"><a class="it" href="#assistente"><b>06</b><span class="it-t"><h3>Inteligência artificial e automação</h3><small>Assistente que atende no WhatsApp e tarefas que rodam sozinhas</small></span><span class="seta" aria-hidden="true">→</span></a></li>
  </ol>
 </section>
 
 <section class="oq" id="o-que-fazemos">
  <div class="sobe"><p class="rotulo liga">O que fazemos</p><h2 class="revela">O site é a estreia. <span>Vídeos, aplicativos e um assistente mantêm a sua marca em cartaz.</span></h2></div>
 
+ <article class="bloco" id="sites">
+  <div class="sobe">
+   <p class="n">01 · Sites</p>
+   <h3>Sites e landing pages</h3>
+   <p class="txt">Criamos o site da sua empresa, a landing page de uma campanha ou a loja virtual, com vídeo e animação desde a primeira tela. Para quem chega entender na hora o que você faz e chamar você ou comprar.</p>
+   <ul class="tags"><li>Site da empresa</li><li>Landing page</li><li>Loja virtual</li></ul>
+   <p class="mini"><span class="so-mouse">Arraste para ver mais. Clique num site para abrir em tela grande.</span><span class="so-toque">Deslize para ver mais. Toque num site para abrir em tela grande.</span></p>
+  </div>
+  <div class="carr sobe" style="--d:.12">
+   <div class="carr-trilho" role="region" aria-label="Demonstrações de site em vídeo" tabindex="0">
+    <button class="cs" type="button" data-full="media/modelos-video/pa-amalfi-1920.mp4" aria-label="Demonstração de site · Viagem pela Itália · abrir em tela grande"><img src="media/modelos-video/pa-amalfi.webp" alt="" width="1920" height="1366" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos-video/pa-amalfi-1280.mp4" aria-hidden="true"></video><span class="cs-leg" aria-hidden="true">Viagem pela Itália</span><span class="som" aria-hidden="true">Tela grande</span></button>
+    <button class="cs" type="button" data-full="media/modelos-video/pb-auron-watch-1920.mp4" aria-label="Demonstração de site · Relojoaria · abrir em tela grande"><img src="media/modelos-video/pb-auron-watch.webp" alt="" width="1920" height="1022" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos-video/pb-auron-watch-1280.mp4" aria-hidden="true"></video><span class="cs-leg" aria-hidden="true">Relojoaria</span><span class="som" aria-hidden="true">Tela grande</span></button>
+    <button class="cs" type="button" data-full="media/modelos-video/p23-yugen-1920.mp4" aria-label="Demonstração de site · Cultura japonesa · abrir em tela grande"><img src="media/modelos-video/p23-yugen.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos-video/p23-yugen-1280.mp4" aria-hidden="true"></video><span class="cs-leg" aria-hidden="true">Cultura japonesa</span><span class="som" aria-hidden="true">Tela grande</span></button>
+    <button class="cs" type="button" data-full="media/modelos-video/pa-parfume-1920.mp4" aria-label="Demonstração de site · Perfumaria · abrir em tela grande"><img src="media/modelos-video/pa-parfume.webp" alt="" width="1920" height="1366" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos-video/pa-parfume-1280.mp4" aria-hidden="true"></video><span class="cs-leg" aria-hidden="true">Perfumaria</span><span class="som" aria-hidden="true">Tela grande</span></button>
+    <button class="cs" type="button" data-full="media/modelos-video/pa-coffee-1920.mp4" aria-label="Demonstração de site · Cafeteria · abrir em tela grande"><img src="media/modelos-video/pa-coffee.webp" alt="" width="1920" height="1366" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos-video/pa-coffee-1280.mp4" aria-hidden="true"></video><span class="cs-leg" aria-hidden="true">Cafeteria</span><span class="som" aria-hidden="true">Tela grande</span></button>
+    <button class="cs" type="button" data-full="media/modelos-video/pa-dolomites-1920.mp4" aria-label="Demonstração de site · Turismo de montanha · abrir em tela grande"><img src="media/modelos-video/pa-dolomites.webp" alt="" width="1920" height="1282" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos-video/pa-dolomites-1280.mp4" aria-hidden="true"></video><span class="cs-leg" aria-hidden="true">Turismo de montanha</span><span class="som" aria-hidden="true">Tela grande</span></button>
+    <button class="cs" type="button" data-full="media/modelos-video/pb-joe-donut-1920.mp4" aria-label="Demonstração de site · Doceria · abrir em tela grande"><img src="media/modelos-video/pb-joe-donut.webp" alt="" width="1920" height="1142" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos-video/pb-joe-donut-1280.mp4" aria-hidden="true"></video><span class="cs-leg" aria-hidden="true">Doceria</span><span class="som" aria-hidden="true">Tela grande</span></button>
+    <button class="cs" type="button" data-full="media/modelos-video/pa-hong-kong-1920.mp4" aria-label="Demonstração de site · Guia de cidade · abrir em tela grande"><img src="media/modelos-video/pa-hong-kong.webp" alt="" width="1920" height="1430" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos-video/pa-hong-kong-1280.mp4" aria-hidden="true"></video><span class="cs-leg" aria-hidden="true">Guia de cidade</span><span class="som" aria-hidden="true">Tela grande</span></button>
+    <button class="cs" type="button" data-full="media/modelos-video/p20-ophidia-1920.mp4" aria-label="Demonstração de site · Joalheria · abrir em tela grande"><img src="media/modelos-video/p20-ophidia.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos-video/p20-ophidia-1280.mp4" aria-hidden="true"></video><span class="cs-leg" aria-hidden="true">Joalheria</span><span class="som" aria-hidden="true">Tela grande</span></button>
+    <button class="cs" type="button" data-full="media/modelos-video/pb-crunch-burger-1920.mp4" aria-label="Demonstração de site · Hamburgueria · abrir em tela grande"><img src="media/modelos-video/pb-crunch-burger.webp" alt="" width="1920" height="1062" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos-video/pb-crunch-burger-1280.mp4" aria-hidden="true"></video><span class="cs-leg" aria-hidden="true">Hamburgueria</span><span class="som" aria-hidden="true">Tela grande</span></button>
+    <button class="cs" type="button" data-full="media/modelos-video/pa-history-museum-1920.mp4" aria-label="Demonstração de site · Museu · abrir em tela grande"><img src="media/modelos-video/pa-history-museum.webp" alt="" width="1920" height="1432" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos-video/pa-history-museum-1280.mp4" aria-hidden="true"></video><span class="cs-leg" aria-hidden="true">Museu</span><span class="som" aria-hidden="true">Tela grande</span></button>
+    <button class="cs" type="button" data-full="media/modelos-video/pa-green-eats-1920.mp4" aria-label="Demonstração de site · Restaurante saudável · abrir em tela grande"><img src="media/modelos-video/pa-green-eats.webp" alt="" width="1920" height="1366" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos-video/pa-green-eats-1280.mp4" aria-hidden="true"></video><span class="cs-leg" aria-hidden="true">Restaurante saudável</span><span class="som" aria-hidden="true">Tela grande</span></button>
+    <button class="cs" type="button" data-full="media/modelos-video/pb-rent-speed-1920.mp4" aria-label="Demonstração de site · Aluguel de carros · abrir em tela grande"><img src="media/modelos-video/pb-rent-speed.webp" alt="" width="1920" height="1106" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos-video/pb-rent-speed-1280.mp4" aria-hidden="true"></video><span class="cs-leg" aria-hidden="true">Aluguel de carros</span><span class="som" aria-hidden="true">Tela grande</span></button>
+    <button class="cs" type="button" data-full="media/modelos-video/pa-whales-1920.mp4" aria-label="Demonstração de site · Expedição na natureza · abrir em tela grande"><img src="media/modelos-video/pa-whales.webp" alt="" width="1920" height="1366" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos-video/pa-whales-1280.mp4" aria-hidden="true"></video><span class="cs-leg" aria-hidden="true">Expedição na natureza</span><span class="som" aria-hidden="true">Tela grande</span></button>
+    <button class="cs" type="button" data-full="media/modelos-video/pb-citrify-juice-1920.mp4" aria-label="Demonstração de site · Sucos · abrir em tela grande"><img src="media/modelos-video/pb-citrify-juice.webp" alt="" width="1920" height="1078" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos-video/pb-citrify-juice-1280.mp4" aria-hidden="true"></video><span class="cs-leg" aria-hidden="true">Sucos</span><span class="som" aria-hidden="true">Tela grande</span></button>
+    <button class="cs" type="button" data-full="media/modelos-video/pa-scandi-1920.mp4" aria-label="Demonstração de site · Loja de móveis · abrir em tela grande"><img src="media/modelos-video/pa-scandi.webp" alt="" width="1920" height="1222" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos-video/pa-scandi-1280.mp4" aria-hidden="true"></video><span class="cs-leg" aria-hidden="true">Loja de móveis</span><span class="som" aria-hidden="true">Tela grande</span></button>
+    <button class="cs" type="button" data-full="media/modelos-video/pa-thailand-1920.mp4" aria-label="Demonstração de site · Hotel boutique · abrir em tela grande"><img src="media/modelos-video/pa-thailand.webp" alt="" width="1920" height="1366" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos-video/pa-thailand-1280.mp4" aria-hidden="true"></video><span class="cs-leg" aria-hidden="true">Hotel boutique</span><span class="som" aria-hidden="true">Tela grande</span></button>
+    <button class="cs" type="button" data-full="media/modelos-video/pb-bordeux-wine-1920.mp4" aria-label="Demonstração de site · Vinhos · abrir em tela grande"><img src="media/modelos-video/pb-bordeux-wine.webp" alt="" width="1920" height="1064" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos-video/pb-bordeux-wine-1280.mp4" aria-hidden="true"></video><span class="cs-leg" aria-hidden="true">Vinhos</span><span class="som" aria-hidden="true">Tela grande</span></button>
+    <button class="cs" type="button" data-full="media/modelos-video/pa-man-skin-1920.mp4" aria-label="Demonstração de site · Cosmético masculino · abrir em tela grande"><img src="media/modelos-video/pa-man-skin.webp" alt="" width="1920" height="1278" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos-video/pa-man-skin-1280.mp4" aria-hidden="true"></video><span class="cs-leg" aria-hidden="true">Cosmético masculino</span><span class="som" aria-hidden="true">Tela grande</span></button>
+    <button class="cs" type="button" data-full="media/modelos-video/p22-atom-1920.mp4" aria-label="Demonstração de site · Arquitetura sustentável · abrir em tela grande"><img src="media/modelos-video/p22-atom.webp" alt="" width="1920" height="1134" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos-video/p22-atom-1280.mp4" aria-hidden="true"></video><span class="cs-leg" aria-hidden="true">Arquitetura sustentável</span><span class="som" aria-hidden="true">Tela grande</span></button>
+    <button class="cs" type="button" data-full="media/modelos-video/pa-bali-1920.mp4" aria-label="Demonstração de site · Resort tropical · abrir em tela grande"><img src="media/modelos-video/pa-bali.webp" alt="" width="1920" height="1366" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos-video/pa-bali-1280.mp4" aria-hidden="true"></video><span class="cs-leg" aria-hidden="true">Resort tropical</span><span class="som" aria-hidden="true">Tela grande</span></button>
+    <button class="cs" type="button" data-full="media/modelos-video/pb-hydra-edge-1920.mp4" aria-label="Demonstração de site · Produto de tecnologia · abrir em tela grande"><img src="media/modelos-video/pb-hydra-edge.webp" alt="" width="1920" height="1048" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos-video/pb-hydra-edge-1280.mp4" aria-hidden="true"></video><span class="cs-leg" aria-hidden="true">Produto de tecnologia</span><span class="som" aria-hidden="true">Tela grande</span></button>
+    <button class="cs" type="button" data-full="media/modelos-video/pa-lemonade-1920.mp4" aria-label="Demonstração de site · Bebida em lata · abrir em tela grande"><img src="media/modelos-video/pa-lemonade.webp" alt="" width="1920" height="1286" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos-video/pa-lemonade-1280.mp4" aria-hidden="true"></video><span class="cs-leg" aria-hidden="true">Bebida em lata</span><span class="som" aria-hidden="true">Tela grande</span></button>
+    <button class="cs" type="button" data-full="media/modelos-video/pa-forest-1920.mp4" aria-label="Demonstração de site · Jogo de fantasia · abrir em tela grande"><img src="media/modelos-video/pa-forest.webp" alt="" width="1920" height="1366" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos-video/pa-forest-1280.mp4" aria-hidden="true"></video><span class="cs-leg" aria-hidden="true">Jogo de fantasia</span><span class="som" aria-hidden="true">Tela grande</span></button>
+    <button class="cs" type="button" data-full="media/modelos-video/pa-yoga-1920.mp4" aria-label="Demonstração de site · Estúdio de ioga · abrir em tela grande"><img src="media/modelos-video/pa-yoga.webp" alt="" width="1920" height="1276" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos-video/pa-yoga-1280.mp4" aria-hidden="true"></video><span class="cs-leg" aria-hidden="true">Estúdio de ioga</span><span class="som" aria-hidden="true">Tela grande</span></button>
+    <button class="cs" type="button" data-full="media/modelos-video/pb-casabella-1920.mp4" aria-label="Demonstração de site · Design de interiores · abrir em tela grande"><img src="media/modelos-video/pb-casabella.webp" alt="" width="1920" height="1198" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos-video/pb-casabella-1280.mp4" aria-hidden="true"></video><span class="cs-leg" aria-hidden="true">Design de interiores</span><span class="som" aria-hidden="true">Tela grande</span></button>
+    <button class="cs" type="button" data-full="media/modelos-video/pa-fruit-vitamins-1920.mp4" aria-label="Demonstração de site · Vitaminas · abrir em tela grande"><img src="media/modelos-video/pa-fruit-vitamins.webp" alt="" width="1920" height="1366" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos-video/pa-fruit-vitamins-1280.mp4" aria-hidden="true"></video><span class="cs-leg" aria-hidden="true">Vitaminas</span><span class="som" aria-hidden="true">Tela grande</span></button>
+    <button class="cs" type="button" data-full="media/modelos-video/p21-aloohxi-1920.mp4" aria-label="Demonstração de site · Tratamento de água · abrir em tela grande"><img src="media/modelos-video/p21-aloohxi.webp" alt="" width="1920" height="1198" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos-video/p21-aloohxi-1280.mp4" aria-hidden="true"></video><span class="cs-leg" aria-hidden="true">Tratamento de água</span><span class="som" aria-hidden="true">Tela grande</span></button>
+    <button class="cs" type="button" data-full="media/modelos-video/pa-beach-1920.mp4" aria-label="Demonstração de site · Hotel de praia · abrir em tela grande"><img src="media/modelos-video/pa-beach.webp" alt="" width="1920" height="1366" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos-video/pa-beach-1280.mp4" aria-hidden="true"></video><span class="cs-leg" aria-hidden="true">Hotel de praia</span><span class="som" aria-hidden="true">Tela grande</span></button>
+    <button class="cs" type="button" data-full="media/modelos-video/pb-zyra-sneakers-1920.mp4" aria-label="Demonstração de site · Loja de tênis · abrir em tela grande"><img src="media/modelos-video/pb-zyra-sneakers.webp" alt="" width="1920" height="1078" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos-video/pb-zyra-sneakers-1280.mp4" aria-hidden="true"></video><span class="cs-leg" aria-hidden="true">Loja de tênis</span><span class="som" aria-hidden="true">Tela grande</span></button>
+    <button class="cs" type="button" data-full="media/modelos-video/pa-city-animation-1920.mp4" aria-label="Demonstração de site · Mobilidade urbana · abrir em tela grande"><img src="media/modelos-video/pa-city-animation.webp" alt="" width="1920" height="1366" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos-video/pa-city-animation-1280.mp4" aria-hidden="true"></video><span class="cs-leg" aria-hidden="true">Mobilidade urbana</span><span class="som" aria-hidden="true">Tela grande</span></button>
+    <button class="cs" type="button" data-full="media/modelos-video/pa-cars-1920.mp4" aria-label="Demonstração de site · Concessionária · abrir em tela grande"><img src="media/modelos-video/pa-cars.webp" alt="" width="1920" height="1366" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/modelos-video/pa-cars-1280.mp4" aria-hidden="true"></video><span class="cs-leg" aria-hidden="true">Concessionária</span><span class="som" aria-hidden="true">Tela grande</span></button>
+   </div>
+   <div class="carr-pe"><p class="carr-n" aria-hidden="true"><b>01</b> / 32</p><span class="carr-barra" aria-hidden="true"><i></i></span><button class="carr-bt carr-ant" type="button" aria-label="Sites anteriores">←</button><button class="carr-bt carr-prox" type="button" aria-label="Próximos sites">→</button></div>
+  </div>
+ </article>
+
  <article class="bloco" id="videos">
   <div class="sobe">
-   <p class="n">01 · Vídeos</p>
-   <h3>UGC, comerciais e motion</h3>
-   <p class="txt">Vídeos verticais feitos para o Instagram, o TikTok e os anúncios: com cara de gente real, de comercial de cinema ou animados.</p>
-   <ul class="tags"><li>Vídeos UGC</li><li>Comerciais</li><li>Motion design</li><li>Reels e anúncios</li></ul>
+   <p class="n">02 · Vídeos</p>
+   <h3>Comerciais, motion e UGC</h3>
+   <p class="txt">Criamos vídeos verticais para o Instagram, o TikTok e os anúncios da sua marca: comerciais do produto, animações e vídeos com gente real. Para parar a rolagem e mostrar, em poucos segundos, o que você vende.</p>
    <p class="mini"><span class="so-mouse">Clique num vídeo para ver com som.</span><span class="so-toque">Toque num vídeo para ver com som.</span></p>
   </div>
-  <div class="fones sobe" style="--d:.12">
-   <div class="fone alto so-trecho" role="img" aria-label="Trecho do comercial Super Lata: a lata abre e o refrigerante espirra"><img src="media/videos/lata-loop-v5.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/videos/lata-loop-v5.mp4" aria-hidden="true"></video><span class="tag" aria-hidden="true">COMERCIAL</span></div>
-   <button class="fone" type="button" data-full="media/videos/grao-full.mp4" aria-label="Ver o comercial Grão Norte com som"><img src="media/videos/grao-loop.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/videos/grao-loop.mp4" aria-hidden="true"></video><span class="tag" aria-hidden="true">COMERCIAL</span><span class="som" aria-hidden="true">▶ Ver com som</span></button>
-   <button class="fone alto" type="button" data-full="media/videos/noir-full.mp4" aria-label="Ver o filme Kinora Noir com som"><img src="media/videos/noir-loop.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/videos/noir-loop.mp4" aria-hidden="true"></video><span class="tag" aria-hidden="true">FILME</span><span class="som" aria-hidden="true">▶ Ver com som</span></button>
-   <button class="fone" type="button" data-full="media/videos/orva-full.mp4" aria-label="Ver o motion ORVA com som"><img src="media/videos/orva-loop-v2.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/videos/orva-loop-v2.mp4" aria-hidden="true"></video><span class="tag" aria-hidden="true">MOTION</span><span class="som" aria-hidden="true">▶ Ver com som</span></button>
+  <button class="palco sobe" style="--d:.12" type="button" data-full="media/videos/noir-full.mp4" aria-label="Ver o filme Kinora Noir com som">
+   <canvas class="palco-luz" width="27" height="48" aria-hidden="true" data-decorativo></canvas>
+   <span class="palco-tela"><img src="media/videos/noir-loop.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/videos/noir-loop.mp4" aria-hidden="true"></video></span>
+   <span class="palco-info" aria-hidden="true"><small>Em cartaz · Filme</small><b>Kinora Noir</b><span class="palco-som">▶ Ver com som</span></span>
+  </button>
+  <div class="partes">
+   <section class="parte" id="comerciais" aria-labelledby="t-com">
+    <div class="parte-txt sobe"><h4 id="t-com">Comerciais</h4><p>O seu produto filmado como no cinema, com luz, câmera e som pensados para ele. Para lançamentos, anúncios e o perfil da marca.</p></div>
+    <div class="carr sobe" style="--d:.1">
+     <div class="carr-trilho" role="region" aria-label="Comerciais" tabindex="0">
+      <div class="fone so-trecho" role="img" aria-label="Trecho do comercial Super Lata: a lata abre e o refrigerante espirra"><img src="media/videos/lata-loop-v5.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/videos/lata-loop-v5.mp4" aria-hidden="true"></video><span class="tag" aria-hidden="true">COMERCIAL · SUPER LATA</span></div>
+      <button class="fone" type="button" data-full="media/videos/grao-full.mp4" aria-label="Ver o comercial Grão Norte com som"><img src="media/videos/grao-loop.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/videos/grao-loop.mp4" aria-hidden="true"></video><span class="tag" aria-hidden="true">COMERCIAL · GRÃO NORTE</span><span class="som" aria-hidden="true">▶ Ver com som</span></button>
+      <button class="fone" type="button" data-full="media/videos/noir-full.mp4" aria-label="Ver o filme Kinora Noir com som"><img src="media/videos/k-noir-v5.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/videos/k-noir-v5.mp4" aria-hidden="true"></video><span class="tag" aria-hidden="true">FILME · KINORA NOIR</span><span class="som" aria-hidden="true">▶ Ver com som</span></button>
+     </div>
+     <div class="carr-pe"><p class="carr-n" aria-hidden="true"><b>01</b> / 03</p><span class="carr-barra" aria-hidden="true"><i></i></span><button class="carr-bt carr-ant" type="button" aria-label="Comercial anterior">←</button><button class="carr-bt carr-prox" type="button" aria-label="Próximo comercial">→</button></div>
+    </div>
+   </section>
+   <section class="parte" id="motion" aria-labelledby="t-motion">
+    <div class="parte-txt sobe"><h4 id="t-motion">Motion</h4><p>Logo, textos e produto em movimento, em 2D ou em 3D. Para explicar uma oferta ou apresentar um produto em poucos segundos.</p></div>
+    <div class="carr sobe" style="--d:.1">
+     <div class="carr-trilho" role="region" aria-label="Motion" tabindex="0">
+      <button class="fone" type="button" data-full="media/videos/orva-full.mp4" aria-label="Ver o motion ORVA com som"><img src="media/videos/orva-gelada-v1.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/videos/orva-gelada-v1.mp4" aria-hidden="true"></video><span class="tag" aria-hidden="true">MOTION · ORVA</span><span class="som" aria-hidden="true">▶ Ver com som</span></button>
+      <button class="fone" type="button" data-full="media/videos/orva-full.mp4" aria-label="Ver a garrafa ORVA em 3D com som"><img src="media/videos/orva-3d-v1.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/videos/orva-3d-v1.mp4" aria-hidden="true"></video><span class="tag" aria-hidden="true">3D · ORVA</span><span class="som" aria-hidden="true">▶ Ver com som</span></button>
+      <button class="fone" type="button" data-full="media/videos/orva-full.mp4" aria-label="Ver as cores da garrafa ORVA com som"><img src="media/videos/orva-cores-v1.webp" alt="" width="720" height="1280" loading="lazy" decoding="async"><video muted playsinline loop preload="none" data-src="media/videos/orva-cores-v2.mp4" aria-hidden="true"></video><span class="tag" aria-hidden="true">MOTION · ORVA</span><span class="som" aria-hidden="true">▶ Ver com som</span></button>
+     </div>
+     <div class="carr-pe"><p class="carr-n" aria-hidden="true"><b>01</b> / 03</p><span class="carr-barra" aria-hidden="true"><i></i></span><button class="carr-bt carr-ant" type="button" aria-label="Vídeo anterior">←</button><button class="carr-bt carr-prox" type="button" aria-label="Próximo vídeo">→</button></div>
+    </div>
+   </section>
+   <section class="parte so-texto" id="ugc" aria-labelledby="t-ugc">
+    <div class="parte-txt sobe"><h4 id="t-ugc">UGC <span>vídeos com gente real</span></h4></div>
+    <div class="sobe" style="--d:.1">
+     <p>Pessoas mostrando e recomendando o seu produto, com cara de post e não de anúncio. Para o cliente confiar antes de comprar.</p>
+     <!-- Carrossel UGC preparado: quando o senhor disser de onde vêm os vídeos, tirar o "hidden" e pôr os cartões no mesmo formato dos de Comerciais (button.fone com data-full, img de capa e video com data-src). -->
+     <div class="carr" hidden>
+      <div class="carr-trilho" role="region" aria-label="Vídeos UGC" tabindex="0"></div>
+      <div class="carr-pe"><p class="carr-n" aria-hidden="true"><b>01</b> / 01</p><span class="carr-barra" aria-hidden="true"><i></i></span><button class="carr-bt carr-ant" type="button" aria-label="Vídeo anterior">←</button><button class="carr-bt carr-prox" type="button" aria-label="Próximo vídeo">→</button></div>
+     </div>
+    </div>
+   </section>
   </div>
  </article>
 
  <article class="bloco" id="apps">
   <div class="sobe">
-   <p class="n">02 · Apps</p>
+   <p class="n">03 · Apps</p>
    <h3>Aplicativos e sistemas</h3>
-   <p class="txt">Feitos sob medida para a sua empresa, do pedido ao pagamento, no celular e no computador.</p>
+   <p class="txt">Criamos o aplicativo ou o sistema que a sua empresa usa no dia a dia: reservas e pedidos pelo celular, loja com pagamento, estoque e vendas num painel. O cliente resolve sozinho e a sua equipe acompanha tudo num lugar só.</p>
    <ul class="tags"><li>Apps para celular</li><li>Sistemas para empresas</li><li>Lojas e pagamentos</li></ul>
   </div>
   <div class="demo sobe" style="--d:.12" role="img" aria-label="Demonstração de uma marca inventada: no celular, o cliente reserva uma mesa; no computador, o painel do restaurante recebe a reserva na hora.">
@@ -734,9 +904,9 @@ dialog::backdrop{background:rgba(0,0,0,.86);-webkit-backdrop-filter:blur(6px);ba
 
  <article class="bloco" id="assistente">
   <div class="sobe">
-   <p class="n">03 · Assistente virtual</p>
+   <p class="n">04 · Assistente virtual</p>
    <h3>Assistente virtual para empresas</h3>
-   <p class="txt">Um assistente que responde os seus clientes no WhatsApp e no site, entende o pedido e resolve, a qualquer hora.</p>
+   <p class="txt">Criamos um assistente que atende os seus clientes no WhatsApp e no site: responde dúvidas, anota pedidos e marca horários, a qualquer hora. Para nenhum cliente ficar sem resposta, nem fora do expediente.</p>
    <ul class="tags"><li>WhatsApp</li><li>Atendimento automático</li><li>Agendamentos e pedidos</li></ul>
   </div>
   <div class="agente sobe" style="--d:.12">
@@ -771,7 +941,7 @@ dialog::backdrop{background:rgba(0,0,0,.86);-webkit-backdrop-filter:blur(6px);ba
   <i class="furos f1" aria-hidden="true"></i><i class="furos f2" aria-hidden="true"></i>
   <ol class="quadros">
    <li class="qf"><span class="qf-cod" aria-hidden="true">KINORA 35 ▸ 01A</span><b class="qf-n" aria-hidden="true">01</b><h3>Conversa</h3><p>Você conta o que precisa, pelo WhatsApp ou por e-mail.</p></li>
-   <li class="qf"><span class="qf-cod" aria-hidden="true">KINORA 35 ▸ 02A</span><b class="qf-n" aria-hidden="true">02</b><h3>Prévia</h3><p>Você assiste à primeira tela ou aos primeiros segundos, como um trailer, antes de decidir.</p><span class="gratis">GRÁTIS</span></li>
+   <li class="qf"><span class="qf-cod" aria-hidden="true">KINORA 35 ▸ 02A</span><b class="qf-n" aria-hidden="true">02</b><h3>Prévia</h3><p>Fazemos uma demonstração do site da sua empresa (e, em vídeo, os primeiros segundos) e mostramos a você, grátis, antes de decidir.</p><span class="gratis">GRÁTIS</span></li>
    <li class="qf"><span class="qf-cod" aria-hidden="true">KINORA 35 ▸ 03A</span><b class="qf-n" aria-hidden="true">03</b><h3>Produção</h3><p>Desenhamos, filmamos, animamos, programamos e testamos.</p></li>
    <li class="qf"><span class="qf-cod" aria-hidden="true">KINORA 35 ▸ 04A</span><b class="qf-n" aria-hidden="true">04</b><h3>Entrega</h3><p>Tudo no ar e nas suas mãos, com ajustes incluídos.</p></li>
   </ol>
@@ -797,7 +967,7 @@ dialog::backdrop{background:rgba(0,0,0,.86);-webkit-backdrop-filter:blur(6px);ba
 <footer class="fim">
  <div class="gr" aria-hidden="true" translate="no">KINORA</div>
  <div class="rod"><span>Estúdio digital · Sites, vídeos, apps e IA</span><span>© 2026 <span translate="no">Kinora</span></span></div>
- <p class="aviso-rod"><span data-aviso>Os cartões do carrossel com o selo Kinora e o que passa na tela de serviços são trabalhos do nosso estúdio, feitos para marcas inventadas ou para a própria Kinora; os demais cartões são modelos licenciados de terceiros. As marcas das demonstrações de aplicativo e de assistente também são inventadas.</span> · <button class="priv-btn" type="button">Privacidade</button></p>
+ <p class="aviso-rod"><button class="priv-btn" type="button">Privacidade</button></p>
 </footer>
 
 <dialog class="tela-video" id="tela" aria-label="Vídeo com som">
@@ -815,15 +985,12 @@ dialog::backdrop{background:rgba(0,0,0,.86);-webkit-backdrop-filter:blur(6px);ba
 </dialog>
 
 <script type="application/json" id="kinora-teste">[
- {"nome":"contato vazio avisa","passos":[{"rolar":"#contato"},{"clicar":"#form-contato button"},{"texto":["#form-msg","Escreva"]}]},
- {"nome":"contato preenchido abre o WhatsApp","passos":[{"rolar":"#contato"},{"preencher":["#empresa","Padaria Sol"]},{"clicar":"#form-contato button"},{"texto":["#form-msg","WhatsApp"]}]},
+ {"nome":"carrossel de sites: seta e tela grande","passos":[{"rolar":"#sites"},{"esperar":900},{"texto":["#sites .carr-n b","01"]},{"clicar":"#sites .carr-prox"},{"esperar":1000},{"texto":["#sites .carr-n b","02"]},{"clicar":"#sites .carr-ant"},{"esperar":1000},{"texto":["#sites .carr-n b","01"]},{"clicar":"#sites .cs"},{"visivel":"#tela video"},{"clicar":"#tela .fechar"},{"some":"#tela"}]},
+ {"nome":"vídeo principal e comercial abrem com som","passos":[{"rolar":"#videos"},{"esperar":800},{"clicar":".palco"},{"visivel":"#tela video"},{"clicar":"#tela .fechar"},{"some":"#tela"},{"rolar":"#comerciais"},{"esperar":600},{"clicar":".fone[data-full]"},{"visivel":"#tela video"},{"clicar":"#tela .fechar"},{"some":"#tela"}]},
+ {"nome":"assistente começa com a conversa, app reserva, película acende","passos":[{"rolar":"#assistente"},{"conta":[".msgs .m",2]},{"esperar":5000},{"conta":[".msgs .m",3]},{"rolar":"#apps"},{"esperar":5000},{"esperar":2500},{"texto":[".cel-btn","confirmada"]},{"rolar":".pelicula"},{"esperar":900},{"conta":[".qf.aceso",1]}]},
+ {"nome":"contato: vazio avisa, preenchido abre o WhatsApp","passos":[{"rolar":"#contato"},{"clicar":"#form-contato button"},{"texto":["#form-msg","Escreva"]},{"preencher":["#empresa","Padaria Sol"]},{"clicar":"#form-contato button"},{"texto":["#form-msg","WhatsApp"]}]},
  {"nome":"a tela projeta o ofício escolhido","passos":[{"rolar":"#servicos"},{"esperar":600},{"passar":".lista li:nth-child(3) .it"},{"esperar":700},{"texto":[".tela-t","Kinora Noir"]},{"visivel":".tq.on .frente"},{"passar":".lista li:nth-child(6) .it"},{"esperar":700},{"texto":[".tela-t","Assistente"]}]},
- {"nome":"pausar o carrossel","passos":[{"rolar":"#modelos"},{"clicar":".pausa"},{"texto":[".pausa","Continuar"]},{"clicar":".pausa"},{"texto":[".pausa","Pausar"]}]},
- {"nome":"vídeo abre com som","passos":[{"rolar":"#videos"},{"esperar":800},{"clicar":".fone[data-full]"},{"visivel":"#tela video"},{"clicar":"#tela .fechar"},{"some":"#tela"}]},
- {"nome":"assistente escreve sozinho","passos":[{"rolar":"#assistente"},{"esperar":5000},{"conta":[".msgs .m",1]}]},
- {"nome":"demonstração de app reserva","passos":[{"rolar":"#apps"},{"esperar":5000},{"esperar":2500},{"texto":[".cel-btn","confirmada"]}]},
- {"nome":"película acende com a rolagem","passos":[{"rolar":".pelicula"},{"esperar":900},{"conta":[".qf.aceso",1]}]},
- {"nome":"privacidade abre e fecha","passos":[{"rolar":".fim"},{"clicar":".priv-btn"},{"visivel":"#privacidade"},{"clicar":"#privacidade .fechar"},{"some":"#privacidade"}]}
+ {"nome":"pausar o carrossel e abrir a privacidade","passos":[{"rolar":"#modelos"},{"clicar":".pausa"},{"texto":[".pausa","Continuar"]},{"clicar":".pausa"},{"texto":[".pausa","Pausar"]},{"rolar":".fim"},{"clicar":".priv-btn"},{"visivel":"#privacidade"},{"clicar":"#privacidade .fechar"},{"some":"#privacidade"}]}
 ]</script>
 
 <script>
@@ -1124,8 +1291,9 @@ function telaRolagem(){
 }
 const ioV=new IntersectionObserver(es=>{for(const e of es){const v=$("video",e.target);if(!v)continue;e.target._vis=e.isIntersecting;
  if(e.isIntersecting){if(liberado&&!reduz&&!poupa)tocar(v);}else if(!v.paused)v.pause();}},{threshold:.3});
-$$(".c,.fone").forEach(c=>{if($("video",c))ioV.observe(c);});
-const liberar=()=>setTimeout(()=>{liberado=true;$$(".c,.fone").forEach(c=>{if(c._vis&&!reduz&&!poupa)tocar($("video",c));});telaVideo();},1400);
+const COM_VIDEO=".c,.fone,.cs,.palco-tela";
+$$(COM_VIDEO).forEach(c=>{if($("video",c))ioV.observe(c);});
+const liberar=()=>setTimeout(()=>{liberado=true;$$(COM_VIDEO).forEach(c=>{if(c._vis&&!reduz&&!poupa)tocar($("video",c));});telaVideo();},1400);
 if(d.readyState==="complete")liberar();else addEventListener("load",liberar,{once:true});
 if(reduz||poupa){$(".janela").addEventListener("click",e=>{const c=e.target.closest(".c");if(!c)return;const v=$("video",c);if(v.paused)tocar(v);else v.pause();});}
 
@@ -1137,7 +1305,40 @@ function inclinar(el,max){
  el.addEventListener("pointerleave",()=>{el.classList.remove("perto");el.style.setProperty("--rx","0deg");el.style.setProperty("--ry","0deg");});
  el.addEventListener("animationend",()=>el.classList.remove("varre"));
 }
-if(mouse&&!reduz)$$(".c,.fone:not(.ugc)").forEach(el=>inclinar(el,el.classList.contains("c")?5:8));
+if(mouse&&!reduz)$$(".c,.fone:not(.vaga),.cs").forEach(el=>inclinar(el,el.classList.contains("c")?5:el.classList.contains("cs")?4:8));
+
+/* ---------- carrosséis de "O que fazemos": arrastar, setas, contador e o fio de luz ---------- */
+$$(".carr").forEach(cr=>{
+ const tr=$(".carr-trilho",cr),itens=[...tr.children],nEl=$(".carr-n b",cr),barra=$(".carr-barra i",cr),ant=$(".carr-ant",cr),prox=$(".carr-prox",cr);
+ const passo=()=>itens[1]?itens[1].offsetLeft-itens[0].offsetLeft:(itens[0]?itens[0].offsetWidth:300);
+ const suave=reduz?"auto":"smooth";
+ let pend=false;
+ function atualiza(){
+  pend=false;const max=tr.scrollWidth-tr.clientWidth,fim=tr.scrollLeft>=max-4;
+  cr.classList.toggle("cabe",max<=4);
+  const i=fim?itens.length-1:Math.min(itens.length-1,Math.round(tr.scrollLeft/passo()));
+  if(nEl)nEl.textContent=String(i+1).padStart(2,"0");
+  if(barra)barra.style.setProperty("--p",max>4?(tr.scrollLeft/max).toFixed(4):"1");
+  if(ant)ant.disabled=tr.scrollLeft<=4;if(prox)prox.disabled=fim;
+ }
+ const pede=()=>{if(!pend){pend=true;requestAnimationFrame(atualiza);}};
+ tr.addEventListener("scroll",pede,{passive:true});addEventListener("resize",pede);addEventListener("load",pede);
+ if(ant)ant.addEventListener("click",()=>tr.scrollBy({left:-passo(),behavior:suave}));
+ if(prox)prox.addEventListener("click",()=>tr.scrollBy({left:passo(),behavior:suave}));
+ /* com o mouse dá para arrastar; no toque a rolagem nativa já desliza e encaixa */
+ let arr=null,moveu=false,tmSolta;
+ tr.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button!==0||cr.classList.contains("cabe"))return;arr={x:e.clientX,s:tr.scrollLeft,id:e.pointerId};moveu=false;});
+ tr.addEventListener("pointermove",e=>{if(!arr||e.pointerId!==arr.id)return;const dx=e.clientX-arr.x;
+  if(!moveu&&Math.abs(dx)>6){moveu=true;clearTimeout(tmSolta);tr.classList.add("arrasta");try{tr.setPointerCapture(e.pointerId)}catch(_){}}
+  if(moveu)tr.scrollLeft=arr.s-dx;});
+ const solta=e=>{if(!arr||e.pointerId!==arr.id)return;arr=null;if(!moveu)return;
+  const p=passo(),alvo=Math.round(tr.scrollLeft/p)*p;tr.scrollTo({left:alvo,behavior:suave});
+  tmSolta=setTimeout(()=>tr.classList.remove("arrasta"),480);};
+ tr.addEventListener("pointerup",solta);tr.addEventListener("pointercancel",solta);
+ tr.addEventListener("click",e=>{if(moveu){e.preventDefault();e.stopPropagation();moveu=false;}},true);
+ tr.addEventListener("dragstart",e=>e.preventDefault());
+ atualiza();
+});
 
 /* ---------- seções entram de baixo ---------- */
 const ioS=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visto");ioS.unobserve(e.target);}}),{rootMargin:"0px 0px -10% 0px"});
@@ -1160,8 +1361,14 @@ function medirTudo(){
  ligas=$$(".liga").map(el=>({el,y:topoAbs(el)+el.offsetHeight/2}));
 }
 
-/* ---------- profundidade: celulares e telas andam com a rolagem ---------- */
-const fonesEl=$(".fones"),fones=$$(".fone",fonesEl),KS=[.6,-1,.8,-.7,1],celDemo=$(".cel");
+/* ---------- profundidade: a tela do vídeo principal e o celular do app andam com a rolagem ---------- */
+const palco=$(".palco"),celDemo=$(".cel");
+/* a luz em volta do vídeo principal: um quadro pequeno do próprio filme, redesenhado enquanto ele toca (a cor da parede muda com a cena) */
+const luzCv=$(".palco-luz",palco),luzCx=luzCv.getContext("2d"),vPalco=$(".palco-tela video",palco),imPalco=$(".palco-tela img",palco);
+const luzDe=src=>{try{luzCx.drawImage(src,0,0,luzCv.width,luzCv.height);}catch(_){}};
+if(imPalco.complete&&imPalco.naturalWidth)luzDe(imPalco);else imPalco.addEventListener("load",()=>luzDe(imPalco),{once:true});
+let palcoVis=false,tLuz=0;
+new IntersectionObserver(([e])=>{palcoVis=e.isIntersecting;}).observe(palco);
 const nav=$("#nav");
 /* película: a janela de luz percorre a tira e acende cada quadro que já passou por ela */
 const pel=$(".pelicula"),qfs=$$(".qf",pel),jLuz=$(".janela-luz",pel);
@@ -1188,8 +1395,10 @@ function rolagem(){
  for(const r of revelas){const top=r.sp.getBoundingClientRect().top,pp=clamp((vh*.9-top)/(vh*.42),0,1),n=Math.round(pp*r.ws.length);
   if(n!==r.n){r.n=n;r.ws.forEach((w,i)=>w.classList.toggle("on",i<n));}}
  if(!reduz){
-  const r=fonesEl.getBoundingClientRect();
-  if(r.bottom>-200&&r.top<vh+200){const pp=clamp((r.top+r.height/2-vh/2)/vh,-1.2,1.2),amp=vw<=600?12:44;fones.forEach((f,i)=>f.style.setProperty("--py",(pp*amp*KS[i%KS.length]).toFixed(1)+"px"));}
+  /* a luz do filme e a tela andam em sentidos opostos: dois planos, a tela na frente */
+  const r=palco.getBoundingClientRect();
+  if(r.bottom>-200&&r.top<vh+200){const pp=clamp((r.top+r.height/2-vh/2)/vh,-1.2,1.2);
+   palco.style.setProperty("--pl",(pp*(vw<=600?14:40)).toFixed(1)+"px");if(vw>600)palco.style.setProperty("--pt",(pp*-22).toFixed(1)+"px");}
   const rc=celDemo.getBoundingClientRect();
   if(rc.bottom>-200&&rc.top<vh+200){const pp=clamp((rc.top+rc.height/2-vh/2)/vh,-1.2,1.2);celDemo.style.setProperty("--py",(pp*(vw<=600?-10:-34)).toFixed(1)+"px");}
  }
@@ -1206,6 +1415,7 @@ function quadro(agora){
  const dt=Math.min(.05,(agora-ultimo)/1000);ultimo=agora;
  if(heroVis&&!reduz&&!d.hidden)luz(dt,agora/1000);
  if(vitrineVis&&!d.hidden)for(const f of filas)f.passo(dt);
+ if(palcoVis&&!d.hidden&&!vPalco.paused&&vPalco.readyState>=2&&agora-tLuz>110){tLuz=agora;luzDe(vPalco);}
  if(precisa){precisa=false;rolagem();}
  requestAnimationFrame(quadro);
 }
@@ -1266,20 +1476,19 @@ async function cliente(txt,ok){ph.hidden=true;campoChat.textContent="";for(const
 async function agente(txt,ok,antes){const p=pontos();await antes();p.remove();if(!ok())return false;const s=bolha("ag"),ws=txt.split(" ");
  for(let i=0;i<ws.length;i++){if(!ok())return false;s.textContent+=(i?" ":"")+ws[i];await dorme(48);}return true;}
 if(!reduz){
- /* a conversa nunca aparece vazia: antes de chegar, já mostra a primeira mensagem do cliente */
+ /* a conversa já começa rodando: o cliente perguntou e o assistente respondeu; ao entrar na tela, ela continua */
  let primeira=true;
- const preparar=()=>{msgs.classList.remove("some");msgs.innerHTML="";bolha("cli").textContent=falas[0].txt;passosAg.forEach((li,i)=>li.classList.toggle("ok",i===0));agFim.classList.remove("mostra");campoChat.textContent="";ph.hidden=false;};
- const ioPre=new IntersectionObserver(([e])=>{if(e.isIntersecting){if(primeira)preparar();ioPre.disconnect();}},{rootMargin:"0px 0px 45% 0px"});
- ioPre.observe($(".agente"));
+ const limpar=()=>{msgs.classList.remove("some");msgs.innerHTML="";agFim.classList.remove("mostra");campoChat.textContent="";ph.hidden=false;};
+ limpar();bolha("cli").textContent=falas[0].txt;bolha("ag").textContent=falas[1].txt;passosAg.forEach((li,i)=>li.classList.toggle("ok",i<3));
  cena($(".agente"),async ok=>{
-  if(primeira){primeira=false;preparar();await dorme(400);if(!ok())return;}
+  if(primeira){primeira=false;await dorme(700);if(!ok())return;}
   else{
-   msgs.classList.remove("some");msgs.innerHTML="";passosAg.forEach(li=>li.classList.remove("ok"));agFim.classList.remove("mostra");campoChat.textContent="";ph.hidden=false;
-   await dorme(600);if(!ok())return;
-   if(!await cliente(falas[0].txt,ok))return;passoOk(0);
+   /* nas voltas seguintes, a pergunta já entra pronta: o celular nunca fica vazio */
+   limpar();passosAg.forEach(li=>li.classList.remove("ok"));
+   bolha("cli").textContent=falas[0].txt;passoOk(0);await dorme(500);if(!ok())return;
+   if(!await agente(falas[1].txt,ok,async()=>{await dorme(500);passoOk(1);await dorme(600);passoOk(2);await dorme(300);}))return;
+   await dorme(1100);if(!ok())return;
   }
-  if(!await agente(falas[1].txt,ok,async()=>{await dorme(500);passoOk(1);await dorme(600);passoOk(2);await dorme(300);}))return;
-  await dorme(1100);if(!ok())return;
   if(!await cliente(falas[2].txt,ok))return;
   if(!await agente(falas[3].txt,ok,async()=>{await dorme(700);passoOk(3);await dorme(500);}))return;
   passoOk(4);await dorme(500);agFim.classList.add("mostra");
@@ -1290,7 +1499,12 @@ if(!reduz){
 
 /* ---------- vídeo com som ---------- */
 const tela=$("#tela"),vTela=$("video",tela);
-$$(".fone[data-full]").forEach(b=>b.addEventListener("click",()=>{vTela.src=b.dataset.full;vTela.muted=false;if(tela.showModal)tela.showModal();else tela.setAttribute("open","");const p=vTela.play();if(p&&p.catch)p.catch(()=>{});}));
+/* vertical (comerciais, motion, vídeo principal) abre com som; site abre deitado, em tela grande (1920 no computador, 1280 no celular) */
+$$("[data-full]").forEach(b=>b.addEventListener("click",()=>{
+ const site=b.classList.contains("cs"),v=$("video",b);
+ tela.classList.toggle("largo",site);tela.setAttribute("aria-label",site?"Demonstração de site em tela grande":"Vídeo com som");
+ vTela.src=site&&vw<=900&&v?v.dataset.src:b.dataset.full;vTela.muted=false;
+ if(tela.showModal)tela.showModal();else tela.setAttribute("open","");const p=vTela.play();if(p&&p.catch)p.catch(()=>{});}));
 const fecharTela=()=>{if(tela.open)tela.close();};
 $(".fechar",tela).addEventListener("click",fecharTela);
 tela.addEventListener("click",e=>{if(e.target===tela)fecharTela();});
