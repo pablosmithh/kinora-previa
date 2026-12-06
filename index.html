@@ -613,7 +613,7 @@ dialog::backdrop{background:rgba(0,0,0,.86);-webkit-backdrop-filter:blur(6px);ba
  .cortina,.projetor,.nome-halo{display:none}
  .grao.on{animation:none}
 }
-</style>
+@media (hover:none){.c *,.fone *,.cs *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}</style>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -1260,7 +1260,20 @@ function tocar(v){
   v.addEventListener("playing",()=>v.classList.add("vivo"),{once:true});
   v.src=v.dataset.src;
  }
+ carregados.delete(v);carregados.add(v);soltarVelhos();
  const p=v.play();if(p&&p.catch)p.catch(()=>{});
+}
+/* memória: celular (iPhone) derruba a página se muitos vídeos ficam carregados; guarda só os últimos */
+const carregados=new Set();
+const MAX_VIDEOS=matchMedia("(hover:hover) and (pointer:fine)").matches?14:4;
+function soltarVelhos(){
+ if(carregados.size<=MAX_VIDEOS)return;
+ for(const v of carregados){
+  if(carregados.size<=MAX_VIDEOS)break;
+  const c=v.closest(".c,.fone,.cs,.palco-tela");
+  if((c&&c._vis)||!v.paused)continue;
+  v.pause();v.removeAttribute("src");v.load();v.classList.remove("vivo");carregados.delete(v);
+ }
 }
 /* ---------- serviços: a tela projeta o ofício escolhido ---------- */
 const telaEl=$(".tela"),tqs=$$(".tq",telaEl),its=$$(".lista .it"),telaN=$(".tela-n"),telaT=$(".tela-t");
