@@ -1759,3 +1759,67 @@ li.done .tk::after{transform:rotate(45deg) scale(1)}
 .ck-b{display:flex;gap:10px;justify-content:flex-end}
 .ck .ck-no{background:transparent;color:#EFEBE2;border:1px solid #5E5A51}
 @media (max-width:640px){.ck{bottom:84px}}
+
+/* =====================================================================
+   v4 (08.12) — top matches the ad · cookie strip · lighter on phones
+   ===================================================================== */
+/* the receipt strip left the top: nothing above the nav any more */
+:root{--rs:0px}
+@media (min-width:981px){:root{--rs:0px}.nav{top:12px}}
+@media (max-width:760px){:root{--rs:0px}.nav{top:10px}}
+
+/* H1 support line: the homework idea, right under the promise */
+.hero-kicker{font-size:clamp(18px,1.6vw,22px);line-height:1.45;color:#cfcabe;max-width:44ch;margin:-6px 0 30px;text-wrap:pretty}
+.hero-kicker b{font-weight:600;color:#FFC3A6}
+@media (min-width:981px){.hero-kicker{margin:-4px 0 22px}}
+@media (max-width:760px){.hero-kicker{font-size:17.5px;margin:-8px 0 4px}}
+/* the price is the only metal word now: never invisible, not even for a frame */
+@keyframes metIn{from{transform:translateY(.12em)}to{transform:none}}
+.hero-title .metal{opacity:1}
+
+/* "Do I really need a paid Claude plan?" answered beside the price */
+.claude-q{margin-top:28px;padding:18px 20px;border-radius:16px;background:rgba(12,12,10,.045);border:1px solid var(--line-l);max-width:58ch}
+.cq-q{margin:0 0 6px;font:700 18px/1.3 var(--disp);letter-spacing:-.01em;color:var(--ink)}
+.cq-a{margin:0;font-size:15.5px;line-height:1.55;color:var(--stone)}
+@media (max-width:760px){.claude-q{margin-top:22px;padding:16px}.cq-q{font-size:17px}.cq-a{font-size:15px}}
+
+/* cookie notice: a slim strip at the bottom edge — never over the demo, never over the buy bar */
+.ck{left:0;right:0;bottom:0;max-width:none;margin:0;border-radius:0;border:0;border-top:1px solid #2e2c26;background:rgba(17,17,15,.97);
+  padding:10px max(16px,calc((100% - 1180px) / 2)) calc(10px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgba(0,0,0,.35);
+  display:flex;align-items:center;gap:16px;font-size:13.5px;line-height:1.4}
+.ck[hidden]{display:none}
+.ck p{margin:0;flex:1;min-width:0;color:#cfcabe}
+.ck p a{color:#EFEBE2;text-decoration:underline;text-underline-offset:2px}
+.ck-b{flex:none;gap:8px}
+.ck .ck-b .btn{min-height:36px;height:36px;padding:0 16px;font-size:13.5px;background:transparent;color:#EFEBE2;border:1px solid #8a857a;box-shadow:none}
+.ck .ck-b .btn:hover{background:rgba(255,255,255,.08);border-color:#cfcabe}
+@media (max-width:760px){
+  .ck{bottom:0;flex-direction:column;align-items:stretch;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));font-size:12.5px;line-height:1.35}
+  .ck-b{display:grid;grid-template-columns:1fr 1fr}
+  .ck .ck-b .btn{height:34px;min-height:34px;justify-content:center;width:100%}
+  /* while the strip is up, the buy bar sits right above it */
+  body:has(#ck:not([hidden])) .buybar{bottom:var(--ckh,112px)}
+}
+
+/* lighter on phones, tablets and modest machines (html.lite, set in site.js) */
+.lite .nav,.lite .buybar{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(18,18,16,.96)}
+.lite .grain::after{mix-blend-mode:normal;opacity:.03}
+.lite .hero-title .metal{animation:metIn 1.1s var(--ease) .15s both}
+.lite .hero-title .metal::after{animation:none}
+.lite .receipt::after{animation:none;display:none}
+.lite .session{will-change:auto}
+/* phone: the demo footnote (real screenshot, seen from Switzerland) is read in full, on its own line */
+@media (max-width:760px){
+  .s-foot{height:auto;min-height:34px;flex-wrap:wrap;row-gap:2px;padding:6px 12px 7px}
+  .s-foot span:nth-child(2){order:3;flex:1 0 100%;white-space:normal;overflow:visible;text-overflow:clip;font-size:10.5px;line-height:1.35}
+  .s-foot .replay{margin-left:auto}
+}
+/* review stamp: APROVADO / APROBADO is twice as long as PASS — keep it inside the card */
+html:not([lang="en"]) .stamp{letter-spacing:.03em;right:8px}
+@media (max-width:760px){html:not([lang="en"]) .stamp{font-size:9px;padding:3px 4px;right:6px;top:8px}}
+/* desktop: the strip above the nav is gone, so the hero keeps its own breathing room under the floating nav */
+@media (min-width:981px){
+  .hero{padding-top:94px}
+  .bband-w{top:90px}
+  .s-foot span:nth-child(2){min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}

@@ -4,6 +4,10 @@
   var doc = document, root = doc.documentElement;
   root.classList.add("js");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // v4: lighter motion on touch screens (phones, tablets) and on modest machines
+  var lite = !window.matchMedia("(hover:hover) and (pointer:fine)").matches ||
+    (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
+  if (lite) root.classList.add("lite");
   var $ = function (s, c) { return (c || doc).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || doc).querySelectorAll(s)); };
 
@@ -79,8 +83,8 @@
     $("#sealDays").textContent = d["seal.days"] || EN["seal.days"];
     $$("[data-lang]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false"); });
     // ES: language question first open
-    var fl = $("#faqLang"), first = $("#acc details");
-    if (lang === "es") { first.open = false; fl.open = true; } else { fl.open = false; first.open = true; }
+    var fl = $("#faqLang");
+    if (fl) fl.open = lang === "es";
     $$(".ans").forEach(function (a) { a.style.height = ""; });
     glueH1();
     if (window.__demoRestart) window.__demoRestart();
@@ -97,7 +101,7 @@
       var t = nodes[i].nodeValue, j = t.length;
       while (need > 0) {
         var k = t.lastIndexOf(" ", j - 1);
-        if (k < 0) break;
+        if (k <= 0) break; // a space at the very start of a text node sits after a tag: leave it breakable
         if (first) { first = false; if (t.slice(k + 1).trim().length <= 6) need = 2; }
         t = t.slice(0, k) + " " + t.slice(k + 1); j = k; need--;
       }
@@ -164,6 +168,12 @@
     session.style.setProperty("--ry", (-6 * (1 - k)).toFixed(2) + "deg");
     session.style.setProperty("--sc", (0.985 + 0.015 * k).toFixed(3));
   }
+
+  /* ---------------- cookie strip height (the phone buy bar sits right above it) ---------------- */
+  var ckEl = $("#ck");
+  if (ckEl && window.ResizeObserver) new ResizeObserver(function () {
+    root.style.setProperty("--ckh", (ckEl.offsetHeight + 8) + "px");
+  }).observe(ckEl);
 
   /* ---------------- buy bar ---------------- */
   var bar = $("#buybar"), hero = $(".hero"), fin = $("#final"), price = $("#price"), heroCta = $(".hero-side .btn");
@@ -517,7 +527,14 @@
       if (mI > 0 && t - lastMove > 600) mI = Math.max(0, mI - 0.07);
       draw(t);
     }
-    function start() { if (running || reduce) return; running = true; raf = requestAnimationFrame(loop); }
+    function start() { if (running || reduce || lite) return; running = true; raf = requestAnimationFrame(loop); }
+    if (lite && !reduce) {
+      var fTick = false;
+      addEventListener("scroll", function () {
+        if (fTick) return; fTick = true;
+        requestAnimationFrame(function () { fTick = false; if (seen.length) draw(0); });
+      }, { passive: true });
+    }
     function stop() { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
     var vio = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
@@ -562,9 +579,11 @@
       p.life = 0; p.max = 110 + Math.random() * 170; p.r = 0.8 + Math.random() * 1.5; p.hot = Math.random() < 0.4;
     }
     for (var i = 0; i < 24; i++) { var p0 = {}; P.push(p0); }
-    function frame() {
+    var lastF = 0;
+    function frame(t) {
       raf = 0; if (!on) return;
       raf = requestAnimationFrame(frame);
+      if (lite) { if (t - lastF < 33) return; lastF = t; }
       ctx.clearRect(0, 0, W, H);
       ctx.globalCompositeOperation = "lighter";
       for (var i = 0; i < P.length; i++) {
