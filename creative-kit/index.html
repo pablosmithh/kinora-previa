@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="canonical" href="https://kinorastudio.ch/creative-kit/">
+<meta property="og:type" content="product">
+<meta property="og:url" content="https://kinorastudio.ch/creative-kit/">
+<meta property="og:title" content="KINORA CREATIVE KIT · You describe the idea. Your agents make the work.">
+<meta property="og:description" content="Cinematic websites and motion with agents inside Claude Code. €19 once, plus your own Claude plan.">
+<meta property="og:image" content="https://kinorastudio.ch/creative-kit/media/og-creative-kit.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"KINORA CREATIVE KIT","description":"A Claude Code plugin: a Director and 3 agents (web designer, motion designer, reviewer) that make cinematic websites and motion from a request in plain words.","brand":{"@type":"Brand","name":"Kinora Studio"},"offers":{"@type":"Offer","price":"19.00","priceCurrency":"EUR","availability":"https://schema.org/InStock","url":"https://kinorastudio.ch/creative-kit/"}}</script>
+<title>KINORA CREATIVE KIT · Seu Claude vira um estúdio criativo</title>
+<meta name="description" content="Você descreve sua ideia. Seus agentes fazem a obra: sites cinematográficos, motion e 3D dentro do Claude Code. 19 € uma vez, mais o seu plano do Claude.">
+<meta name="theme-color" content="#f2eee6">
+<link rel="alternate" hreflang="pt-BR" href="./?lang=pt">
+<link rel="alternate" hreflang="en" href="./?lang=en">
+<link rel="alternate" hreflang="es" href="./?lang=es">
+<style>
+@font-face{font-family:Funnel;src:url(fonts/funnel-display-variavel.woff2) format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:Geist;src:url(fonts/geist-variavel.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:GeistMono;src:url(fonts/geist-mono-variavel.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Serif;src:url(fonts/instrument-serif-400-italic.woff2) format("woff2");font-style:italic;font-display:swap}
+:root{--papel:#f2eee6;--papel2:#e9e3d7;--tinta:#17130e;--noite:#100d0a;--noite2:#17130f;--cinza:#6f675c;--cinzaN:#a39a8c;--brasa:#e0542a;--brasa2:#ff7a4d;--linha:rgba(23,19,14,.12);--linhaN:rgba(242,238,230,.12);
+ --curva:cubic-bezier(.2,.7,.1,1);--r:22px;--pad:clamp(20px,4vw,56px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--papel);color:var(--tinta);font-family:Geist,'Helvetica Neue',Arial,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.5}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.grain{position:relative;isolation:isolate}
+.grain:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:.75;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .6 0 0 0 0 .55 0 0 0 0 .5 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.papelg:before{opacity:.35;mix-blend-mode:multiply}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:GeistMono,ui-monospace,monospace}
+.olho{font:500 14px/1.3 GeistMono;letter-spacing:.16em;text-transform:uppercase;color:var(--cinza);display:flex;gap:12px;align-items:center;margin-bottom:24px}
+.olho:before{content:"";width:28px;height:1px;background:var(--brasa)}
+.escuro .olho{color:var(--cinzaN)}
+.h2{font-family:Funnel,Geist,sans-serif;font-weight:560;font-size:clamp(36px,4.6vw,72px);line-height:.98;letter-spacing:-.03em;max-width:16em}
+.h2 em,h1 em,.grande em{font-family:Serif,serif;font-weight:400;font-style:italic;letter-spacing:-.01em;color:var(--brasa)}
+.lede{margin-top:24px;max-width:36em;font-size:clamp(16px,1.3vw,20px);line-height:1.55;color:#3d362d}
+.escuro .lede{color:#cfc7b9}
+.micro{font:500 14px/1.5 GeistMono;color:var(--cinza);letter-spacing:.03em}
+.escuro .micro{color:var(--cinzaN)}
+section{position:relative}
+.escuro{background:radial-gradient(ellipse 70% 50% at 85% 0%,rgba(224,84,42,.13),transparent 70%),radial-gradient(ellipse 60% 40% at 0% 100%,rgba(255,170,90,.06),transparent 70%),var(--noite);color:var(--papel)}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;border-radius:99px;font:600 15px/1 Geist;padding:17px 26px;background:var(--tinta);color:var(--papel);text-decoration:none;transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s,box-shadow .3s}
+.btn:active{transform:scale(.96)}
+.btn:hover{background:#000}
+.btn small{font:500 14px GeistMono;opacity:.7}
+.btn.leve{background:transparent;color:var(--tinta);border:1px solid var(--linha)}
+.btn.leve:hover{background:#0000000a}
+.btn.brasa{background:var(--brasa);color:#fff;box-shadow:0 14px 30px -12px rgba(224,84,42,.7)}
+.btn.brasa:hover{background:#c8441d}
+.btn.mini{padding:11px 16px;font-size:14px}
+.btn.grande{padding:21px 32px;font-size:17px}
+:focus-visible{outline:2px solid var(--brasa);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--tinta);color:var(--papel);padding:10px 14px;border-radius:8px;z-index:99}
+.skip:focus{left:8px}
+/* faixa do topo */
+.faixa{background:var(--tinta);color:#e9e2d4;font:500 14px/1.4 GeistMono;display:flex;gap:16px;align-items:center;justify-content:center;padding:10px var(--pad);text-align:center;position:relative;z-index:21}
+.faixa i{width:7px;height:7px;border-radius:50%;background:var(--brasa);box-shadow:0 0 0 4px rgba(224,84,42,.25);flex:none;animation:vivo 2s ease-in-out infinite}
+@keyframes vivo{50%{box-shadow:0 0 0 8px rgba(224,84,42,0)}}
+.faixa a{padding:12px 0;color:#fff;text-decoration:none;border-bottom:1px solid #ffffff55;white-space:nowrap}
+/* menu */
+nav.topo{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px var(--pad);transition:background .3s,box-shadow .3s}
+nav.topo.cheio{background:rgba(242,238,230,.86);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 1px 0 var(--linha)}
+.marca{font:600 14px/1 Geist;letter-spacing:.22em;display:flex;gap:10px;align-items:center;text-decoration:none;white-space:nowrap}
+.marca i{width:9px;height:9px;background:var(--brasa);border-radius:2px;display:block}
+.marca span{color:var(--cinza);font-weight:400;letter-spacing:.14em}
+.links{display:flex;gap:26px;font-size:14px;color:#3d362d}
+.links a{text-decoration:none}
+.links a:hover{color:var(--brasa)}
+.nav-d{display:flex;gap:10px;align-items:center}
+.lang{display:flex;border:1px solid var(--linha);border-radius:99px;padding:3px}
+.lang button{font:500 14px/1 GeistMono;letter-spacing:.08em;border:0;background:transparent;color:var(--cinza);padding:7px 9px;border-radius:99px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--tinta);color:var(--papel)}
+/* HERO (topo A) */
+.hero{min-height:calc(100vh - 110px);display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(24px,4vw,64px);align-items:center;padding:40px var(--pad) 70px;max-width:1500px;margin:0 auto}
+h1{font-family:Funnel,Geist,sans-serif;font-weight:560;font-size:clamp(46px,6.2vw,100px);line-height:.92;letter-spacing:-.035em}
+h1 .w{display:inline-block;opacity:0;transform:translateY(.4em);animation:sobe .9s var(--curva) forwards}
+@keyframes sobe{to{opacity:1;transform:none}}
+.sub{margin-top:28px;max-width:30em;font-size:clamp(16px,1.25vw,19px);line-height:1.5;color:#3d362d}
+.acoes{margin-top:36px;display:flex;gap:12px;flex-wrap:wrap}
+.nota{margin-top:20px}
+.palco-h{position:relative}
+.halo{position:absolute;inset:4% 2% -4% 6%;z-index:-1;filter:blur(46px) saturate(1.9);opacity:.38;transition:opacity 1s;pointer-events:none}
+.halo img{width:100%;height:100%;object-fit:cover;border-radius:40px}
+.estudio{position:relative;border-radius:var(--r);background:#0d0b09;padding-top:40px;
+ box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 34px 50px -30px rgba(120,50,10,.55),0 10px 18px -10px rgba(40,20,5,.45);transform:perspective(1800px) rotateY(-5deg) rotateX(2deg);transform-origin:left center;transition:transform .8s var(--curva)}
+.barra{position:absolute;top:0;left:0;right:0;height:40px;display:flex;align-items:center;gap:7px;padding:0 14px;z-index:5;background:#16120e;border-radius:var(--r) var(--r) 0 0;border-bottom:1px solid #ffffff14}
+.tela-h{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:0 0 var(--r) var(--r)}
+.barra i{width:10px;height:10px;border-radius:50%;background:#ffffff26}
+.barra span{margin-left:12px;font:500 14px GeistMono;color:#ffffff8a;letter-spacing:.04em}
+.obra{position:absolute;inset:0;opacity:0;transition:opacity .01s .9s}
+.obra.on{opacity:1;transition:none;z-index:2}
+.obra img,.obra video,.revela img,.revela video{width:100%;height:100%;object-fit:cover}
+.obra.on img,.obra.on video{animation:respira 9s ease-out both}
+.obra.espera{opacity:1;z-index:1}.obra.espera img,.obra.espera video{filter:blur(7px) brightness(.78) saturate(.85);transform:scale(1.03);transition:filter 1s,transform 1s}
+.obra.on img,.obra.on video{filter:none;transition:filter .9s var(--curva)}
+@keyframes respira{from{transform:scale(1.08)}to{transform:scale(1)}}
+.revela{position:absolute;inset:0;z-index:3;pointer-events:none;clip-path:circle(0% at 86% 88%)}
+.revela.vai{animation:abre 1s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes abre{to{clip-path:circle(150% at 86% 88%)}}
+.pedido{position:absolute;right:3%;left:auto;width:min(420px,50%);bottom:-56px;z-index:6;border-radius:16px;padding:16px 64px 16px 18px;min-height:76px;
+ background:rgba(250,246,238,.9);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 18px 40px -12px rgba(0,0,0,.6)}
+.pedido .rot{font:600 14px GeistMono;letter-spacing:.18em;color:var(--cinza);text-transform:uppercase;margin-bottom:6px;display:flex;justify-content:space-between}
+.pedido p{font:500 clamp(14px,.95vw,15px)/1.45 GeistMono;color:var(--tinta);min-height:2.8em}
+.pedido{transition:transform .7s var(--curva),opacity .7s}
+.pedido.feito{transform:translateY(14px) scale(.9);opacity:.92}
+@media (max-width:860px){.pedido.feito{opacity:0;pointer-events:none}}
+.pedido p:after{content:"";display:inline-block;width:.55em;height:1.05em;background:var(--brasa);vertical-align:-.15em;margin-left:2px;animation:pisca 1s steps(1) infinite}
+@keyframes pisca{50%{opacity:0}}
+.enviar{position:absolute;right:14px;bottom:14px;width:42px;height:42px;border-radius:50%;border:0;background:var(--tinta);color:var(--papel);display:grid;place-items:center;font-size:18px}
+.enviar.bate{animation:bate .5s cubic-bezier(.3,1.8,.5,1)}
+@keyframes bate{40%{transform:scale(.82);background:var(--brasa)}}
+.fichas{display:flex;gap:8px;margin-top:78px;flex-wrap:wrap;align-items:center}
+.ficha{font:500 14px GeistMono;padding:10px 14px;min-height:42px;border-radius:99px;border:1px solid rgba(23,19,14,.28);color:#3d362d;background:#fffaf2;cursor:pointer;transition:.3s}
+.ficha:hover{color:var(--tinta);border-color:#17130e40}
+.ficha.on{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+.cont{margin-left:auto;font:500 14px GeistMono;color:var(--cinza)}
+.selo{position:absolute;top:8px;right:12px;z-index:6;font:600 14px GeistMono;letter-spacing:.14em;color:#fff;background:#ffffff1f;border:1px solid #ffffff33;border-radius:99px;padding:7px 10px;backdrop-filter:blur(8px);opacity:0;transform:translateY(-6px);transition:.5s}
+.selo.on{opacity:1;transform:none}
+/* revelar ao rolar */
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--curva),transform 1s var(--curva)}
+.rv.in{opacity:1;transform:none}
+/* 2 MERCADO */
+.mercado{padding:clamp(80px,9vw,130px) 0 0}
+.grande{font-family:Funnel,Geist,sans-serif;font-weight:500;font-size:clamp(30px,3.9vw,60px);line-height:1.08;letter-spacing:-.025em;max-width:20em}
+.grande .apaga{color:#6d655a}
+.pergunta{margin-top:clamp(40px,5vw,70px);font-family:Serif,serif;font-style:italic;font-size:clamp(40px,6vw,96px);line-height:1;color:var(--brasa2);letter-spacing:-.01em}
+.palco-m{position:relative;margin-top:clamp(40px,5vw,80px)}
+.fundo-m{position:sticky;top:0;height:100vh;overflow:hidden;z-index:0}
+.fundo-m figure{position:absolute;top:13vh;bottom:13vh;left:50%;right:var(--pad);border-radius:var(--r);overflow:hidden;box-shadow:0 40px 90px -30px #000;opacity:0;transition:opacity .9s var(--curva),transform 1.6s var(--curva);transform:scale(1.06)}
+.fundo-m figure.on{opacity:1;transform:none}
+.fundo-m figure img,.fundo-m figure video{width:100%;height:100%;object-fit:cover}
+
+.fundo-m .leg{position:absolute;right:var(--pad);bottom:calc(13vh - 30px);z-index:2;font:500 14px GeistMono;color:#ffffffb0;letter-spacing:.06em;text-align:right}
+.lista-m{position:relative;z-index:1;margin-top:-100vh;padding:30vh var(--pad) 22vh}
+.palavra{max-width:48%;font-family:Funnel,Geist,sans-serif;font-weight:600;font-size:clamp(40px,5.2vw,92px);line-height:1.04;letter-spacing:-.045em;color:rgba(242,238,230,.16);transition:color .6s var(--curva);padding:.06em 0}
+.palavra.on{color:var(--papel)}
+.palavra small{font:500 14px GeistMono;letter-spacing:.1em;color:var(--brasa2);vertical-align:super;margin-left:.6em;opacity:0;transition:opacity .5s}
+.palavra.on small{opacity:1}
+.todos{padding:0 0 clamp(90px,11vw,150px);position:relative;z-index:1}
+.todos .grande{max-width:none}
+.colunas{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);margin-top:48px;align-items:start}
+.colunas p{font-size:clamp(17px,1.4vw,21px);line-height:1.55;color:#cfc7b9}
+.colunas p b{color:var(--papel);font-weight:600}
+/* 3 COMO (hub) */
+.como{padding:clamp(90px,11vw,150px) 0}
+.kitnome{font-family:Funnel,Geist,sans-serif;font-weight:650;font-size:clamp(46px,8.2vw,140px);line-height:.9;letter-spacing:-.045em;margin-top:6px}
+.kitnome span{color:var(--brasa)}
+.mapa{margin-top:clamp(50px,6vw,80px);background:#fbf8f2;border:1px solid var(--linha);border-radius:28px;padding:clamp(22px,3vw,40px);box-shadow:0 40px 80px -50px rgba(60,35,10,.35)}
+.mapa-top{display:flex;justify-content:space-between;align-items:center;font:500 14px GeistMono;color:var(--cinza);letter-spacing:.08em;margin-bottom:28px;gap:12px;flex-wrap:wrap}
+.fluxo{display:grid;grid-template-columns:1.15fr auto 1fr auto 1.2fr auto 1fr auto .9fr;align-items:center;gap:0}
+.no{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:16px 16px 14px;min-height:118px;position:relative;transition:border-color .4s,box-shadow .4s,transform .4s}
+.no.ativo{border-color:var(--brasa);box-shadow:0 0 0 4px rgba(224,84,42,.12);transform:translateY(-3px)}
+.no .q{font:600 14px GeistMono;letter-spacing:.16em;color:var(--cinza);text-transform:uppercase}
+.no h3{font:600 17px/1.2 Geist;margin-top:8px}
+.no p{font-size:14px;line-height:1.45;color:#5d554a;margin-top:6px}
+.no.voce{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
+.no.voce p{color:#cfc7b9}.no.voce .q{color:#a39a8c}
+.no.voce .dig{font:500 14px/1.45 GeistMono;color:#fff;margin-top:8px;min-height:3em}
+.no.ok{background:var(--brasa);border-color:var(--brasa);color:#fff}
+.no.ok .q,.no.ok p{color:#ffe7dc}
+.time{display:grid;gap:8px}
+.time .no{min-height:0;padding:12px 14px}
+.time .no h3{font-size:15px;margin-top:4px}
+.fio{width:clamp(18px,2.4vw,40px);height:2px;background:repeating-linear-gradient(90deg,#17130e33 0 6px,transparent 6px 11px);position:relative;overflow:visible}
+.fio i{position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:50%;background:var(--brasa);opacity:0}
+.fio.corre i{animation:corre .7s var(--curva) forwards}
+@keyframes corre{0%{left:0;opacity:1}100%{left:calc(100% - 8px);opacity:1}}
+.escolha{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:-10px 0 24px}
+.pchip{font:500 14px GeistMono;padding:11px 15px;min-height:44px;border-radius:99px;border:1px solid var(--linha);background:#fff;color:var(--cinza);cursor:pointer;transition:.25s}
+.pchip:hover{color:var(--tinta)}
+.pchip.on{background:var(--brasa);border-color:var(--brasa);color:#fff}
+.res{margin-top:10px;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:#0003;opacity:.25;transform:scale(.92);transition:opacity .6s,transform .6s var(--curva)}
+.res.on{opacity:1;transform:none}
+.res img{width:100%;height:100%;object-fit:cover}
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px);margin-top:clamp(40px,5vw,64px)}
+.passo{border-top:1px solid var(--tinta);padding-top:18px}
+.passo .n{font:500 14px GeistMono;color:var(--brasa);letter-spacing:.1em}
+.passo h3{font:600 clamp(20px,1.7vw,25px)/1.2 Funnel,Geist;letter-spacing:-.01em;margin-top:10px}
+.passo p{margin-top:10px;color:#5d554a;font-size:15.5px}
+/* 4 OBRAS */
+.obras{padding:clamp(90px,11vw,150px) 0 clamp(70px,8vw,110px)}
+.obras .topo-s{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.setas{display:flex;gap:10px}
+.seta{width:52px;height:52px;border-radius:50%;border:1px solid var(--linhaN);background:transparent;color:var(--papel);font-size:20px;cursor:pointer;transition:.25s}
+.seta:hover{background:var(--papel);color:var(--tinta)}
+.seta:active{transform:scale(.92)}
+.trilho{align-items:flex-start;display:flex;gap:clamp(14px,1.6vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;padding:48px max(var(--pad),calc((100vw - 1280px)/2 + var(--pad))) 10px;scrollbar-width:none;scroll-padding:0 max(var(--pad),calc((100vw - 1280px)/2 + var(--pad)))}
+.trilho::-webkit-scrollbar{display:none}
+.card{flex:none;width:min(560px,82vw);scroll-snap-align:start;border-radius:var(--r);background:var(--noite2);border:1px solid var(--linhaN);overflow:hidden;display:flex;flex-direction:column}
+.card.alto{width:min(340px,64vw)}
+.card .tela{position:relative;aspect-ratio:16/10;overflow:hidden;background:#000}
+.card.alto .tela{aspect-ratio:9/12.4}
+.card .tela img,.card .tela video{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--curva)}
+.card:hover .tela img,.card:hover .tela video{transform:scale(1.04)}
+.card .tag{position:absolute;left:14px;top:14px;font:600 14px GeistMono;letter-spacing:.14em;text-transform:uppercase;background:rgba(16,13,10,.6);backdrop-filter:blur(8px);border:1px solid #ffffff2a;color:#fff;border-radius:99px;padding:7px 10px}
+.card .corpo{padding:20px 22px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card h3{font:600 22px/1.1 Funnel,Geist;letter-spacing:-.01em;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.card h3 small{font:500 14px GeistMono;color:var(--cinzaN);letter-spacing:.06em;font-weight:500}
+.card .ped{font:500 14px/1.55 GeistMono;color:#d9d1c3;background:#ffffff08;border:1px solid var(--linhaN);border-radius:12px;padding:12px 14px}
+.card .ped b{display:block;font:600 14px GeistMono;letter-spacing:.18em;color:var(--brasa2);margin-bottom:6px}
+.frase-obras{margin-top:28px}
+.frase-obras .grande{font-size:clamp(30px,3.6vw,56px)}
+/* 4b TELA CHEIA */
+.cheia{height:290vh;background:var(--noite)}
+.cheia-pin{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
+.cheia-f{position:absolute;inset:0;margin:auto;width:100%;height:100%;transform-origin:50% 50%;will-change:transform,clip-path}
+.cheia-f picture{display:block;width:100%;height:100%}.cheia-f img{width:100%;height:100%;object-fit:cover;filter:blur(calc(var(--esc,0) * 10px)) brightness(calc(1 - var(--esc,0) * .5)) saturate(calc(1 + var(--esc,0) * .3))}
+.cheia-f:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(16,13,10,.97) 8%,rgba(16,13,10,.55) 60%,rgba(16,13,10,.3));opacity:var(--esc,0)}
+.cheia-tag{position:absolute;top:92px;left:var(--pad);z-index:3;font:500 14px GeistMono;color:#f2eee6;background:rgba(16,13,10,.72);backdrop-filter:blur(8px);border:1px solid rgba(242,238,230,.18);padding:10px 14px;border-radius:99px;display:flex;align-items:center;gap:8px}
+.cheia-tag span{width:8px;height:8px;border-radius:50%;background:var(--brasa)}.cheia-tag b{font-weight:500;color:var(--brasa2)}
+.cheia-f{box-shadow:inset 0 0 0 1px rgba(242,238,230,.12)}
+.cheia-t{position:absolute;left:0;right:0;bottom:12vh;max-width:1280px;margin:0 auto;padding:0 var(--pad);opacity:var(--txt,0);transform:translateY(calc((1 - var(--txt,0)) * 30px))}
+.cheia-t .grande{color:var(--papel);max-width:17em;font-size:clamp(32px,4.4vw,68px);text-shadow:0 2px 30px rgba(0,0,0,.5)}
+.cheia-t .micro{margin-top:18px;color:#e9e2d4}
+/* 6b DETALHES */
+.detalhes{display:grid;grid-template-columns:1.3fr .9fr .8fr 1fr;gap:6px;height:min(78vh,720px);background:var(--noite);padding:6px}
+.detalhes figure{position:relative;margin:0;overflow:hidden;border-radius:6px}
+.detalhes img,.detalhes video{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.6s var(--curva)}
+.detalhes figure:hover img,.detalhes figure:hover video{transform:scale(1.14)}
+.detalhes .d1 img{object-position:72% 30%;transform:scale(1.5)}.detalhes .d1:hover img{transform:scale(1.58)}
+.detalhes .d3 img{object-position:50% 35%}
+.detalhes figcaption{position:absolute;left:14px;bottom:12px;font:500 14px GeistMono;color:#f2eee6;text-shadow:0 1px 12px #000}
+@media (max-width:860px){.detalhes{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;height:120vw}}
+/* 5 RECIBO */
+.recibo-s{padding:clamp(90px,11vw,150px) 0}
+.rec-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.tcard{background:#fffdf9;border-radius:20px;border:1px solid var(--linha);box-shadow:0 50px 90px -50px rgba(60,35,10,.45);padding:clamp(18px,2.4vw,30px);transform:rotate(-1.2deg);transition:transform .8s var(--curva)}
+.tcard:hover{transform:rotate(0)}
+.tc-bar{display:flex;align-items:center;gap:10px;font:600 14px GeistMono;letter-spacing:.08em;padding-bottom:16px;border-bottom:1px dashed #17130e33}
+.tc-bar .carimbo{margin-left:auto;color:var(--brasa);border:1.5px solid var(--brasa);border-radius:6px;padding:4px 8px;font-size:14px;letter-spacing:.16em;transform:rotate(-4deg)}
+.tc-ped{font:500 14px/1.6 GeistMono;color:#2b251d;padding:18px 0;border-bottom:1px dashed #17130e33}
+.tc-ped b{display:block;font:600 14px GeistMono;letter-spacing:.18em;color:var(--brasa);margin-bottom:8px}
+.tc-rows{list-style:none;padding:8px 0}
+.tc-rows li{display:flex;align-items:baseline;gap:10px;padding:10px 0;font-size:14.5px}
+.tc-rows li i{flex:1;border-bottom:1px dotted #17130e40;transform:translateY(-4px)}
+.tc-rows li b{font:600 14px GeistMono;white-space:nowrap}
+.tc-total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--tinta);padding-top:14px;margin-top:6px;gap:10px;flex-wrap:wrap}
+.tc-total b{font:650 clamp(20px,2vw,28px)/1 Funnel,Geist;letter-spacing:-.02em}
+.tc-cost{margin-top:14px;font-size:14px;color:#5d554a;display:flex;gap:10px;align-items:center}
+.tc-cost span:first-child{font:700 22px Funnel;color:var(--brasa);width:34px;height:34px;border-radius:50%;border:1.5px solid var(--brasa);display:grid;place-items:center;flex:none}
+.tc-foot{margin-top:18px}
+/* 6 RENDA */
+.renda{padding:clamp(90px,11vw,150px) 0}
+.contas{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,24px);margin-top:clamp(40px,5vw,64px)}
+.conta{border:1px solid var(--linhaN);border-radius:var(--r);padding:clamp(20px,2.4vw,32px);background:linear-gradient(180deg,#ffffff07,#ffffff00)}
+.conta .q{font:500 14px GeistMono;color:var(--cinzaN);letter-spacing:.08em}
+.conta .v{font:600 clamp(48px,6vw,96px)/1 Funnel,Geist;letter-spacing:-.04em;margin-top:18px}
+.conta .v sup{font-size:.35em;color:var(--brasa2);vertical-align:super}
+.telas{display:flex;flex-wrap:wrap;gap:5px;margin-top:22px;min-height:44px}
+.telas i{width:30px;height:19px;border-radius:3px;background:#ffffff14;border:1px solid #ffffff22;opacity:0;transform:scale(.6);transition:.5s var(--curva)}
+.telas i.on{opacity:1;transform:none;background:linear-gradient(135deg,#e0542a55,#ffffff12)}
+.sem{display:flex;gap:clamp(14px,3vw,48px);flex-wrap:wrap;margin-top:clamp(50px,6vw,80px)}
+.sem p{font:600 clamp(24px,2.8vw,42px)/1.1 Funnel,Geist;letter-spacing:-.02em;display:flex;gap:14px;align-items:center}
+.sem p:before{content:"";width:22px;height:2px;background:var(--brasa2);flex:none}
+.aviso-renda{margin-top:40px;max-width:52em}
+/* 7 COMPARAR */
+.comparar{padding:clamp(90px,11vw,150px) 0}
+.tabela{margin-top:clamp(40px,5vw,60px);border-top:2px solid var(--tinta)}
+.tr{display:grid;grid-template-columns:1.1fr 1fr 1.5fr;gap:24px;padding:20px 4px;border-bottom:1px solid var(--linha);font-size:16px;align-items:center}
+.tr.th{font:600 14px GeistMono;letter-spacing:.16em;text-transform:uppercase;color:var(--cinza);padding:14px 4px}
+.tr.nos{background:var(--tinta);color:var(--papel);border-radius:16px;padding:24px 22px;margin-top:14px;border:0;box-shadow:0 30px 60px -30px rgba(23,19,14,.6)}
+.tr.nos b{font-weight:650}
+.tr.nos .x{color:var(--brasa2)}
+.cta-l{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:40px}
+/* 8 DENTRO */
+.dentro{padding:clamp(90px,11vw,150px) 0}
+.pasta{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);margin-top:clamp(40px,5vw,64px);align-items:start}
+.arvore{font:500 15px/1.5 GeistMono;color:#d8d0c2;border:1px solid var(--linhaN);border-radius:var(--r);padding:22px 22px 14px;background:#15110d}
+.raiz{color:var(--papel);padding-bottom:12px;border-bottom:1px solid var(--linhaN);margin-bottom:8px}
+.raiz:before,.arvore summary b:before{content:"";display:inline-block;width:15px;height:11px;border-radius:2px;background:var(--brasa);margin-right:10px;vertical-align:0}
+.arvore details{border-bottom:1px solid #ffffff0d}
+.arvore summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;padding:10px 0;min-height:44px;position:static}
+.arvore summary::-webkit-details-marker{display:none}
+.arvore summary:after,.arvore summary::after{content:none!important;display:none!important}
+.arvore summary b{color:var(--papel);font-weight:600}
+.arvore summary i{font-style:normal;color:var(--brasa2)}
+.arvore summary small{flex-basis:100%;color:#a99f90;font-size:14px;padding-left:25px}
+.arvore ul{list-style:none;margin:0 0 12px;padding:0 0 0 25px;border-left:1px dashed #ffffff22;margin-left:7px}
+.arvore li{padding:3px 0 3px 14px;font-size:14px;color:#cfc7b9}
+.arvore li em{font-style:normal;color:#9d9384}
+.arq{font:inherit;color:#cfc7b9;background:none;border:0;padding:8px 10px;margin-left:-10px;border-radius:8px;cursor:pointer;text-align:left;min-height:40px}
+.arq:hover{color:var(--papel);background:#ffffff0a}.arq.on{color:#fff;background:#e0542a33}
+.previa{position:sticky;top:100px;margin:0;border-radius:var(--r);overflow:hidden;background:#0d0b09;border:1px solid var(--linhaN);box-shadow:0 40px 80px -40px rgba(224,84,42,.35)}
+.previa-bar{height:38px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#16120e;font:500 14px GeistMono;color:#a99f90}
+.previa-bar i{width:9px;height:9px;border-radius:50%;background:#ffffff26}.previa-bar span{margin-left:8px}
+.previa-m{aspect-ratio:16/10;overflow:hidden}.previa-m img,.previa-m video{width:100%;height:100%;object-fit:cover;animation:entra .7s var(--curva)}
+@keyframes entra{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+@media (max-width:860px){.pasta{grid-template-columns:1fr}.previa{position:relative;top:0;order:-1}}
+.inv{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--linhaN);border:1px solid var(--linhaN);border-radius:var(--r);overflow:hidden;margin-top:clamp(40px,5vw,64px)}
+.inv div{background:var(--noite);padding:clamp(18px,2vw,28px);min-height:170px;display:flex;flex-direction:column;justify-content:space-between;transition:background .3s}
+.inv div:hover{background:#1c1712}
+.inv b{font:600 clamp(44px,4.6vw,72px)/1 Funnel,Geist;letter-spacing:-.04em;color:var(--papel)}
+.inv span{font-size:15px;color:#cfc7b9;margin-top:14px}
+.inv small{font:500 14px GeistMono;color:var(--cinzaN);display:block;margin-top:6px}
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,24px);margin-top:clamp(14px,2vw,24px)}
+.cx{border:1px solid var(--linhaN);border-radius:var(--r);padding:clamp(22px,2.6vw,34px)}
+.cx h3{font:600 22px/1.2 Funnel,Geist}
+.zip{display:inline-flex;gap:10px;align-items:center;font:500 14px GeistMono;background:#ffffff0d;border:1px solid var(--linhaN);border-radius:10px;padding:10px 14px;margin-bottom:20px}
+.zip:before{content:"";width:16px;height:20px;border-radius:3px;background:linear-gradient(var(--brasa) 0 0) center/2px 100% no-repeat,#ffffff22}
+.lista{list-style:none;margin-top:16px;display:grid;gap:12px}
+.lista li{padding-left:28px;position:relative;color:#d9d1c3;font-size:15.5px}
+.lista li:before{content:"";position:absolute;left:0;top:.35em;width:16px;height:9px;border-left:2px solid var(--brasa2);border-bottom:2px solid var(--brasa2);transform:rotate(-45deg)}
+.lista.pre li:before{width:7px;height:7px;border:0;border-radius:50%;background:#ffffff55;transform:none;top:.55em;left:4px}
+.lista li.forte{color:#fff;font-weight:600}
+.copy-dentro{margin-top:clamp(40px,5vw,60px);display:grid;grid-template-columns:1fr 1fr;gap:40px}
+/* 9 BONUS */
+.bonus{padding:clamp(90px,11vw,150px) 0}
+.bgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,20px);margin-top:clamp(40px,5vw,60px)}
+.bcard{background:#fbf8f2;border:1px solid var(--linha);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .5s var(--curva),box-shadow .5s}
+.bcard:hover{transform:translateY(-6px);box-shadow:0 30px 60px -36px rgba(60,35,10,.5)}
+.bcard .m{aspect-ratio:4/3;background:#17130e;overflow:hidden;position:relative}
+.bcard .m img,.bcard .m video{width:100%;height:100%;object-fit:cover}
+.bcard .m.txt{display:grid;place-items:center;padding:18px;background:radial-gradient(circle at 30% 20%,#2a221a,#100d0a)}
+.bcard .m.txt p{font:500 14px/1.6 GeistMono;color:#d9d1c3;text-align:left;width:100%}
+.bcard .m.txt p em{color:var(--brasa2);font-style:normal}
+.bcard .b{padding:18px 18px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.bcard .n{font:500 14px GeistMono;color:var(--brasa);letter-spacing:.12em}
+.bcard h3{font:600 19px/1.2 Funnel,Geist}
+.bcard p{font-size:14px;color:#5d554a}
+.bcard .val{margin-top:auto;padding-top:12px;display:flex;gap:10px;align-items:baseline;font:600 14px GeistMono}
+.bcard .val s{color:var(--cinza);font-weight:500}
+.bcard .val span{color:var(--brasa)}
+.btotal{margin-top:clamp(28px,3vw,40px);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:var(--tinta);color:var(--papel);border-radius:var(--r);padding:clamp(22px,2.6vw,34px)}
+.btotal p{font:600 clamp(22px,2.4vw,34px)/1.15 Funnel,Geist;letter-spacing:-.02em;max-width:22em}
+.btotal p em{font-family:Serif;font-weight:400;color:var(--brasa2)}
+/* 10 PRECO */
+.preco{padding:clamp(90px,11vw,150px) 0;background:#fbf8f2}
+.preco-grid{display:grid;grid-template-columns:1fr minmax(320px,470px);gap:clamp(30px,5vw,80px);align-items:start}
+.selo-l{display:flex;gap:24px;align-items:center;margin-top:40px}
+.selo7{width:136px;height:136px;flex:none;color:var(--tinta)}
+.selo7 .anel{transform-origin:80px 80px;animation:gira 26s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.selo-l h3{font:600 22px/1.2 Funnel,Geist}
+.selo-l p{margin-top:8px;color:#5d554a;font-size:15px}
+.copy-preco{margin-top:36px;padding-left:18px;border-left:2px solid var(--brasa);font-size:clamp(17px,1.4vw,20px);line-height:1.55;color:#2b251d;max-width:32em}
+.cupom{background:#fff;border-radius:18px 18px 0 0;padding:28px 26px 30px;position:relative;box-shadow:0 50px 90px -50px rgba(60,35,10,.5);filter:drop-shadow(0 1px 0 #17130e14)}
+.cupom:after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;background:radial-gradient(circle at 10px 0,#fff 9.5px,transparent 10px) 0 0/20px 14px repeat-x}
+.cp-top{display:flex;justify-content:space-between;font:600 14px GeistMono;letter-spacing:.16em;color:var(--cinza);padding-bottom:16px;border-bottom:1px dashed #17130e33}
+.cp-l{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px dashed #17130e26;font-size:14.5px}
+.cp-l b{text-align:right;font-weight:600;max-width:58%}
+.cp-l.risco b{color:var(--brasa)}
+.cp-tot{display:flex;justify-content:space-between;align-items:baseline;padding:20px 0 22px;gap:14px}
+.cp-tot b{font:650 clamp(40px,4vw,58px)/1 Funnel,Geist;letter-spacing:-.03em}
+.cp-tot small{display:block;font:500 14px GeistMono;color:var(--cinza);text-align:right;margin-top:6px}
+.cupom .btn{width:100%}
+.cp-micro{margin-top:14px;display:flex;gap:8px;align-items:flex-start}
+/* 11 FAQ */
+.faq{padding:clamp(90px,11vw,150px) 0}
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,5vw,80px)}
+details{border-bottom:1px solid var(--linhaN)}
+details:first-child{border-top:1px solid var(--linhaN)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:24px 0;font:600 clamp(18px,1.5vw,22px)/1.3 Funnel,Geist}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:300 28px/1 Geist;color:var(--brasa2);transition:transform .3s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{padding:0 0 24px;color:#cfc7b9;max-width:40em;font-size:16px}
+.faq-l .card-g{margin-top:36px;border:1px solid var(--linhaN);border-radius:var(--r);padding:24px}
+/* 12 FINAL */
+.final{position:relative;isolation:isolate;background:var(--brasa);color:#fff;padding:clamp(100px,13vw,180px) 0;overflow:hidden}
+.final-v{position:absolute;inset:0;z-index:-1}.final-v video{width:100%;height:100%;object-fit:cover;opacity:.55;mix-blend-mode:multiply;filter:saturate(1.2) contrast(1.1)}
+.final-v:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--brasa) 30%,rgba(224,84,42,.35))}
+.final .olho{color:#ffe1d4}.final .olho:before{background:#fff}
+.final h2{font-family:Funnel,Geist;font-weight:560;font-size:clamp(40px,6vw,96px);line-height:.98;letter-spacing:-.035em;max-width:13em}
+.final .perg{margin-top:30px;font-family:Serif;font-style:italic;font-size:clamp(26px,3vw,46px);line-height:1.12;max-width:20em;color:#fff3ec}
+.final .comece{margin-top:40px;font:600 clamp(20px,2vw,28px) Funnel,Geist}
+.final .btn{background:var(--tinta)}
+.final .micro{color:#ffe1d4;margin-top:16px}
+/* rodape */
+footer{background:var(--noite);color:var(--papel);padding:clamp(60px,8vw,100px) 0 40px;overflow:hidden}
+.gigante{font-family:Funnel,Geist;font-weight:700;font-size:clamp(30px,7vw,116px);line-height:.85;letter-spacing:-.05em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px #f2eee688}
+.gigante span{color:var(--papel);-webkit-text-stroke:0}
+.rod{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-top:40px;padding-top:30px;border-top:1px solid var(--linhaN)}
+.rod p{max-width:44em;color:#d8d0c2;font-size:15px;line-height:1.6}
+.rod nav{display:flex;gap:8px;font-size:15px;color:#e9e2d4}
+.rod nav a{padding:10px 8px;min-height:44px;display:inline-flex;align-items:center}
+.rod nav a{text-decoration:none}
+.slogan{font-family:Serif;font-style:italic;font-size:clamp(22px,2.2vw,32px);color:var(--brasa2);margin-top:24px}
+/* barra de compra no celular */
+.compra-m{display:none}
+@media (max-width:1100px){
+ .links{display:none}
+ .fluxo{grid-template-columns:1fr;gap:0}
+ .fio{width:2px;height:22px;margin:0 auto;background:repeating-linear-gradient(180deg,#17130e33 0 6px,transparent 6px 11px)}
+ .fio i{display:none}
+ .bgrid{grid-template-columns:1fr 1fr}
+ .inv{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:900px){
+ .hero{grid-template-columns:1fr;padding-top:24px;gap:34px}
+ .estudio{transform:none;aspect-ratio:4/4.3}
+ .marca span{display:none}.marca{min-height:44px;display:inline-flex;align-items:center}.topo .btn{min-height:44px}
+ .hero>.palco-h{order:-1;margin-bottom:22px}.tela-h{aspect-ratio:4/4.2}.faixa{display:none}.hero{padding-top:14px;gap:18px}
+ .pedido{left:4%;right:4%;width:auto;bottom:-26px;padding:12px 56px 12px 14px;min-height:0}.pedido p{min-height:0;font-size:14px}.pedido .rot{margin-bottom:2px}.fichas{margin-top:52px}.selo{display:none}
+ .fichas{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(var(--pad) * -1);padding-right:var(--pad)}.fichas::-webkit-scrollbar{display:none}.ficha{flex:none}.fichas .cont{display:none}
+ .compra-m .btn{min-height:44px}
+ .hero{grid-template-columns:minmax(0,1fr)}.hero>*{min-width:0}.lang button{min-height:40px;min-width:40px}
+ .pedido{left:3%;bottom:-40px}
+ h1{font-size:clamp(34px,9.4vw,50px)}.sub{margin-top:18px}.acoes{margin-top:24px}.hero{gap:26px}
+ .pedido{min-height:92px;width:auto;right:4%}
+ .colunas,.rec-grid,.frase-obras,.dois,.copy-dentro,.preco-grid,.faq-grid{grid-template-columns:1fr}
+ .passos,.contas{grid-template-columns:1fr}
+ .tr{grid-template-columns:1fr;gap:4px}
+ .tr.th{display:none}
+ .tr span:first-child{font-weight:650}
+ .tcard{transform:none}
+ .faixa .longa{display:none}
+ .fundo-m figure{left:var(--pad);top:16vh;bottom:16vh;opacity:0}.fundo-m figure.on{opacity:.3}.palavra{max-width:none}
+ .btn.grande{white-space:normal;text-align:center;font-size:16px;padding:18px 22px;max-width:100%}.cupom{padding:24px 18px 26px}.preco-grid>div{min-width:0}
+ .ficha,.lang button,.seta{min-height:42px}.ficha{padding:12px 14px}
+ .compra-m{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;justify-content:space-between;align-items:center;gap:10px;background:rgba(23,19,14,.94);backdrop-filter:blur(10px);color:var(--papel);border-radius:99px;padding:8px 8px 8px 20px;font:500 14px GeistMono;transform:translateY(130%);transition:transform .5s var(--curva)}
+ .compra-m.on{transform:none}
+ .compra-m .btn{padding:12px 16px;font-size:14px}
+ .nav-d .btn{display:none}
+}
+@media (max-width:520px){.bgrid,.inv{grid-template-columns:1fr}.sem{flex-direction:column}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}h1 .w{opacity:1;transform:none}}
+[data-aviso]{display:none}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="ui.skip">Pular para o conteúdo</a>
+
+<div class="faixa"><i aria-hidden="true"></i><span><span class="longa" data-i18n="faixa.l">Tudo o que aparece nesta página foi feito com o kit, a partir de um pedido em palavras simples.</span><span class="curta" data-i18n="faixa.c"> Veja o pedido de cada obra.</span></span><a href="#obras" data-i18n="faixa.a">Ver os pedidos →</a></div>
+
+<nav class="topo" id="topo">
+ <a class="marca" href="#main" aria-label="KINORA CREATIVE KIT" translate="no"><i></i>KINORA <span>CREATIVE KIT</span></a>
+ <div class="links">
+  <a href="#como" data-i18n="nav.como">Como funciona</a>
+  <a href="#obras" data-i18n="nav.obras">Obras</a>
+  <a href="#dentro" data-i18n="nav.dentro">O que vem</a>
+  <a href="#preco" data-i18n="nav.preco">Preço</a>
+  <a href="#faq" data-i18n="nav.faq">Perguntas</a>
+ </div>
+ <div class="nav-d">
+  <div class="lang" role="group" aria-label="Idioma"><button type="button" data-lang="en">EN</button><button type="button" data-lang="pt">PT</button><button type="button" data-lang="es">ES</button></div>
+  <a class="btn mini" href="https://buy.stripe.com/4gM28q8YS6faehsg621Jm03" data-stripe="ok" data-i18n="nav.comprar">Quero o kit · 19 €</a>
+ </div>
+</nav>
+
+<main id="main">
+
+<!-- 1 TOPO A -->
+<section class="hero" aria-labelledby="h1">
+ <div>
+  <div class="olho" data-i18n="hero.olho">Para Claude Code</div>
+  <h1 id="h1" data-i18n="hero.h1" data-palavras>Você descreve sua ideia.<br><em>Seus agentes fazem a obra.</em></h1>
+  <p class="sub" data-i18n="hero.sub">Seus agentes especializados planejam, criam, desenvolvem e refinam o projeto. Sites cinematográficos, motion e 3D, no nível que faz uma empresa parar, olhar e querer saber quanto custa.</p>
+  <div class="acoes"><a class="btn brasa" href="https://buy.stripe.com/4gM28q8YS6faehsg621Jm03" data-stripe="ok"><span data-i18n="hero.cta">Quero o kit</span> <small data-i18n="preco.curto">19 €</small></a><a class="btn leve" href="#obras" data-i18n="hero.ver">Ver as obras</a></div>
+  <p class="nota micro" data-i18n="hero.nota">Pagamento único · em português, inglês e espanhol</p>
+ </div>
+ <div class="palco-h">
+  <div class="halo" id="halo" aria-hidden="true"></div>
+  <div class="estudio" id="estudio">
+   <div class="barra"><i></i><i></i><i></i><span id="url">velaria · preview</span><div class="selo" id="selo" data-i18n="hero.selo">FEITO COM O KIT</div></div>
+   <div class="tela-h"><div id="palco"></div><div class="revela" id="revela"></div></div>
+   <div class="pedido"><div class="rot"><span data-i18n="hero.seu">Seu pedido</span><span id="tipo">site</span></div><p id="texto" aria-live="off"></p><button class="enviar" id="enviar" aria-label="enviar" tabindex="-1">↑</button></div>
+  </div>
+  <div class="fichas" id="fichas"><span class="cont" id="cont">01 / 05</span></div>
+ </div>
+</section>
+
+<!-- 2 MERCADO -->
+<section class="mercado escuro grain" id="mercado">
+ <div class="wrap">
+  <div class="olho rv" data-i18n="mer.olho">O mercado</div>
+  <p class="grande rv" data-i18n="mer.abre">Enquanto milhões de pessoas utilizam a inteligência artificial <span class="apaga">apenas para fazer perguntas,</span> outras estão utilizando essa mesma tecnologia para <em>construir negócios digitais.</em></p>
+  <p class="pergunta rv" data-i18n="mer.perg">E você? Vai continuar apenas assistindo?</p>
+  <p class="lede rv" style="margin-top:56px" data-i18n="mer.existe">Existe um mercado gigantesco de empresas que precisam de sites, lojas virtuais, animações e experiências digitais profissionais.</p>
+ </div>
+ <div class="palco-m" id="palcoM">
+  <div class="fundo-m" aria-hidden="true">
+   <figure data-k="0" class="on"><img src="media/velaria-2x.webp" alt="" loading="lazy" style="object-position:88% 40%"></figure>
+   <figure data-k="1"><img src="media/lindar-2x.webp" alt="" loading="lazy" style="object-position:100% 72%"></figure>
+   <figure data-k="2"><video muted loop playsinline preload="none" data-src="media/tresse.mp4" poster="media/tresse-poster.webp"></video></figure>
+   <figure data-k="3"><video muted loop playsinline preload="none" data-src="media/kern.mp4" poster="media/kern-poster.webp"></video></figure>
+   <figure data-k="4"><img src="media/alva-poster-hd.webp" alt="" loading="lazy" style="object-position:50% 30%"></figure>
+   <figure data-k="5"><video muted loop playsinline preload="none" data-src="media/barro.mp4" poster="media/barro-poster.webp"></video></figure>
+   <p class="leg" id="legM"></p>
+  </div>
+  <div class="lista-m wrap">
+   <p class="palavra" data-k="0" data-leg="velaria · site"><span data-i18n="mer.p1">Restaurantes.</span><small>01</small></p>
+   <p class="palavra" data-k="1" data-leg="lindar · site"><span data-i18n="mer.p2">Imobiliárias.</span><small>02</small></p>
+   <p class="palavra" data-k="2" data-leg="tresse · motion"><span data-i18n="mer.p3">Salões de beleza.</span><small>03</small></p>
+   <p class="palavra" data-k="3" data-leg="kern · motion"><span data-i18n="mer.p4">Clínicas.</span><small>04</small></p>
+   <p class="palavra" data-k="4" data-leg="alva · motion 9:16"><span data-i18n="mer.p5">Marcas de roupas.</span><small>05</small></p>
+   <p class="palavra" data-k="5" data-leg="barro · motion"><span data-i18n="mer.p6">Lojas online.</span><small>06</small></p>
+  </div>
+ </div>
+ <div class="todos wrap">
+  <p class="grande rv" data-i18n="mer.todos">Todos são <em>potenciais clientes.</em></p>
+  <div class="colunas">
+   <p class="rv" data-i18n="mer.ag">Agências cobram <b>centenas ou milhares de dólares</b> para desenvolver projetos digitais.</p>
+   <p class="rv" data-i18n="mer.mas">Mas você não precisa necessariamente de uma agência, uma equipe de programadores ou anos de experiência para começar a entrar nesse mercado.</p>
+  </div>
+ </div>
+</section>
+
+<!-- 3 COMO FUNCIONA -->
+<section class="como grain papelg" id="como">
+ <div class="wrap">
+  <div class="olho rv" data-i18n="como.olho">Apresentamos</div>
+  <p class="kitnome rv" translate="no">KINORA <span>CREATIVE KIT.</span></p>
+  <p class="lede rv" data-i18n="como.lede">Um sistema projetado para transformar o Claude Code em um verdadeiro estúdio criativo de inteligência artificial.</p>
+  <div class="mapa rv" id="mapa">
+   <div class="mapa-top"><span data-i18n="como.mapa">COMO O ESTÚDIO TRABALHA · UM PEDIDO, DO COMEÇO AO FIM</span><span translate="no">claude code · /kinora-creative-kit:start</span></div>
+   <div class="escolha" role="group" aria-label="pedido"><span class="micro" data-i18n="como.esc">Escolha um pedido:</span><button type="button" class="pchip on" data-m="0" data-i18n="como.e0">Restaurante</button><button type="button" class="pchip" data-m="1" data-i18n="como.e1">Imobiliária</button><button type="button" class="pchip" data-m="2" data-i18n="como.e2">Logo animado</button><button type="button" class="pchip" data-m="3" data-i18n="como.e3">Loja online</button></div>
+   <div class="fluxo">
+    <div class="no voce" data-passo="0"><div class="q" data-i18n="como.n0q">Você</div><h3 data-i18n="como.n0h">Escreve o pedido</h3><p class="dig" id="digMapa"></p></div>
+    <div class="fio"><i></i></div>
+    <div class="no" data-passo="1"><div class="q" data-i18n="como.n1q">Diretor</div><h3 data-i18n="como.n1h">Entende e planeja</h3><p data-i18n="como.n1p">Faz no máximo 3 perguntas e divide o trabalho.</p></div>
+    <div class="fio"><i></i></div>
+    <div class="time" data-passo="2">
+     <div class="no"><div class="q" data-i18n="como.n2q">Web designer</div><h3 data-i18n="como.n2h">Cria o site</h3></div>
+     <div class="no"><div class="q" data-i18n="como.n3q">Motion designer</div><h3 data-i18n="como.n3h">Cria o motion</h3></div>
+    </div>
+    <div class="fio"><i></i></div>
+    <div class="no" data-passo="3"><div class="q" data-i18n="como.n4q">Revisor</div><h3 data-i18n="como.n4h">Julga com telas reais</h3><p data-i18n="como.n4p">8 critérios, no computador e no celular. Nunca julga o próprio trabalho.</p></div>
+    <div class="fio"><i></i></div>
+    <div class="no ok" data-passo="4"><div class="q" data-i18n="como.n5q">Pronto</div><h3 data-i18n="como.n5h">Para mostrar ao cliente</h3><div class="res" id="resMapa"></div></div>
+   </div>
+  </div>
+  <div class="passos">
+   <div class="passo rv"><div class="n">01</div><h3 data-i18n="como.p1h">Você descreve sua ideia.</h3><p data-i18n="como.p1p">Em palavras simples, no seu idioma: o negócio, o clima e o que o site ou o vídeo precisa fazer.</p></div>
+   <div class="passo rv"><div class="n">02</div><h3 data-i18n="como.p2h">Seus agentes planejam, criam, desenvolvem e refinam.</h3><p data-i18n="como.p2p">O Diretor passa cada parte ao especialista certo, com 16 receitas de topo e um kit de animação prontos para usar.</p></div>
+   <div class="passo rv"><div class="n">03</div><h3 data-i18n="como.p3h">Nada é chamado de pronto sem passar no revisor.</h3><p data-i18n="como.p3p">Ele olha as telas de verdade, dá a nota e devolve a lista do que corrigir antes de você ver.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 4 OBRAS -->
+<section class="obras escuro grain" id="obras">
+ <div class="wrap topo-s">
+  <div>
+   <div class="olho rv" data-i18n="obr.olho">As obras e os pedidos</div>
+   <h2 class="h2 rv" data-i18n="obr.h">Não estamos falando daqueles sites <em>genéricos</em> que qualquer IA consegue criar.</h2>
+   <p class="lede rv" data-i18n="obr.lede">Estamos falando de sites cinematográficos, animações sofisticadas, experiências 3D, efeitos visuais impressionantes e motion design profissional.</p>
+  </div>
+  <div class="setas"><button class="seta" type="button" id="esq" aria-label="anterior">←</button><button class="seta" type="button" id="dir" aria-label="próxima">→</button></div>
+ </div>
+ <div class="trilho" id="trilho">
+  <article class="card"><div class="tela"><img src="media/velaria-1.webp" alt="Site Velaria" loading="lazy"><span class="tag" data-i18n="obr.site">Site</span></div><div class="corpo"><h3>Velaria <small data-i18n="obr.c1t">restaurante a lenha</small></h3><p class="ped"><b data-i18n="obr.ped">O PEDIDO</b><span data-i18n="obr.c1p">Site para a Velaria, restaurante a lenha no alto de uma cidade portuária. Escuro e quente, luz de velas, linho e latão. A planta do salão voa para a tela e o cliente escolhe a mesa antes de reservar.</span></p></div></article>
+  <article class="card"><div class="tela"><img src="media/lindar-1.webp" alt="Site Lindar" loading="lazy"><span class="tag" data-i18n="obr.site">Site</span></div><div class="corpo"><h3>Lindar <small data-i18n="obr.c2t">imobiliária</small></h3><p class="ped"><b data-i18n="obr.ped">O PEDIDO</b><span data-i18n="obr.c2p">Site para a Lindar, casas na costa do Mediterrâneo. Hora azul, arquitetura, calma. Um carro chega em casa na capa, os faróis se apagam e a busca começa.</span></p></div></article>
+  <article class="card"><div class="tela"><video muted loop playsinline preload="none" data-src="media/tresse.mp4" poster="media/tresse-poster.webp"></video><span class="tag" data-i18n="obr.logo">Logo animado</span></div><div class="corpo"><h3>Tresse <small data-i18n="obr.c3t">salão de tranças</small></h3><p class="ped"><b data-i18n="obr.ped">O PEDIDO</b><span data-i18n="obr.c3p">Logo animado para a Tresse, salão de tranças. Ainda não há logo: crie um. Três mechas de cabelo, com luz de cetim, se trançam e viram o nome.</span></p></div></article>
+  <article class="card alto"><div class="tela"><video muted loop playsinline preload="none" data-src="media/alva.mp4" poster="media/alva-poster.webp"></video><span class="tag" data-i18n="obr.anuncio">Anúncio 9:16</span></div><div class="corpo"><h3>Alva <small data-i18n="obr.c4t">camisa de linho</small></h3><p class="ped"><b data-i18n="obr.ped">O PEDIDO</b><span data-i18n="obr.c4p">Anúncio 9:16 da camisa de linho Alva. Um benefício: fresca no calor da tarde. Use a minha foto do produto em todas as cenas, sem redesenhar.</span></p></div></article>
+  <article class="card"><div class="tela"><video muted loop playsinline preload="none" data-src="media/kern.mp4" poster="media/kern-poster.webp"></video><span class="tag" data-i18n="obr.abertura">Abertura</span></div><div class="corpo"><h3>Kern <small data-i18n="obr.c5t">fisioterapia</small></h3><p class="ped"><b data-i18n="obr.ped">O PEDIDO</b><span data-i18n="obr.c5p">Abertura para o Kern, estúdio de fisioterapia, para o site e o YouTube. Manhã limpa. Três planos feitos com as fotos do cliente, o nome no último.</span></p></div></article>
+  <article class="card"><div class="tela"><video muted loop playsinline preload="none" data-src="media/barro.mp4" poster="media/barro-poster.webp"></video><span class="tag" data-i18n="obr.loop">Loop de site</span></div><div class="corpo"><h3>Barro <small data-i18n="obr.c6t">cerâmica feita à mão</small></h3><p class="ped"><b data-i18n="obr.ped">O PEDIDO</b><span data-i18n="obr.c6p">Loop de 6 s para o topo da Barro, loja online de cerâmica: vapor subindo de um café preto na primeira luz. Sem texto, primeiro quadro igual ao último.</span></p></div></article>
+ </div>
+ <div class="wrap frase-obras">
+  <p class="micro rv" data-i18n="obr.nota">Velaria, Lindar, Tresse, Alva, Kern e Barro são marcas fictícias, criadas para os exemplos do kit. Os pedidos acima são resumos dos pedidos reais, que vêm completos dentro da pasta.</p>
+ </div>
+</section>
+
+<!-- 4b OBRA EM TELA CHEIA (momento de rolagem) -->
+<section class="cheia escuro" id="cheia" aria-label="Lindar">
+ <div class="cheia-pin">
+  <figure class="cheia-f" id="cheiaF"><picture><source media="(max-width:860px)" srcset="media/lindar-cel-2x.webp"><img src="media/lindar-2x.webp" alt="Site Lindar, imobiliária, feito com o kit" loading="lazy"></picture></figure>
+  <div class="cheia-tag" translate="no"><span></span>examples/sites/lindar · <b data-i18n="cheia.tag">obra do kit</b></div>
+  <div class="cheia-t" id="cheiaT">
+   <p class="grande" data-i18n="obr.frase">O tipo de trabalho que pode fazer uma empresa <em>parar, olhar</em> e querer saber quanto custa.</p>
+   <p class="micro" data-i18n="cheia.leg">Lindar · site de imobiliária · um pedido no kit</p>
+  </div>
+ </div>
+</section>
+
+<!-- 5 RECIBO -->
+<section class="recibo-s grain papelg" id="recibo">
+ <div class="wrap rec-grid">
+  <div>
+   <div class="olho rv" data-i18n="rec.olho">O recibo de uma obra</div>
+   <h2 class="h2 rv" data-i18n="rec.h">Um pedido entrou. <em>Um site saiu.</em></h2>
+   <p class="lede rv" data-i18n="rec.lede">Este é o pedido exato que criou a Velaria, e o que voltou dentro da pasta do exemplo. Você recebe tudo isso para abrir, estudar e editar.</p>
+  </div>
+  <div class="rv">
+   <div class="tcard">
+    <div class="tc-bar"><span translate="no">KINORA CREATIVE KIT</span><span style="color:var(--cinza)" data-i18n="rec.titulo">Recibo · Velaria</span><span class="carimbo" data-i18n="rec.carimbo">NA PASTA</span></div>
+    <p class="tc-ped"><b data-i18n="rec.ped">O PEDIDO · PEDIDO Nº 1 DOS 30 PRONTOS</b><span data-i18n="rec.pedtxt">“Site para a Velaria, restaurante a lenha no alto de uma cidade portuária antiga. Público: casais e pequenos grupos que reservam o jantar. Clima: escuro e quente, luz de velas, linho, latão. Interação original: a planta do salão voa para a tela e o cliente escolhe a mesa e o horário antes de reservar. Ainda sem fotos: escreva os prompts das imagens.”</span></p>
+    <ol class="tc-rows">
+     <li><span data-i18n="rec.r1">Direção de arte do site</span><i></i><b>DIRECTION.md</b></li>
+     <li><span data-i18n="rec.r2">Prompts das imagens</span><i></i><b data-i18n="rec.r2v">escritos</b></li>
+     <li><span data-i18n="rec.r3">Imagens</span><i></i><b data-i18n="rec.r3v">modelo aberto, no computador</b></li>
+     <li><span data-i18n="rec.r4">Site completo, mobile primeiro</span><i></i><b data-i18n="rec.r4v">código para editar</b></li>
+     <li><span data-i18n="rec.r5">Conferência do revisor</span><i></i><b data-i18n="rec.r5v">3 rodadas de teste</b></li>
+    </ol>
+    <div class="tc-total"><span class="micro" data-i18n="rec.tot">RESULTADO</span><b data-i18n="rec.totv">1 pedido → 1 site completo</b></div>
+    <p class="tc-cost"><span aria-hidden="true">0</span><span data-i18n="rec.custo">Nenhuma taxa por obra: tudo roda dentro do seu plano do Claude.</span></p>
+   </div>
+   <p class="tc-foot micro" data-i18n="rec.foot">Velaria é um restaurante fictício. As imagens saíram de um modelo de imagem aberto e gratuito, rodando no próprio computador. O resultado do seu pedido depende do pedido, da sua revisão e do seu plano do Claude.</p>
+  </div>
+ </div>
+</section>
+
+<!-- 6 RENDA -->
+<section class="renda escuro grain" id="renda">
+ <div class="wrap">
+  <div class="olho rv" data-i18n="ren.olho">Faça as contas</div>
+  <h2 class="h2 rv" data-i18n="ren.h">Imagine vender um website por <em>$500.</em></h2>
+  <div class="contas" id="contas">
+   <div class="conta rv"><div class="q" data-i18n="ren.q1">1 PROJETO</div><div class="v"><span data-conta="500">$500</span><sup>*</sup></div><div class="telas" data-n="1"></div></div>
+   <div class="conta rv"><div class="q" data-i18n="ren.q2">DOIS PROJETOS REPRESENTAM</div><div class="v"><span data-conta="1000">$1.000</span><sup>*</sup></div><div class="telas" data-n="2"></div></div>
+   <div class="conta rv"><div class="q" data-i18n="ren.q3">DEZ PROJETOS REPRESENTAM</div><div class="v"><span data-conta="5000">$5.000</span><sup>*</sup></div><div class="telas" data-n="10"></div></div>
+  </div>
+  <p class="lede rv" style="margin-top:56px" data-i18n="ren.imagine">Agora imagine construir seu próprio negócio digital, oferecendo serviços para empresas de qualquer lugar do mundo.</p>
+  <div class="sem">
+   <p class="rv" data-i18n="ren.s1">Sem estoque.</p>
+   <p class="rv" data-i18n="ren.s2">Sem loja física.</p>
+   <p class="rv" data-i18n="ren.s3">Sem precisar contratar uma equipe inteira para começar.</p>
+  </div>
+  <p class="micro aviso-renda" data-i18n="ren.aviso">* Os valores apresentados são exemplos hipotéticos de faturamento. Os resultados dependem da qualidade do trabalho, da prospecção, da experiência e da demanda. Não há garantia de renda.</p>
+ </div>
+</section>
+
+<!-- 7 COMPARAR -->
+<!-- 6b DETALHES DAS OBRAS -->
+<section class="detalhes escuro" aria-label="Detalhes das obras">
+ <figure class="d1"><img src="media/velaria-2x.webp" alt="Detalhe do site Velaria" loading="lazy"><figcaption translate="no">velaria · site</figcaption></figure>
+ <figure class="d2"><video muted loop playsinline preload="none" data-src="media/tresse.mp4" poster="media/tresse-poster.webp"></video><figcaption translate="no">tresse · logo</figcaption></figure>
+ <figure class="d3"><img src="media/alva-poster-hd.webp" alt="Detalhe do anúncio Alva" loading="lazy"><figcaption translate="no">alva · ad 9:16</figcaption></figure>
+ <figure class="d4"><video muted loop playsinline preload="none" data-src="media/barro.mp4" poster="media/barro-poster.webp"></video><figcaption translate="no">barro · loop</figcaption></figure>
+</section>
+
+<section class="comparar grain papelg" id="comparar">
+ <div class="wrap">
+  <div class="olho rv" data-i18n="cmp.olho">Onde ele fica</div>
+  <h2 class="h2 rv" data-i18n="cmp.h">Suas opções, <em>lado a lado.</em></h2>
+  <div class="tabela rv" role="table" aria-label="Comparação">
+   <div class="tr th" role="row"><span role="columnheader" data-i18n="cmp.c1">Opção</span><span role="columnheader" data-i18n="cmp.c2">Quanto custa</span><span role="columnheader" data-i18n="cmp.c3">O que você tem</span></div>
+   <div class="tr" role="row"><span role="cell" data-i18n="cmp.r1a">Contratar uma agência</span><span role="cell" data-i18n="cmp.r1b">Centenas ou milhares de dólares por projeto</span><span role="cell" data-i18n="cmp.r1c">Eles fazem o trabalho. O negócio continua sendo deles.</span></div>
+   <div class="tr" role="row"><span role="cell" data-i18n="cmp.r2a">Freelancer</span><span role="cell" data-i18n="cmp.r2b">O orçamento que ele passar</span><span role="cell" data-i18n="cmp.r2c">Uma pessoa, com as habilidades que você contratar</span></div>
+   <div class="tr" role="row"><span role="cell" data-i18n="cmp.r3a">Curso</span><span role="cell" data-i18n="cmp.r3b">Varia</span><span role="cell" data-i18n="cmp.r3c">Te ensina. O trabalho continua todo com você.</span></div>
+   <div class="tr" role="row"><span role="cell" data-i18n="cmp.r4a">Pacotes de prompts soltos</span><span role="cell" data-i18n="cmp.r4b">Preço baixo</span><span role="cell" data-i18n="cmp.r4c">Peças soltas. Você decide o que usar e em que ordem.</span></div>
+   <div class="tr nos" role="row"><span role="cell"><b translate="no">KINORA CREATIVE KIT</b></span><span role="cell"><b data-i18n="cmp.r5b">19 € uma vez + o seu plano do Claude</b></span><span role="cell" data-i18n="cmp.r5c">Um Diretor e 3 agentes fazem a obra com você. Um deles, o revisor, julga <span class="x">antes de você mostrar ao cliente.</span></span></div>
+  </div>
+  <div class="cta-l"><a class="btn brasa grande" href="https://buy.stripe.com/4gM28q8YS6faehsg621Jm03" data-stripe="ok" data-i18n="cta">Quero o KINORA CREATIVE KIT · 19 €</a><p class="micro" data-i18n="cmp.micro">Pagamento único. Mais o seu plano do Claude, pago à Anthropic.</p></div>
+ </div>
+</section>
+
+<!-- 8 O QUE VEM DENTRO -->
+<section class="dentro escuro grain" id="dentro">
+ <div class="wrap">
+  <div class="olho rv" data-i18n="den.olho">O que vem dentro</div>
+  <h2 class="h2 rv" data-i18n="den.h">Uma pasta. <em>Um estúdio inteiro dentro.</em></h2>
+  <div class="copy-dentro">
+   <p class="lede rv" style="margin-top:0" data-i18n="den.copy1">Dentro do KINORA CREATIVE KIT, você encontrará agentes especializados, Skills profissionais, prompts avançados, recursos criativos e estratégias para conquistar seus primeiros clientes.</p>
+   <p class="lede rv" style="margin-top:0" data-i18n="den.copy2">Da criação do projeto à apresentação comercial.</p>
+  </div>
+  <div class="pasta rv" id="pasta">
+   <div class="arvore" role="tree" aria-label="kinora-creative-kit">
+    <div class="raiz" translate="no">kinora-creative-kit/</div>
+    <details open><summary><b translate="no">agents/</b><i>3</i><small data-i18n="den.i2s">web designer, motion designer e revisor</small></summary>
+     <ul translate="no"><li>web-designer.md</li><li>motion-designer.md</li><li>reviewer.md</li></ul></details>
+    <details open><summary><b translate="no">skills/</b><i>10</i><small data-i18n="den.i3s">do método ao juiz de página</small></summary>
+     <ul><li><span translate="no">start/</span> <em data-i18n="den.f1">o Diretor: entende, planeja, entrega</em></li><li><span translate="no">hero-recipes/</span> <em data-i18n="den.f2">16 receitas de topo com código</em></li><li><span translate="no">quality-gate/</span> <em data-i18n="den.f3">8 critérios do revisor</em></li><li><span translate="no">animation-kit/</span> <em data-i18n="den.f4">entradas, rolagem, profundidade</em></li><li translate="no">site-method/ · motion/ · visual-details/ · page-judge/ · sales-page/ · first-clients/</li></ul></details>
+    <details open><summary><b translate="no">examples/</b><i>6</i><small data-i18n="den.f5">clique para abrir</small></summary>
+     <ul translate="no"><li><button type="button" class="arq on" data-m="lindar-2x.webp">sites/lindar/</button></li><li><button type="button" class="arq" data-m="velaria-2x.webp">sites/velaria/</button></li><li><button type="button" class="arq" data-v="tresse">motion/01-logo-reveal-tresse/</button></li><li><button type="button" class="arq" data-i="alva-poster-hd.webp">motion/02-product-ad-alva/</button></li><li><button type="button" class="arq" data-v="kern">motion/03-brand-opener-kern/</button></li><li><button type="button" class="arq" data-v="barro">motion/04-hero-loop-barro/</button></li></ul></details>
+    <details><summary><b translate="no">guides/</b><i>3</i><small data-i18n="den.i8s">guia de início em PDF: PT, EN, ES</small></summary>
+     <ul translate="no"><li>getting-started.en.pdf · guia-de-inicio.pt-BR.pdf · guia-de-inicio.es.pdf</li><li>30-prompts · first-clients</li></ul></details>
+   </div>
+   <figure class="previa" id="previa"><div class="previa-bar"><i></i><i></i><i></i><span id="previaNome" translate="no">examples/sites/lindar/</span></div><div class="previa-m" id="previaM"><img src="media/lindar-2x.webp" alt="" loading="lazy"></div></figure>
+  </div>
+  <div class="dois">
+   <div class="cx rv">
+    <div class="zip" translate="no">kinora-creative-kit.zip</div>
+    <h3 data-i18n="den.rec">Você recebe</h3>
+    <ul class="lista">
+     <li data-i18n="den.g1">O Diretor, 3 agentes e 10 skills para o Claude Code</li>
+     <li data-i18n="den.g2">Kit de animação com entradas, cenas de rolagem, profundidade, partículas e galerias 3D</li>
+     <li data-i18n="den.g3">Guia de início em PDF, em português, inglês e espanhol</li>
+     <li data-i18n="den.g4">E, à parte, os 4 bônus logo abaixo</li>
+    </ul>
+   </div>
+   <div class="cx rv">
+    <h3 data-i18n="den.pre">Você precisa de</h3>
+    <ul class="lista pre">
+     <li class="forte" data-i18n="den.n1">Um plano pago do Claude com Claude Code (Pro ou acima, cerca de 20 dólares por mês, pago à Anthropic)</li>
+     <li data-i18n="den.n2">Um computador Mac ou Windows, com internet</li>
+     <li data-i18n="den.n3">Node.js e ffmpeg, gratuitos. O Claude só instala com o seu OK.</li>
+    </ul>
+    <p class="micro" style="margin-top:20px" data-i18n="den.micro">Não funciona com o plano gratuito do Claude.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 9 BONUS -->
+<section class="bonus grain papelg" id="bonus">
+ <div class="wrap">
+  <div class="olho rv" data-i18n="bon.olho">Bônus incluídos</div>
+  <h2 class="h2 rv" data-i18n="bon.h">Quatro bônus, <em>de presente.</em></h2>
+  <div class="bgrid">
+   <article class="bcard rv"><div class="m"><video muted loop playsinline preload="none" data-src="media/tresse.mp4" poster="media/tresse-poster.webp"></video></div><div class="b"><span class="n" data-i18n="bon.n1">BÔNUS 1</span><h3 data-i18n="bon.b1h">Motions prontos para editar</h3><p data-i18n="bon.b1p">Tresse, Alva, Kern e Barro, com o pedido, o roteiro, o código e o MP4. Troque nome, cor e texto e gere de novo.</p><div class="val"><s data-i18n="bon.v1">97 €</s><span data-i18n="bon.gratis">de graça</span></div></div></article>
+   <article class="bcard rv"><div class="m"><img src="media/velaria-2.webp" alt="" loading="lazy"></div><div class="b"><span class="n" data-i18n="bon.n2">BÔNUS 2</span><h3 data-i18n="bon.b2h">Sites prontos para editar</h3><p data-i18n="bon.b2p">Velaria e Lindar com o código completo e o pedido exato, mais 3 direções de arte premium com o pedido pronto.</p><div class="val"><s data-i18n="bon.v2">249 €</s><span data-i18n="bon.gratis">de graça</span></div></div></article>
+   <article class="bcard rv"><div class="m txt"><p data-i18n="bon.b3m">1. Nicho e cidade<br>2. 10 negócios com site fraco<br>3. <em>A prévia antes da oferta</em><br>4. A mensagem<br>5. A proposta de 1 página<br>6. O preço no seu país</p></div><div class="b"><span class="n" data-i18n="bon.n3">BÔNUS 3</span><h3 data-i18n="bon.b3h">Kit Primeiros Clientes</h3><p data-i18n="bon.b3p">O caminho do nicho à proposta, com a pesquisa de preço do seu país e as fontes.</p><div class="val"><s data-i18n="bon.v3">47 €</s><span data-i18n="bon.gratis">de graça</span></div></div></article>
+   <article class="bcard rv"><div class="m txt"><p data-i18n="bon.b4m">› site para restaurante…<br>› imobiliária…<br>› salão de beleza…<br>› clínica…<br>› marca de roupas…<br>› <em>+ 25 pedidos</em></p></div><div class="b"><span class="n" data-i18n="bon.n4">BÔNUS 4</span><h3 data-i18n="bon.b4h">30 pedidos prontos</h3><p data-i18n="bon.b4p">Do restaurante à loja online, mais 5 de motion. Em português, inglês e espanhol.</p><div class="val"><s data-i18n="bon.v4">27 €</s><span data-i18n="bon.gratis">de graça</span></div></div></article>
+  </div>
+  <div class="btotal rv"><p data-i18n="bon.tot">Você leva 420 € em bônus de graça, mais o kit, por <em>apenas 19 €.</em></p><a class="btn brasa grande" href="https://buy.stripe.com/4gM28q8YS6faehsg621Jm03" data-stripe="ok" data-i18n="cta">Quero o KINORA CREATIVE KIT · 19 €</a></div>
+  <p class="micro rv" style="margin-top:16px" data-i18n="bon.nota">Os valores são o quanto cada bônus custaria comprado à parte, definidos pela Kinora Studio.</p>
+ </div>
+</section>
+
+<!-- 10 PRECO -->
+<section class="preco" id="preco">
+ <div class="wrap preco-grid">
+  <div>
+   <div class="olho rv" data-i18n="pre.olho">A conta inteira, antes de pagar</div>
+   <h2 class="h2 rv" data-i18n="pre.h">Aqui está tudo o que você vai pagar. <em>Antes de pagar.</em></h2>
+   <p class="lede rv" data-i18n="pre.lede">Sem mensalidade nossa. Se você já paga o Claude, o único custo a mais são 19 euros, uma vez.</p>
+   <p class="copy-preco rv" data-i18n="pre.copy">Você não está comprando apenas um pacote de arquivos. Está adquirindo um sistema para desenvolver habilidades comercializáveis e explorar uma nova fonte de renda digital.</p>
+   <div class="selo-l rv" data-pendente="prazo de reembolso a confirmar pelo Pablo">
+    <svg class="selo7" viewBox="0 0 160 160" aria-hidden="true"><defs><path id="anelP" d="M80,80 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs><circle cx="80" cy="80" r="76" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="80" cy="80" r="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 4"/><g class="anel"><text font-size="11" fill="currentColor" font-family="GeistMono,monospace"><textPath href="#anelP" textLength="358" lengthAdjust="spacing" id="seloTxt">REEMBOLSO SIMPLES · SEM PERGUNTAS ·</textPath></text></g><text x="80" y="88" text-anchor="middle" font-size="42" font-weight="700" fill="#e0542a" font-family="Funnel,sans-serif">7</text><text x="80" y="106" text-anchor="middle" font-size="10" letter-spacing="2" fill="currentColor" font-family="GeistMono,monospace" id="seloDias">DIAS</text></svg>
+    <div><h3 data-i18n="pre.gh">7 dias. Reembolso simples. Sem perguntas.</h3><p data-i18n="pre.gp">Instale, faça o seu primeiro pedido. Se não for para você, escreva para hello@kinorastudio.ch em até 7 dias depois da compra e devolvemos o valor inteiro.</p></div>
+   </div>
+  </div>
+  <div class="rv">
+   <div class="cupom">
+    <div class="cp-top"><span translate="no">KINORA STUDIO</span><span>CH</span></div>
+    <div class="cp-l"><span translate="no">KINORA CREATIVE KIT</span><b data-i18n="pre.l1">19 €, uma vez</b></div>
+    <div class="cp-l risco"><span data-i18n="pre.l2a">4 bônus (à parte do kit)</span><b data-i18n="pre.l2b">420 € incluídos, de graça</b></div>
+    <div class="cp-l"><span data-i18n="pre.l3a">Seu plano do Claude com Claude Code</span><b data-i18n="pre.l3b">cerca de 20 dólares por mês, pago à Anthropic, não a nós</b></div>
+    <div class="cp-l"><span data-i18n="pre.l4a">Mensalidade nossa</span><b data-i18n="pre.l4b">nenhuma</b></div>
+    <div class="cp-tot"><span class="micro" data-i18n="pre.tot">TOTAL PARA NÓS</span><div><b data-i18n="pre.totv">19 €</b><small data-i18n="pre.totp">pagamento único</small></div></div>
+    <a class="btn brasa grande" href="https://buy.stripe.com/4gM28q8YS6faehsg621Jm03" data-stripe="ok" data-i18n="cta">Quero o KINORA CREATIVE KIT · 19 €</a>
+    <p class="cp-micro micro" data-i18n="pre.micro">Pagamento numa página segura do Stripe. Depois do pagamento, você recebe o link para baixar a pasta.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 11 FAQ -->
+<section class="faq escuro grain" id="faq">
+ <div class="wrap faq-grid">
+  <div class="faq-l">
+   <div class="olho rv" data-i18n="faq.olho">Perguntas</div>
+   <h2 class="h2 rv" data-i18n="faq.h">Respostas <em>diretas.</em></h2>
+   <div class="card-g rv"><p class="micro" data-i18n="faq.sup">Ficou alguma dúvida? Escreva para</p><p style="margin-top:6px;font-weight:600">hello@kinorastudio.ch</p></div>
+  </div>
+  <div>
+   <details><summary data-i18n="faq.q1">Preciso do Claude pago?</summary><p data-i18n="faq.a1">Sim. O kit roda dentro do Claude Code, que vem no plano Pro do Claude ou acima, por cerca de 20 dólares por mês, pago à Anthropic. Não funciona com o plano gratuito.</p></details>
+   <details><summary data-i18n="faq.q2">Preciso saber programar?</summary><p data-i18n="faq.a2">Não. Você escreve o pedido em palavras simples, no seu idioma. O Diretor faz no máximo 3 perguntas e o time faz o resto. Você olha, aprova e pede ajustes.</p></details>
+   <details><summary data-i18n="faq.q3">Preciso de um computador potente?</summary><p data-i18n="faq.a3">Basta um Mac ou Windows que rode o Claude Code. Os vídeos de motion são gerados no seu computador; num computador mais simples, eles só levam mais tempo.</p></details>
+   <details><summary data-i18n="faq.q4">Posso vender o que eu criar?</summary><p data-i18n="faq.a4">Sim. Os sites e vídeos que você cria com o kit são seus e dos seus clientes, e podem ser usados comercialmente. O que não pode é revender ou repassar o próprio kit.</p></details>
+   <details><summary data-i18n="faq.q5">Em que idiomas funciona?</summary><p data-i18n="faq.a5">Os guias e os 30 pedidos vêm em português, inglês e espanhol. Você pede no seu idioma, e o site sai no idioma do seu cliente.</p></details>
+   <details><summary data-i18n="faq.q6">Quanto eu pago no total?</summary><p data-i18n="faq.a6">19 euros uma vez para nós, mais o seu plano do Claude, pago à Anthropic. Não há mensalidade nossa.</p></details>
+   <details><summary data-i18n="faq.q7">Vocês garantem clientes ou renda?</summary><p data-i18n="faq.a7">Não. O kit dá o método, as ferramentas e o caminho para os primeiros clientes. O resultado depende da qualidade do trabalho, da prospecção, da experiência e da demanda.</p></details>
+  </div>
+ </div>
+</section>
+
+<!-- 12 FINAL -->
+<section class="final" id="final">
+ <div class="final-v" aria-hidden="true"><video muted loop playsinline preload="none" data-src="media/barro.mp4" poster="media/barro-poster.webp"></video></div>
+ <div class="wrap">
+  <div class="olho rv" data-i18n="fin.olho">Sua vez</div>
+  <h2 class="rv" data-i18n="fin.h">A inteligência artificial está transformando o mercado.</h2>
+  <p class="perg rv" data-i18n="fin.perg">A pergunta é: você vai apenas consumir essa tecnologia ou vai aprender a construir um negócio com ela?</p>
+  <p class="comece rv" data-i18n="fin.comece">Comece hoje.</p>
+  <div class="acoes rv"><a class="btn grande" href="https://buy.stripe.com/4gM28q8YS6faehsg621Jm03" data-stripe="ok" data-i18n="cta">Quero o KINORA CREATIVE KIT · 19 €</a></div>
+  <p class="micro rv" data-i18n="fin.micro">19 € uma vez + o seu plano do Claude (cerca de 20 dólares por mês)</p>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <p class="gigante" translate="no" aria-hidden="true"><span>KINORA</span> CREATIVE KIT</p>
+  <p class="slogan" data-i18n="rod.slogan">Transforme inteligência artificial em oportunidade de negócio.</p>
+  <div class="rod">
+   <p class="micro" data-i18n="rod.aviso">Os valores apresentados são exemplos hipotéticos de faturamento. Os resultados dependem da qualidade do trabalho, da prospecção, da experiência e da demanda. Não há garantia de renda. Claude e Claude Code são produtos da Anthropic; a Kinora Studio não tem ligação com a Anthropic.</p>
+   <nav><a href="legal/terms.html" data-i18n="rod.termos">Termos</a><a href="legal/privacy.html" data-i18n="rod.priv">Privacidade</a><a href="legal/imprint.html" data-i18n="rod.imp">Impressum</a></nav>
+  </div>
+  <p class="micro" style="margin-top:24px">© 2026 Kinora Studio</p>
+ </div>
+</footer>
+
+<div class="compra-m" id="compraM"><span data-i18n="compra.m">CREATIVE KIT</span><a class="btn brasa" href="https://buy.stripe.com/4gM28q8YS6faehsg621Jm03" data-stripe="ok" data-i18n="nav.comprar">Quero o kit · 19 €</a></div>
+
+<script src="i18n.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
