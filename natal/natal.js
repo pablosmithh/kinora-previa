@@ -250,6 +250,7 @@
       await Promise.all([um(), um(), um()]);
       merke("momentli-pedido", JSON.stringify({id: tent.id, nome: dados.nome, wer: st.quem, anlass: "weihnachten", filmSprache: st.idioma})); merke("momentli-sprache", "pt");
       barra(1); msg("Tudo enviado. Abrindo o pagamento seguro…", true);
+      if (window.momentliCheckout) window.momentliCheckout(st.moeda);
       location.href = `${C.pagar[st.moeda]}?client_reference_id=${tent.id}&locale=pt`;
     } catch (e) {
       console.warn("Momentli envio:", e.message); trava(false); barra(null); msg("Não deu para enviar. As fotos continuam aqui: tente de novo.");
