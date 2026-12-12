@@ -615,7 +615,9 @@ dialog::backdrop{background:rgba(0,0,0,.86);-webkit-backdrop-filter:blur(6px);ba
 }
 @media (hover:none){.c *,.fone *,.cs *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 /* celular (12/12/2026): o iPhone travava, ficava branco e voltava ao topo ao rolar. Sem grão animado em tela cheia, sem máscara na vitrine de 150 cartões e sem vidro desfocado no menu */
-@media (hover:none),(max-width:900px){.grao{display:none!important}.janela{-webkit-mask:none!important;mask:none!important}.nav{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.nav.rolou{background:#050506}.pill{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.fila{will-change:auto}}
+@media (hover:none),(max-width:900px){.grao{display:none!important}.janela{-webkit-mask:none!important;mask:none!important}.nav{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.nav.rolou{background:#050506}.pill{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.fila{will-change:auto}.c,.cs{transform:none!important;transition:none!important;-webkit-mask-image:none!important;box-shadow:0 0 0 1px rgba(255,255,255,.07)!important}.fone{transform:translateY(var(--off,0px))!important;transition:none!important;-webkit-mask-image:none!important;box-shadow:0 0 0 1px rgba(255,255,255,.08)!important}.c:after,.fone:after,.cs:after{display:none!important}.c:before,.cs:before{display:none!important}}
+/* celular (12/12, 2ª parte): cada cartão tinha giro 3D, máscara e brilho com mistura de cor = uma camada de placa de vídeo por cartão (~1 GB no iPhone): o Safari derrubava a página no meio da rolagem */
+
 </style>
 </head>
 <body>
