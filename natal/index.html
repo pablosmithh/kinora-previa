@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vídeo de Natal com as suas fotos, para a família longe · Momentli</title>
+<meta name="description" content="Natal longe de casa? Mande as fotos e a gente faz um vídeo de 30 s com carta falada em português. Chega no WhatsApp em até 48 h. 20 €.">
+<link rel="canonical" href="https://kinorastudio.ch/natal/">
+<meta property="og:url" content="https://kinorastudio.ch/natal/">
+<meta name="theme-color" content="#120c0a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:title" content="Natal longe de casa? Mande um abraço em vídeo.">
+<meta property="og:description" content="Você manda as fotos. A gente faz um vídeo de 30 s com música e uma carta falada em português. Chega no WhatsApp em até 48 h. 20 €.">
+<meta property="og:image" content="https://kinorastudio.ch/natal/media/poster-v2.webp">
+<link rel="preload" href="media/InstrumentSerif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/sala.webp" as="image">
+<link rel="preload" href="media/poster-v2.webp" as="image">
+<link rel="stylesheet" href="natal.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Product","name":"Vídeo de Natal Momentli","description":"Vídeo vertical de cerca de 30 segundos feito com as suas fotos, com música e uma carta falada em português, entregue no WhatsApp em até 48 horas.","brand":{"@type":"Brand","name":"Momentli"},
+  "offers":[{"@type":"Offer","price":"20","priceCurrency":"EUR","availability":"https://schema.org/InStock"},{"@type":"Offer","price":"20","priceCurrency":"CHF","availability":"https://schema.org/InStock"}]},
+ {"@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"A minha mãe não é boa com tecnologia. Ela consegue ver?","acceptedAnswer":{"@type":"Answer","text":"Consegue. Chega como um vídeo normal no WhatsApp: é só tocar e assistir."}},
+  {"@type":"Question","name":"Preciso de quantas fotos?","acceptedAnswer":{"@type":"Answer","text":"Uma já basta. Entre 4 e 10 fica bonito. Fotos antigas, tiradas de um álbum com o telefone, também servem."}},
+  {"@type":"Question","name":"Até quando posso pedir para o Natal?","acceptedAnswer":{"@type":"Answer","text":"Até 22 de dezembro, ao meio-dia (hora da Suíça). Depois disso o vídeo ainda é feito, mas pode chegar depois da ceia."}}
+ ]}
+]}
+</script>
+</head>
+<body>
+<a class="pular" href="#pedido">Ir direto para o pedido</a>
+
+<!-- ============ TOPO: a sala fora de foco, o telefone com o exemplo, a neve perto da lente ============ -->
+<header class="topo" id="topo">
+  <div class="sala" aria-hidden="true"><picture><source media="(max-width:980px)" srcset="media/sala-v3-cel.webp"><img src="media/sala-v3.webp" alt="" width="2880" height="1620"></picture></div>
+  <canvas class="neve neve-tras" aria-hidden="true" data-decorativo></canvas>
+  <nav class="barra" aria-label="Momentli">
+    <a class="marca" href="./" translate="no"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M10 7.8 16 12l-6 4.2z"/></svg><span>Moment<i>li</i></span></a>
+    <span class="barra-sobre">Chega antes da ceia de 24/12</span>
+    <a class="barra-bt" href="#pedido">Fazer o pedido</a>
+  </nav>
+  <div class="palco">
+    <p class="sobre entra" style="--d:.55s">Chega antes da ceia de 24/12</p>
+    <h1><span class="h-a entra" style="--d:.7s">Natal longe <br>de casa?</span> <span class="h-b entra" style="--d:.86s">Mande um abraço <br>em vídeo.</span></h1>
+    <figure class="telefone entra-tel" id="telefone">
+      <div class="aparelho">
+        <div class="tela">
+          <div class="wa" aria-hidden="true"><span class="wa-volta">‹</span><span class="wa-av" translate="no">A</span><span class="wa-nome"><b translate="no">Ana</b><small>hoje às 21:14</small></span></div>
+          <video id="exemplo" src="media/exemplo-natal-v2.mp4" poster="media/poster-v2.webp" muted playsinline loop autoplay preload="metadata" aria-label="Exemplo do vídeo de Natal: um envelope que se abre, fotos da família e uma carta falada para a mãe"></video>
+          <span class="reflexo" aria-hidden="true"></span>
+        </div>
+        <span class="ilha" aria-hidden="true"></span>
+      </div>
+      <button class="som" id="somBt" type="button" aria-pressed="false"><span class="som-ic" aria-hidden="true"></span><span class="som-t">Toque para ouvir a carta</span></button>
+    </figure>
+    <p class="linha entra" style="--d:1.1s">Você manda as fotos. A gente faz um vídeo de 30 segundos, com música e uma carta falada em português, e ele chega no seu WhatsApp para você mandar à família.</p>
+    <div class="reserva entra" style="--d:1.35s">
+      <ul class="fatos">
+        <li><b>20 €</b> ou CHF 20</li>
+        <li>Pronto em <b>até 48 h</b></li>
+        <li>Último pedido: <b>22/12 ao meio-dia</b></li>
+      </ul>
+      <a class="bt bt-ouro" href="#pedido">Fazer o vídeo de Natal</a>
+    </div>
+    <p class="sob entra" style="--d:1.5s">Sem conta, sem aplicativo. Se não gostar, a gente refaz ou devolve.</p>
+  </div>
+  <canvas class="neve neve-frente" aria-hidden="true" data-decorativo></canvas>
+  <div class="vinheta" aria-hidden="true"></div>
+</header>
+
+<main>
+<!-- ============ A CARTA: o envelope 3D abre com a rolagem e a carta se escreve ============ -->
+<section class="carta" id="carta" aria-labelledby="carta-t">
+  <div class="carta-pin">
+    <p class="fantasma" aria-hidden="true">Mãe,</p>
+    <div class="carta-texto">
+      <p class="sobre">A carta</p>
+      <h2 id="carta-t">Ela abre o envelope e ouve a sua carta.</h2>
+      <p>No exemplo, a carta começa assim. A sua vai ter o nome dela e as lembranças que você escrever no pedido.</p>
+      <p class="nota">A voz é de IA, natural, em português. A carta é sua.</p>
+      <button class="bt bt-linha ouvir" id="ouvirBt" type="button" aria-pressed="false"><span class="som-ic" aria-hidden="true"></span><span>Ouvir a carta</span></button>
+      <p class="dica" aria-hidden="true">Role para abrir o envelope</p>
+    </div>
+    <div class="env-palco">
+      <canvas id="envCanvas" width="720" height="1280" role="img" aria-label="Envelope de papel creme com selo de cera vermelho que se abre"></canvas>
+      <div class="papel" id="papel">
+        <p class="papel-para" translate="no">Mãe,</p>
+        <div class="papel-linhas" id="papelLinhas"></div>
+        <p class="papel-ass">Com amor, <span translate="no">Ana</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ O QUE CHEGA: o produto no palco ============ -->
+<section class="chega" id="chega" aria-labelledby="chega-t">
+  <div class="cab" data-rev>
+    <p class="sobre">O que vem no vídeo</p>
+    <h2 id="chega-t">O que chega no telefone da família.</h2>
+  </div>
+  <!-- o telefone fica preso na tela e troca de quadro a cada item: o que se lê é o que aparece -->
+  <div class="chega-palco">
+    <figure class="chega-centro" id="chegaTela">
+      <img class="on" src="media/p1.webp" alt="O envelope lacrado com o selo de cera, no começo do vídeo de exemplo" loading="lazy" width="540" height="960">
+      <img src="media/p4.webp" alt="Uma das fotos da família no vídeo de exemplo, com a frase da carta numa faixa de papel" loading="lazy" width="540" height="960">
+      <img src="media/p2.webp" alt="A mãe segurando uma caneca de chocolate quente, com a frase da carta escrita numa faixa de papel" loading="lazy" width="540" height="960">
+      <img src="media/p3.webp" alt="A família à mesa da ceia no vídeo de exemplo, com a frase da carta numa faixa de papel" loading="lazy" width="540" height="960">
+      <img src="media/p6.webp" alt="O fim do vídeo de exemplo, com a assinatura de quem mandou" loading="lazy" width="540" height="960">
+    </figure>
+    <ul class="chega-itens">
+      <li data-q="0"><img src="media/p1.webp" alt="" loading="lazy"><p><b>Um envelope lacrado com a inicial dela,</b> que se abre na tela.</p></li>
+      <li data-q="1"><img src="media/p4.webp" alt="" loading="lazy"><p><b>As suas fotos, uma a uma,</b> com movimento lento e a frase escrita no papel.</p></li>
+      <li data-q="2"><span class="ic ic-voz" aria-hidden="true"></span><p><b>Uma carta falada em português</b> (ou inglês, espanhol, alemão), com o nome dela.</p></li>
+      <li data-q="3"><span class="ic ic-nota" aria-hidden="true"></span><p><b>Música composta para o Momentli.</b> Pode compartilhar no grupo da família sem problema de direitos.</p></li>
+      <li data-q="4"><span class="ic ic-duas" aria-hidden="true"></span><p><b>Duas versões:</b> a original, em pé, e uma leve para o grupo do WhatsApp.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ PEDIDO ============ -->
+<section class="pedido" id="pedido" aria-labelledby="pedido-t">
+  <div class="cab" data-rev>
+    <p class="sobre">Pedido</p>
+    <h2 id="pedido-t">Faça agora. Leva uns cinco minutos.</h2>
+  </div>
+  <div class="bancada">
+    <form class="form" id="form" novalidate>
+      <ol class="etapas" aria-label="Passos do pedido">
+        <li><button type="button" data-ir="0" aria-current="step"><span>1</span>Para quem</button></li>
+        <li><button type="button" data-ir="1"><span>2</span>Fotos</button></li>
+        <li><button type="button" data-ir="2"><span>3</span>Carta e envio</button></li>
+      </ol>
+
+      <fieldset class="etapa" id="e0">
+        <legend class="vis-oculto">Passo 1: para quem é</legend>
+        <p class="rotulo" id="quemR">Para quem é o vídeo?</p>
+        <div class="chips" id="quem" role="group" aria-labelledby="quemR"></div>
+        <label class="rotulo" for="nome">Nome dela ou dele (como vai no envelope)</label>
+        <input id="nome" name="nome" type="text" maxlength="80" autocomplete="off" placeholder="Mãe" required>
+        <p class="rotulo" id="idiomaR">Idioma da carta</p>
+        <div class="chips" id="idioma" role="group" aria-labelledby="idiomaR">
+          <button type="button" data-l="pt" aria-pressed="true">Português</button><button type="button" data-l="en" aria-pressed="false">English</button><button type="button" data-l="es" aria-pressed="false">Español</button><button type="button" data-l="de" aria-pressed="false">Deutsch</button>
+        </div>
+        <div class="acoes"><button class="bt bt-ouro" type="button" data-ir="1">Escolher as fotos</button></div>
+      </fieldset>
+
+      <fieldset class="etapa" id="e1" hidden>
+        <legend class="vis-oculto">Passo 2: as fotos</legend>
+        <p class="rotulo">As suas fotos</p>
+        <label class="soltar" id="soltar"><input id="arquivos" type="file" accept="image/*" multiple><span class="soltar-t"><b>Escolher fotos</b> ou arraste aqui</span><small>Mande quantas quiser. As setas mudam a ordem.</small></label>
+        <p class="conta-fotos" id="contaFotos" aria-live="polite">Nenhuma foto ainda.</p>
+        <div class="grade" id="grade"></div>
+        <div class="acoes"><button class="bt bt-linha" type="button" data-ir="0">Voltar</button><button class="bt bt-ouro" type="button" data-ir="2" id="paraEnvio" disabled>Escrever a carta</button></div>
+      </fieldset>
+
+      <fieldset class="etapa" id="e2" hidden>
+        <legend class="vis-oculto">Passo 3: a carta e o envio</legend>
+        <label class="rotulo" for="lembrancas">O que a carta deve lembrar? <small>(opcional)</small></label>
+        <textarea id="lembrancas" name="lembrancas" maxlength="1500" rows="5" placeholder="Ex.: o chocolate quente que ela faz na véspera, o apelido que ela me dá, a mesa cheia no Natal de 2019…"></textarea>
+        <p class="ajuda"><span id="lembrancasConta">0 / 1500</span> · Se deixar em branco, a gente escreve a carta com o nome dela.</p>
+        <label class="rotulo" for="contato">Para onde mandamos o vídeo?</label>
+        <input id="contato" name="contato" type="text" maxlength="120" autocomplete="tel" inputmode="email" placeholder="+41 79 123 45 67 ou nome@email.com" required>
+        <p class="ajuda">Seu WhatsApp, com o código do país (ou e-mail). O vídeo chega para você, e você manda à família na hora da ceia.</p>
+        <p class="rotulo" id="moedaR">Pagar em</p>
+        <div class="chips" id="moeda" role="group" aria-labelledby="moedaR"><button type="button" data-m="eur" aria-pressed="true">€ 20</button><button type="button" data-m="chf" aria-pressed="false">CHF 20</button></div>
+        <dl class="resumo" id="resumo"></dl>
+        <div class="progresso" id="progresso" hidden><span id="progressoBarra"></span></div>
+        <div class="acoes"><button class="bt bt-linha" type="button" data-ir="1" id="voltar2">Voltar</button><button class="bt bt-ouro" type="submit" id="pagar">Pagar 20 € e mandar as fotos</button></div>
+      </fieldset>
+      <p class="estado" id="estado" role="status" aria-live="polite" hidden></p>
+    </form>
+
+    <aside class="env-vivo" aria-label="Como fica o envelope">
+      <div class="env-cartao" id="envCartao">
+        <span class="env-aba"></span>
+        <p class="env-para">Para</p>
+        <p class="env-nome" id="envNome" translate="no">Mãe</p>
+        <span class="env-selo" id="envSelo" translate="no">M</span>
+        <p class="env-fotos" id="envFotos">as fotos entram aqui</p>
+      </div>
+      <p class="env-leg">O envelope que ela vai abrir.</p>
+    </aside>
+  </div>
+  <!-- dúvidas ao lado do formulário: a objeção é respondida onde a pessoa decide -->
+  <div class="pedido-duvidas" data-rev>
+    <h3 class="duvidas-t" id="duvidas">Antes de pagar, o que as pessoas perguntam</h3>
+    <div class="faq">
+      <details><summary>A minha mãe não é boa com tecnologia. Ela consegue ver?</summary><p>Consegue. Chega como um vídeo normal no WhatsApp: é só tocar e assistir.</p></details>
+      <details><summary>Preciso de quantas fotos?</summary><p>Uma já basta. Entre 4 e 10 fica bonito. Fotos antigas, tiradas de um álbum com o telefone, também servem.</p></details>
+      <details><summary>O que escrevo no campo das lembranças?</summary><p>O que você diria se estivesse na ceia: um apelido, um cheiro, um Natal que ninguém esqueceu. A gente transforma isso na carta. Se deixar em branco, a carta é escrita com o nome dela.</p></details>
+      <details><summary>A voz é minha?</summary><p>Não. É uma voz natural de IA, em português, que lê a carta que você aprovou.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>A gente refaz. Se ainda assim não gostar, devolve o seu dinheiro.</p></details>
+      <details><summary>O que acontece com as minhas fotos?</summary><p>São usadas só para fazer o seu vídeo, numa pasta privada. Detalhes na <a href="legal.html#datenschutz-pt">política de privacidade</a>.</p></details>
+      <details><summary>Até quando posso pedir para o Natal?</summary><p>Até 22 de dezembro, ao meio-dia (hora da Suíça). Depois disso o vídeo ainda é feito, mas pode chegar depois da ceia.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEPOIS DO PEDIDO: o caminho do envelope até ela ============ -->
+<section class="passos" id="como" aria-labelledby="como-t">
+  <div class="cab" data-rev>
+    <p class="sobre">Depois que você pede</p>
+    <h2 id="como-t">O caminho do envelope até ela.</h2>
+  </div>
+  <ol class="passos-lista">
+    <li class="passo" data-rev style="--i:0">
+      <span class="num" aria-hidden="true">01</span>
+      <div class="passo-arte arte-selo" aria-hidden="true"><img src="media/p1.webp" alt="" loading="lazy" width="540" height="960"><span class="selo-nome">Para: <i>Mãe</i></span></div>
+      <h3>A gente escreve a carta.</h3>
+      <p>Com o nome dela e as lembranças que você deixou no pedido.</p>
+    </li>
+    <li class="passo" data-rev style="--i:1">
+      <span class="num" aria-hidden="true">02</span>
+      <div class="passo-arte arte-fotos" aria-hidden="true"><img src="media/f1.webp" alt="" loading="lazy"><img src="media/f3.webp" alt="" loading="lazy"><img src="media/f4.webp" alt="" loading="lazy"></div>
+      <h3>As suas fotos ganham movimento.</h3>
+      <p>Uma a uma, com a voz lendo a carta e a música por baixo.</p>
+    </li>
+    <li class="passo" data-rev style="--i:2">
+      <span class="num" aria-hidden="true">03</span>
+      <div class="passo-arte arte-wa" aria-hidden="true">
+        <div class="bolha"><img src="media/p6.webp" alt="" loading="lazy"><span class="bolha-play">▶</span><span class="bolha-dur">0:28</span><span class="bolha-hora">21:14 <b>✓✓</b></span></div>
+      </div>
+      <h3>Chega no seu WhatsApp.</h3>
+      <p>Em até 48 h. Você manda à família na hora da ceia.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- ============ PRAZO, GARANTIA E FECHO: a página termina na contagem até a ceia ============ -->
+<section class="prazo" id="prazo" aria-labelledby="prazo-t">
+  <div class="cab" data-rev>
+    <p class="sobre">Prazo</p>
+    <h2 id="prazo-t">Peça até 22 de dezembro, ao meio-dia.</h2>
+    <p>Cada vídeo fica pronto em até 48 horas. Pedidos até 22/12 ao meio-dia (hora da Suíça) chegam até 24/12 ao meio-dia, a tempo da ceia aqui e no Brasil.</p>
+  </div>
+  <div class="regua" id="regua" data-rev>
+    <div class="regua-linha"><span class="regua-luz" id="reguaLuz"></span></div>
+    <div class="regua-marco m-hoje" id="mHoje"><span class="ponto"></span><b>Hoje</b><small id="hojeData">—</small></div>
+    <div class="regua-marco m-corte"><span class="ponto"></span><b>22/12, 12h</b><small>último pedido</small></div>
+    <div class="regua-marco m-ceia"><span class="ponto ponto-ouro"></span><b>24/12</b><small>a ceia</small></div>
+  </div>
+  <p class="contador" id="contador" aria-live="polite" data-rev>Faltam — para o último pedido de Natal.</p>
+  <div class="preco" id="preco">
+  <div class="preco-cartao" data-rev>
+    <p class="sobre">Preço e garantia</p>
+    <h3 class="preco-t"><span class="valor">20 €, uma vez.</span> Se não gostar, a gente refaz.</h3>
+    <p>Pagamento com cartão numa página segura do Stripe, em euro ou em franco suíço. Não gostou do vídeo? A gente refaz. Se ainda assim não gostar, devolve os 20 €.</p>
+    <a class="bt bt-ouro" href="#pedido">Fazer o vídeo de Natal</a>
+  </div>
+  </div>
+  <div class="fecho-in" data-rev>
+    <p class="fecho-frase">A videochamada acaba. <em>Este vídeo ela guarda.</em></p>
+    <p class="wa-link">Dúvida antes de pedir? <a href="https://wa.me/41762443776?text=Ol%C3%A1%2C%20tenho%20uma%20d%C3%BAvida%20sobre%20o%20v%C3%ADdeo%20de%20Natal" rel="noopener">Fale com a gente no WhatsApp</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <a class="marca" href="./" translate="no"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><path d="M10 7.8 16 12l-6 4.2z"/></svg><span>Moment<i>li</i></span></a>
+  <p>Um serviço da Kinora, na Suíça.</p>
+  <nav aria-label="Informações legais"><a href="legal.html#impressum-pt">Impressum</a><a href="legal.html#datenschutz-pt">Privacidade</a><a href="legal.html#agb-pt">Condições</a></nav>
+</footer>
+
+<a class="fixo" id="fixo" href="#pedido"><span>Vídeo de Natal · <b>20 €</b> · até 22/12</span><span class="fixo-bt">Fazer</span></a>
+
+<script src="config.js"></script>
+<script src="natal.js"></script>
+</body>
+</html>
