@@ -1,0 +1,961 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>AI MONEY 2027 · 30 formas de ganhar com IA, com o preço de mercado</title>
+<meta name="description" content="E-book + 150 prompts + plano de 30 dias. O que o mercado paga por cada forma no Brasil, em Portugal e na Suíça, com a fonte de cada número. 15 €, pagamento único.">
+<link rel="preload" as="image" href="img/livro-noite.webp">
+<link rel="preload" as="font" type="font/ttf" href="fontes/BarlowCondensed-SemiBold.ttf" crossorigin>
+<style>
+@font-face{font-family:"Barlow C";src:url(fontes/BarlowCondensed-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"Barlow C";src:url(fontes/BarlowCondensed-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"Spectral";src:url(fontes/Spectral-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Spectral";src:url(fontes/Spectral-Italic.ttf) format("truetype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Spectral";src:url(fontes/Spectral-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(fontes/IBMPlexMono-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+:root{
+  --tinta:#0d0c0a;--painel:#171511;--painel2:#1f1c17;--linha:#3a3223;
+  --marfim:#efe7d6;--marfim2:#bdb3a1;--apagado:#7d7463;
+  --ouro:#d9b26a;--ouro-claro:#f3dfae;--ouro-escuro:#8a6a35;
+  --expo:cubic-bezier(.16,1,.3,1);--seno:cubic-bezier(.5,0,.5,1);--cauda:cubic-bezier(.09,.55,.5,1);
+  --m:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box}
+html{background:var(--tinta);color:var(--marfim);-webkit-text-size-adjust:100%}
+body{margin:0;font:400 clamp(17px,1.2vw,19px)/1.6 "Spectral",Georgia,serif;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:var(--ouro-claro)}
+:focus-visible{outline:2px solid var(--ouro-claro);outline-offset:3px}
+.rotulo{font:600 14px/1.25 "Barlow C",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--ouro)}
+.mono{font-family:"Plex Mono",ui-monospace,monospace}
+h1,h2,h3{font-family:"Barlow C",sans-serif;font-weight:600;line-height:1.02;letter-spacing:.005em;margin:0}
+h2{font-size:clamp(40px,5.4vw,84px);text-transform:uppercase}
+h2 em{font-style:normal;color:var(--ouro)}
+.secao{position:relative;padding:clamp(56px,6.5vw,104px) var(--m)}
+.largura{max-width:1320px;margin:0 auto}
+.botao{display:inline-flex;align-items:center;gap:14px;min-height:56px;padding:0 28px;border-radius:999px;border:0;cursor:pointer;
+  font:600 18px/1 "Barlow C",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#1a1408;text-decoration:none;
+  background:linear-gradient(180deg,#f6e3b0 0%,#d9b26a 52%,#b38a45 100%);box-shadow:0 0 0 1px #f6e3b055 inset,0 12px 40px -12px #d9b26a88;
+  transition:transform .5s var(--expo),box-shadow .5s var(--expo)}
+.botao:hover{transform:translateY(-2px);box-shadow:0 0 0 1px #fff6 inset,0 18px 50px -12px #d9b26acc}
+.botao .seta{transition:transform .5s var(--expo)}.botao:hover .seta{transform:translateX(5px)}
+.link{display:inline-flex;align-items:center;min-height:44px;font:600 16px/1 "Barlow C",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--marfim);text-decoration:none;
+  border-bottom:1px solid var(--ouro-escuro)}
+.link:hover{border-color:var(--ouro-claro)}
+
+/* ---------- barra ---------- */
+.barra{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:16px var(--m);transition:background .6s var(--seno),padding .6s var(--seno)}
+.barra.cheia{background:#0d0c0ae6;backdrop-filter:blur(10px);padding-top:10px;padding-bottom:10px;border-bottom:1px solid #ffffff10}
+.barra .marca{display:inline-flex;align-items:center;min-height:44px;font:600 18px/1 "Barlow C",sans-serif;letter-spacing:.18em;color:var(--marfim);text-decoration:none}
+.barra nav{display:flex;gap:28px}
+.barra nav a{font:500 15px/1 "Barlow C",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--marfim2);text-decoration:none}
+.barra nav a:hover{color:var(--ouro-claro)}
+.barra .botao{min-height:44px;padding:0 20px;font-size:15px}
+@media (max-width:900px){.barra nav{display:none}}
+
+/* ---------- topo ---------- */
+/* o céu inteiro no preto: poeira de estrelas + feixe (canvas) · livro (render) · as 30 estrelas (svg) · texto */
+.topo{position:relative;min-height:100svh;overflow:hidden;isolation:isolate;background:#070605}
+.cena{position:absolute;inset:0}
+.poeira{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.livro-n{position:absolute;z-index:2;left:65%;top:7%;height:86%;aspect-ratio:805/1410;transform:translateX(-50%);will-change:transform}
+/* a sombra de contato do render chega às bordas do recorte: as bordas esfumam para ela não virar um retângulo */
+.livro-n img{width:100%;height:100%;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%),linear-gradient(180deg,#000 97%,transparent 100%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%),linear-gradient(180deg,#000 97%,transparent 100%);mask-composite:intersect}
+.lente{position:absolute;inset:0;z-index:5;width:100%;height:100%;pointer-events:none}
+.mapa-topo{position:absolute;inset:0;z-index:3;width:100%;height:100%;overflow:visible}
+.mapa-topo .linha{stroke:#d9b26a;stroke-opacity:.5;stroke-width:1.4;stroke-dasharray:.1 6;stroke-linecap:round;fill:none}
+.mapa-topo .grupo-nome{font:600 14px "Barlow C",sans-serif;letter-spacing:.24em;text-transform:uppercase;fill:#8f8471}
+.mapa-topo .est{cursor:pointer;outline:none}
+.mapa-topo .est .alvo{fill:transparent}
+.mapa-topo .est .brilho{fill:url(#brilho-estrela);opacity:.55;transition:opacity .4s var(--seno)}
+.mapa-topo .est .nucleo{fill:#f6e6bd}
+.mapa-topo .est text{font:400 14px "Plex Mono",monospace;fill:#ddd2bb;opacity:.88;transition:opacity .3s,fill .3s}
+.mapa-topo .est:hover .brilho,.mapa-topo .est:focus-visible .brilho,.mapa-topo .est.perto .brilho{opacity:1}
+.mapa-topo .est:hover text,.mapa-topo .est:focus-visible text,.mapa-topo .est.perto text{fill:#f3dfae;opacity:1}
+.mapa-topo .est:focus-visible .nucleo{stroke:#f3dfae;stroke-width:2}
+.mapa-topo .linha{transition:stroke-opacity .4s var(--seno)}
+.mapa-topo[data-g="1"] .linha[data-g="1"],.mapa-topo[data-g="2"] .linha[data-g="2"],
+.mapa-topo[data-g="3"] .linha[data-g="3"],.mapa-topo[data-g="4"] .linha[data-g="4"]{stroke-opacity:.95}
+.etiqueta{position:absolute;z-index:7;pointer-events:none;max-width:300px;padding:12px 16px;border:1px solid #d9b26a55;border-radius:12px;
+  background:#0d0c0ae8;backdrop-filter:blur(6px);color:var(--marfim);font:500 17px/1.25 "Barlow C",sans-serif;letter-spacing:.02em;
+  opacity:0;transform:translateY(6px);transition:opacity .25s var(--seno),transform .35s var(--expo)}
+.etiqueta.on{opacity:1;transform:none}
+.etiqueta b{font:400 14px "Plex Mono",monospace;color:var(--ouro);margin-right:8px}
+.etiqueta small{display:block;margin-top:6px;font:400 14px "Spectral",serif;color:var(--marfim2);letter-spacing:0}
+.etiqueta .faixa{display:block;margin-top:10px;padding:8px 10px;border-left:2px solid var(--ouro);background:#1a1712;font:400 14px/1.35 "Plex Mono",monospace;color:var(--ouro-claro)}
+.etiqueta.fixa{pointer-events:none}
+.sombra-topo{position:absolute;inset:0;z-index:4;pointer-events:none;
+  background:linear-gradient(180deg,#070605cc 0%,#07060500 14%,#07060500 72%,#070605 100%)}
+.topo-txt{position:absolute;z-index:6;left:var(--m);bottom:clamp(36px,8svh,84px);width:min(600px,40vw)}
+.topo h1{font-size:clamp(36px,3.5vw,58px);line-height:1.03;text-transform:none;letter-spacing:.003em}
+.topo h1 .d{color:var(--ouro-claro)}
+.topo p{margin:18px 0 28px;color:var(--marfim2);max-width:46ch}
+.topo .acoes{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center}
+.topo .rotulo{margin:0 0 18px;max-width:none}
+.topo .rotulo .toque{display:none}
+/* entrada: livro e texto antes de 1 s; as estrelas saem da capa em seguida (JS) */
+.livro-n img{opacity:0;transform:translateY(22px) scale(1.015);transition:opacity 1s var(--seno) .05s,transform 1.3s var(--expo) .05s}
+.cascata>*{opacity:0;transform:translateY(16px);transition:opacity .8s var(--seno),transform 1s var(--expo);transition-delay:calc(.16s + var(--i,0) * .08s)}
+.pronto .livro-n img{opacity:1;transform:none}
+.pronto .cascata>*{opacity:1;transform:none}
+@media (max-width:1100px){
+  .topo{min-height:0;display:flex;flex-direction:column}
+  .cena{position:relative;height:58svh;min-height:440px}
+  .livro-n{left:50%;top:13%;height:64%}
+  .topo-txt{position:relative;left:auto;bottom:auto;width:auto;padding:0 var(--m) 60px}
+  .topo h1{font-size:clamp(28px,7.6vw,44px)}
+  .topo .cascata{display:flex;flex-direction:column}
+  .topo .cascata>p:not(.rotulo){order:4;margin:22px 0 0}
+  .topo .acoes{margin-top:18px}
+  .topo .rotulo .cursor{display:none}.topo .rotulo .toque{display:inline}
+  .mapa-topo .grupo-nome,.mapa-topo .est text{display:none}
+  .sombra-topo{background:linear-gradient(180deg,#070605cc 0%,#07060500 14%,#07060500 92%,#070605 100%)}
+}
+
+/* ---------- problema ---------- */
+.problema{padding-top:clamp(60px,9vw,140px);overflow:hidden;min-height:86svh;display:flex;align-items:center}
+.problema .largura{position:relative;z-index:1;width:100%}
+/* o ouro da capa acende junto com as palavras: saber o que vender é o que liga o dinheiro */
+.problema .macro{position:absolute;top:0;right:0;bottom:0;width:60vw;margin:0;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 14%,#000 56%);mask-image:linear-gradient(90deg,transparent 0%,transparent 14%,#000 56%)}
+.problema .macro img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;
+  filter:brightness(calc(.22 + .78 * var(--luz,0)));transform:translateY(calc((var(--rol,0) - .5) * -48px)) scale(1.1);will-change:transform,filter}
+@media (max-width:900px){
+  .problema{display:block;padding-top:0;min-height:0}
+  .problema .macro{position:relative;width:auto;height:62vw;margin:0 calc(-1 * var(--m)) 36px;
+    -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+}
+.problema .frase{font:400 clamp(30px,3.9vw,60px)/1.18 "Spectral",serif;max-width:21ch;margin:0;letter-spacing:-.005em}
+.problema .frase span{color:#4a4438;transition:color .35s linear}
+.problema .frase span.on{color:var(--marfim)}
+.problema .frase span.ouro.on{color:var(--ouro-claro)}
+.problema .apoio{margin:40px 0 0;max-width:44ch;color:var(--marfim2);font-size:clamp(18px,1.35vw,21px)}
+
+/* ---------- céu ---------- */
+.ceu{background:radial-gradient(120% 80% at 50% 0%,#17140f 0%,var(--tinta) 60%)}
+.ceu-cab{display:grid;grid-template-columns:1fr minmax(0,460px);gap:40px;align-items:end;margin-bottom:44px}
+.ceu-cab p{color:var(--marfim2);margin:0}
+.ceu-corpo{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);gap:clamp(20px,3vw,48px);align-items:start}
+.mapa{position:relative;border:1px solid var(--linha);border-radius:22px;overflow:hidden;
+  background:radial-gradient(90% 70% at 60% 40%,#1b1710 0%,#0b0a08 75%)}
+.mapa svg{display:block;width:100%;height:auto}
+.mapa .fundo circle{fill:#efe7d6}
+.mapa .aresta{stroke:var(--ouro-escuro);stroke-width:1.2;opacity:.55;transition:opacity .6s var(--seno),stroke .6s}
+.mapa .grupo-nome{font:600 19px "Barlow C",sans-serif;letter-spacing:.22em;fill:var(--apagado);text-transform:uppercase;transition:fill .6s}
+.estrela{cursor:pointer;outline:none}
+.estrela .halo{fill:var(--ouro);opacity:0;transition:opacity .5s var(--seno),r .5s var(--expo)}
+.estrela .nucleo{fill:var(--ouro-claro);transition:r .5s var(--expo),fill .4s}
+.estrela text{font:400 18px "Plex Mono",monospace;fill:var(--marfim2);transition:fill .4s}
+.estrela:hover .halo,.estrela:focus-visible .halo{opacity:.28}
+.estrela:hover text,.estrela:focus-visible text{fill:var(--ouro-claro)}
+.estrela.ativa .halo{opacity:.4}.estrela.ativa .nucleo{fill:#fff}
+.estrela.rota .halo{opacity:.34}.estrela.rota text{fill:var(--ouro-claro)}
+.mapa.foco .grupo:not(.sel) .aresta{opacity:.12}
+.mapa.foco .grupo:not(.sel) .estrela{opacity:.3}
+.mapa.foco .grupo.sel .grupo-nome{fill:var(--ouro-claro)}
+.rota-linha{fill:none;stroke:var(--ouro-claro);stroke-width:2;stroke-linecap:round;filter:drop-shadow(0 0 6px #d9b26a)}
+.circulos{position:absolute;left:18px;bottom:18px;display:flex;gap:10px;z-index:2}
+.circulos button{width:48px;height:48px;border-radius:50%;border:1px solid var(--linha);background:#0d0c0acc;color:var(--marfim2);
+  font:600 15px "Barlow C",sans-serif;letter-spacing:.06em;cursor:pointer;transition:border-color .4s,color .4s,box-shadow .4s}
+.circulos button[aria-pressed="true"]{border-color:var(--ouro);color:var(--ouro-claro);box-shadow:0 0 0 4px #d9b26a22}
+.legenda-mapa{position:absolute;right:18px;bottom:22px;font-size:14px;color:var(--apagado);z-index:2}
+/* no celular a legenda caía em cima dos círculos 01–04; lá o cartão logo abaixo do mapa já diz a forma escolhida */
+@media (max-width:700px){.legenda-mapa{display:none}}
+.painel{border:1px solid var(--linha);border-radius:22px;background:linear-gradient(180deg,var(--painel2),var(--painel));padding:clamp(22px,2.4vw,34px);min-height:100%}
+.painel h3{font-size:30px;text-transform:uppercase;margin:8px 0 16px}
+.pergunta{border:0;margin:0 0 18px;padding:0}
+.pergunta legend{font:600 17px/1.3 "Barlow C",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--marfim);margin-bottom:10px}
+.opcoes{display:flex;flex-wrap:wrap;gap:8px}
+.opcoes label{position:relative}
+.opcoes input{position:absolute;opacity:0;inset:0}
+.opcoes span{display:inline-block;padding:9px 14px;border:1px solid var(--linha);border-radius:999px;font-size:15px;line-height:1.25;color:var(--marfim2);cursor:pointer;transition:border-color .3s,color .3s,background .3s}
+.opcoes input:checked+span{border-color:var(--ouro);color:#1a1408;background:var(--ouro)}
+.opcoes input:focus-visible+span{outline:2px solid var(--ouro-claro);outline-offset:2px}
+.resultado{margin-top:6px;padding-top:18px;border-top:1px solid var(--linha);min-height:84px}
+.resultado .vazio{color:var(--apagado);margin:0}
+.resultado .erro{color:#f0a37a;margin:0}
+.resultado ol{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.resultado li button{all:unset;cursor:pointer;display:flex;gap:12px;align-items:baseline;color:var(--marfim)}
+.resultado li button:hover span{color:var(--ouro-claro)}
+.resultado li b{font:400 14px "Plex Mono",monospace;color:var(--ouro)}
+.cartao[hidden]{display:none}
+.cartao .num{font:600 96px/0.8 "Barlow C",sans-serif;color:transparent;-webkit-text-stroke:1px var(--ouro-escuro);float:right;margin:0 0 6px 12px}
+.cartao dl{margin:0;display:grid;gap:14px}
+.cartao dt{font:600 14px/1.1 "Barlow C",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ouro)}
+.cartao dd{margin:6px 0 0;font-size:17px;color:var(--marfim)}
+.cartao .preco{background:#0d0c0a;border-left:2px solid var(--ouro);padding:12px 14px;border-radius:0 10px 10px 0}
+.cartao .voltar{margin-top:20px;display:inline-block}
+
+/* ---------- fita ---------- */
+.fita{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+.bloco{position:relative;aspect-ratio:3/4;border-right:1px solid var(--linha);overflow:hidden;background:var(--painel)}
+.bloco:last-child{border-right:0}
+.bloco .indice{position:absolute;top:16px;right:18px;font:400 14px "Plex Mono",monospace;color:var(--apagado)}
+.bloco.numero{padding:clamp(18px,2vw,30px);display:flex;flex-direction:column;justify-content:space-between}
+.bloco.numero strong{font:500 clamp(64px,7vw,120px)/.9 "Barlow C",sans-serif;color:var(--ouro-claro);letter-spacing:-.01em}
+.bloco.numero p{margin:0;color:var(--marfim2);font-size:16px;line-height:1.45}
+.bloco.foto img{width:100%;height:100%;object-fit:cover;object-position:50% 0;transform:scale(1.04);transition:transform 1.4s var(--expo)}
+.bloco.foto:hover img{transform:scale(1.1)}
+.bloco.planilha{padding:clamp(16px,1.6vw,24px);font:400 14px/1.35 "Plex Mono",monospace;color:var(--marfim2);display:flex;flex-direction:column;justify-content:center;gap:10px}
+.bloco.planilha .lin{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;padding:10px 0;border-bottom:1px dashed var(--linha)}
+.bloco.planilha .lin b{color:var(--ouro);font-weight:400}
+.bloco.planilha .lin span{text-align:right;color:var(--marfim)}
+.bloco.planilha small{color:var(--apagado);font-size:14px}
+@media (max-width:1000px){.fita{grid-template-columns:repeat(2,1fr)}.bloco:nth-child(2n){border-right:0}.bloco{border-bottom:1px solid var(--linha)}}
+
+/* ---------- leque ---------- */
+.leque-cab{display:grid;grid-template-columns:1fr minmax(0,420px);gap:40px;align-items:end;margin-bottom:clamp(40px,6vw,80px)}
+.leque-cab p{margin:0;color:var(--marfim2)}
+.leque{position:relative;height:clamp(420px,46vw,700px);perspective:1800px}
+.folha{position:absolute;left:50%;top:0;width:clamp(210px,24vw,380px);aspect-ratio:2/3;margin-left:calc(clamp(210px,24vw,380px) / -2);
+  border:0;padding:0;background:none;cursor:zoom-in;transform-style:preserve-3d;will-change:transform;
+  box-shadow:0 40px 80px -30px #000,0 0 0 1px #ffffff14;border-radius:4px;overflow:hidden}
+.folha img{width:100%;height:100%;object-fit:cover}
+.folha:focus-visible{outline:2px solid var(--ouro-claro)}
+.leque .nota{position:absolute;left:0;right:0;bottom:-10px;text-align:center;color:var(--apagado);font-size:15px}
+/* a página ampliada aparece no máximo a 600 px: as imagens têm 900 px, nítidas numa tela retina */
+dialog.zoom{border:0;padding:0;background:transparent;max-width:min(92vw,600px);max-height:94svh}
+dialog.zoom::backdrop{background:#000d}
+dialog.zoom img{display:block;width:min(600px,92vw);height:auto;max-height:90svh;object-fit:contain}
+dialog.zoom button{position:absolute;top:10px;right:10px}
+
+/* ---------- plano ---------- */
+.plano-cab{max-width:900px;margin-bottom:56px}
+.plano-cab p{color:var(--marfim2);max-width:56ch}
+.trilho{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,28px);padding-top:56px}
+.trilho .base,.trilho .luz{position:absolute;top:18px;left:0;height:2px;width:100%;background:var(--linha)}
+.trilho .luz{background:linear-gradient(90deg,var(--ouro-escuro),var(--ouro-claro));transform-origin:left;transform:scaleX(var(--p,0));box-shadow:0 0 12px #d9b26a88}
+.semana{position:relative;padding:24px;border:1px solid var(--linha);border-radius:18px;background:var(--painel)}
+.semana::before{content:"";position:absolute;top:-44px;left:24px;width:12px;height:12px;border-radius:50%;background:var(--tinta);border:2px solid var(--ouro);box-shadow:0 0 0 5px var(--tinta)}
+.semana .rotulo{display:block;margin-bottom:10px}
+.semana h3{font-size:clamp(24px,2vw,30px);text-transform:uppercase;margin-bottom:12px}
+.semana p{margin:0;color:var(--marfim2);font-size:16px}
+@media (max-width:900px){.trilho{grid-template-columns:1fr;padding-top:0;padding-left:40px}.trilho .base,.trilho .luz{top:0;left:12px;width:2px;height:100%;transform-origin:top;transform:scaleY(var(--p,0))}.trilho .base{transform:none}.semana::before{top:28px;left:-34px}}
+
+/* ---------- hora + bônus ---------- */
+.hora{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+.calc{border:1px solid var(--linha);border-radius:22px;padding:clamp(22px,2.6vw,36px);background:linear-gradient(180deg,var(--painel2),var(--painel))}
+.calc .campos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.calc label{display:grid;gap:8px;font:600 14px/1.25 "Barlow C",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--marfim2)}
+.calc input,.calc select{width:100%;min-height:50px;border-radius:12px;border:1px solid var(--linha);background:#0d0c0a;color:var(--marfim);font:400 18px "Plex Mono",monospace;padding:0 14px}
+.calc input:focus,.calc select:focus{border-color:var(--ouro);outline:none}
+.calc .valor{margin-top:26px;padding-top:22px;border-top:1px solid var(--linha)}
+.calc .valor strong{display:block;font:500 clamp(54px,6vw,88px)/1 "Barlow C",sans-serif;color:var(--ouro-claro)}
+.calc .valor small{color:var(--apagado);font-size:15px}
+.calc .erro{color:#f0a37a;font-size:15px;min-height:1.4em;margin:10px 0 0}
+.bonus{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px}
+.bonus li{display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:start;padding:18px 0;border-bottom:1px solid var(--linha)}
+.bonus .n{font:500 44px/1 "Barlow C",sans-serif;color:transparent;-webkit-text-stroke:1px var(--ouro)}
+.bonus h3{font-size:24px;text-transform:uppercase;margin-bottom:6px}
+.bonus p{margin:0;color:var(--marfim2);font-size:16px}
+
+/* ---------- quem ---------- */
+.quem{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px)}
+.quem h3{font-size:26px;text-transform:uppercase;margin-bottom:14px;color:var(--ouro-claro)}
+.quem ul{margin:0;padding-left:20px;color:var(--marfim2)}
+.quem li{margin-bottom:8px}
+.quem p{margin:0;color:var(--marfim2)}
+@media (max-width:900px){.quem,.hora,.ceu-cab,.ceu-corpo,.leque-cab{grid-template-columns:1fr}.calc .campos{grid-template-columns:1fr}}
+
+/* ---------- oferta ---------- */
+.oferta{overflow:hidden;text-align:center}
+.fantasma{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:600 clamp(200px,34vw,560px)/.8 "Barlow C",sans-serif;color:transparent;-webkit-text-stroke:1px #d9b26a1c;pointer-events:none;user-select:none;white-space:nowrap}
+.anel{position:relative;margin:0 auto;width:min(760px,100%);padding:clamp(48px,6vw,90px) clamp(22px,5vw,80px);border-radius:999px/46%;}
+.anel::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;
+  background:conic-gradient(from var(--a,0deg),#8a6a35 0deg,#f6e3b0 50deg,#8a6a35 120deg,#3a3223 200deg,#d9b26a 290deg,#8a6a35 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  box-shadow:0 0 80px #d9b26a22}
+.anel::after{content:"";position:absolute;inset:8% 10%;border-radius:inherit;background:radial-gradient(closest-side,#d9b26a14,transparent);z-index:-1}
+.oferta .mini{width:min(140px,34vw);margin:6px auto 10px}
+.oferta .mini img{width:100%;height:auto;filter:drop-shadow(0 24px 30px #000)}
+.oferta .preco{font:500 clamp(84px,10vw,150px)/.9 "Barlow C",sans-serif;color:var(--ouro-claro);margin:8px 0 2px}
+.oferta .unico{font:600 15px/1 "Barlow C",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--marfim2)}
+.oferta ul{list-style:none;padding:0;margin:28px auto 30px;max-width:440px;text-align:left;display:grid;gap:10px}
+.oferta li{display:grid;grid-template-columns:22px 1fr;gap:10px;color:var(--marfim)}
+.oferta li::before{content:"✦";color:var(--ouro);font-size:14px;line-height:1.7}
+.garantia{max-width:46ch;margin:22px auto 0;color:var(--marfim2);font-size:16px}
+
+/* ---------- dúvidas + rodapé ---------- */
+.duvidas{max-width:900px;margin:0 auto}
+.duvidas details{border-bottom:1px solid var(--linha)}
+.duvidas summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font:600 clamp(20px,1.8vw,26px)/1.2 "Barlow C",sans-serif;letter-spacing:.03em;text-transform:uppercase}
+.duvidas summary::-webkit-details-marker{display:none}
+.duvidas summary::after{content:"+";color:var(--ouro);font-size:28px;line-height:1;transition:transform .4s var(--expo)}
+.duvidas details[open] summary::after{transform:rotate(45deg)}
+.duvidas details p{margin:0 0 22px;color:var(--marfim2);max-width:62ch}
+footer{padding:48px var(--m) 56px;border-top:1px solid var(--linha);color:var(--apagado);font-size:15px}
+footer .largura{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer strong{color:var(--marfim2);font-weight:400}
+
+/* registro 11 do senhor: animação só no topo. Do topo para baixo, tudo já está no lugar (nada surge, nada acompanha a rolagem);
+   o que se mexe embaixo é só resposta a quem usa (mapa, teste, calculadora, páginas que ampliam) */
+.surge{opacity:1;transform:none}
+html,body{overflow-x:clip}
+.topo.com-cartao .rotulo{opacity:0!important}
+.etiqueta.fixa{max-width:min(600px,calc(100vw - 48px))}
+.etiqueta.fixa .faixa{font-size:13px;margin-top:8px;padding:7px 10px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .palco,.letra,.livro img,.cascata>*,.surge{opacity:1!important;transform:none!important}
+  .palco img{clip-path:none!important}.linhas path{stroke-dashoffset:0!important}
+  .problema .frase span{color:var(--marfim)!important}
+}
+</style>
+<style>
+.idioma{display:inline-flex;gap:2px;margin-left:14px;border:1px solid rgba(233,189,92,.45);border-radius:999px;padding:2px;font:600 12px/1 system-ui,sans-serif;letter-spacing:.08em}
+.idioma a,.idioma span{padding:6px 9px;border-radius:999px;text-decoration:none;color:inherit}
+.idioma span{background:#e9bd5c;color:#111}
+.outra-lingua{margin:14px 0 0;font-size:14px;opacity:.85}.outra-lingua a{color:#e9bd5c}
+.legal-links{margin-top:10px;font-size:13px;opacity:.75}.legal-links a{color:inherit;margin-right:14px}
+.ck{position:fixed;left:16px;right:16px;bottom:16px;z-index:1000;max-width:560px;margin:0 auto;background:#161613;color:#EFEBE2;border:1px solid #2e2c26;border-radius:18px;padding:18px 20px;box-shadow:0 18px 50px rgba(0,0,0,.45);font:400 15px/1.45 system-ui,sans-serif}
+.ck[hidden]{display:none}.ck p{margin:0 0 12px}.ck a{color:#e9bd5c}.ck-b{display:flex;gap:10px;justify-content:flex-end}
+.ck-b button{font:600 14px system-ui,sans-serif;border-radius:999px;padding:9px 18px;border:1px solid #e9bd5c;cursor:pointer;background:#e9bd5c;color:#111}.ck-b .ck-no{background:transparent;color:#EFEBE2;border-color:#555}
+</style>
+</head>
+<body>
+<header class="barra" id="barra">
+  <a class="marca" href="#topo" translate="no">AI MONEY 2027</a>
+  <nav aria-label="Seções"><a href="#ceu">As 30 formas</a><a href="#dentro">Por dentro</a><a href="#plano">Plano de 30 dias</a><a href="#duvidas">Dúvidas</a></nav><div class="idioma" aria-label="Idioma"><span>PT</span><a href="es/" hreflang="es" lang="es">ES</a></div>
+  <a class="botao" href="#oferta">Comprar · 15 €</a>
+</header>
+
+<main>
+<section class="topo" id="topo" aria-labelledby="t1">
+  <div class="cena" id="cena">
+    <canvas class="poeira" id="poeira" aria-hidden="true" data-so-hero></canvas>
+    <div class="livro-n" id="livro-n"><img src="img/livro-noite.webp" alt="O livro AI MONEY 2027 em pé, visto de lado: lombada e capa de couro preto com o título e duas constelações em folha de ouro, sob um feixe de luz" width="805" height="1410" fetchpriority="high"></div>
+    <svg class="mapa-topo" id="mapa-topo" role="group" aria-label="As 30 formas como estrelas: escolha uma para ver o que é e quanto se cobra">
+      <defs><radialGradient id="brilho-estrela"><stop offset="0" stop-color="#ffe9b8" stop-opacity=".95"/><stop offset=".22" stop-color="#e6bf74" stop-opacity=".45"/><stop offset="1" stop-color="#d9b26a" stop-opacity="0"/></radialGradient></defs>
+    </svg>
+    <canvas class="lente" id="lente" aria-hidden="true" data-so-hero></canvas>
+    <div class="etiqueta" id="etiqueta" aria-live="polite"></div>
+    <div class="sombra-topo"></div>
+  </div>
+  <div class="topo-txt">
+    <div class="cascata">
+      <p class="rotulo" style="--i:0">Cada estrela é uma das 30 formas · <span class="cursor">passe o cursor</span><span class="toque">toque numa</span></p>
+      <h1 id="t1" style="--i:1">30 formas de ganhar dinheiro com IA. <span class="d">Com o que o mercado paga e a fonte de cada número.</span></h1>
+      <p style="--i:2">Escolha uma, use os 150 prompts prontos e siga o plano de 30 dias, de 1 a 2 horas por dia, até ter a sua primeira oferta pronta para vender.</p>
+      <div class="acoes" style="--i:3"><a class="botao" href="#oferta">Quero o guia por 15 € <span class="seta" aria-hidden="true">→</span></a><a class="link" href="#teste">Fazer o teste de 1 minuto</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="secao problema" id="problema" aria-label="O problema">
+  <figure class="macro" id="macro"><img src="img/macro-ouro.webp" alt="Detalhe da capa: as letras AI MONEY em folha de ouro sobre couro preto, com luz rasante" loading="lazy" width="2400" height="1350"></figure>
+  <div class="largura">
+    <p class="frase" id="frase">Todo mundo já usa IA. Quase ninguém ganha com ela. Não falta ferramenta: falta saber <em>o que vender, para quem e por quanto.</em></p>
+    <p class="apoio surge">A IA já faz o rascunho de quase tudo. Quem recebe é quem entrega o resultado: o site que a padaria usa, o vídeo que a loja anuncia, a planilha que alguém compra. Este guia mostra 30 desses resultados, com quem paga por eles e quanto paga.</p>
+  </div>
+</section>
+
+<section class="secao ceu" id="ceu" aria-labelledby="t-ceu">
+  <div class="largura">
+    <div class="ceu-cab">
+      <div><p class="rotulo surge">O céu das 30 formas</p><h2 id="t-ceu" class="surge" style="--i:1">Qual das 30 <em>combina com você?</em></h2></div>
+      <p class="surge" style="--i:2">Toque numa estrela para ver o que é, quem paga e quanto se cobra no Brasil, em Portugal e na Suíça, com a fonte. Ou responda às 4 perguntas do capítulo 3 e veja a sua rota acender.</p>
+    </div>
+    <div class="ceu-corpo">
+      <div class="mapa surge" id="mapa">
+        <svg id="ceu-svg" viewBox="0 0 1000 640" aria-label="Mapa das 30 formas em 4 constelações"></svg>
+        <div class="circulos" role="group" aria-label="Destacar uma constelação">
+          <button type="button" data-g="1" aria-pressed="false" title="Serviços para empresas">01</button>
+          <button type="button" data-g="2" aria-pressed="false" title="Produtos digitais">02</button>
+          <button type="button" data-g="3" aria-pressed="false" title="Conteúdo e canais">03</button>
+          <button type="button" data-g="4" aria-pressed="false" title="Negócios com IA no centro">04</button>
+        </div>
+        <p class="legenda-mapa mono" id="legenda-mapa">30 estrelas · 4 constelações</p>
+      </div>
+      <div class="painel surge" style="--i:1" id="painel">
+        <form id="teste" aria-labelledby="t-teste">
+          <p class="rotulo">Teste do capítulo 3</p>
+          <h3 id="t-teste">Por onde começar</h3>
+          <fieldset class="pergunta"><legend>1. Quanto tempo você tem por dia?</legend><div class="opcoes">
+            <label><input type="radio" name="q1" value="A"><span>Menos de 1 hora</span></label>
+            <label><input type="radio" name="q1" value="B"><span>De 1 a 3 horas</span></label>
+            <label><input type="radio" name="q1" value="C"><span>Mais de 3 horas</span></label></div></fieldset>
+          <fieldset class="pergunta"><legend>2. Você topa aparecer?</legend><div class="opcoes">
+            <label><input type="radio" name="q2" value="A"><span>De jeito nenhum</span></label>
+            <label><input type="radio" name="q2" value="B"><span>Em mensagens e reuniões</span></label>
+            <label><input type="radio" name="q2" value="C"><span>Em vídeo, sim</span></label></div></fieldset>
+          <fieldset class="pergunta"><legend>3. O que você já faz bem?</legend><div class="opcoes">
+            <label><input type="radio" name="q3" value="A"><span>Escrever e explicar</span></label>
+            <label><input type="radio" name="q3" value="B"><span>Montar coisas visuais</span></label>
+            <label><input type="radio" name="q3" value="C"><span>Mexer com programas</span></label>
+            <label><input type="radio" name="q3" value="D"><span>Conversar e vender</span></label></div></fieldset>
+          <fieldset class="pergunta"><legend>4. Você prefere receber como?</legend><div class="opcoes">
+            <label><input type="radio" name="q4" value="A"><span>Por projeto</span></label>
+            <label><input type="radio" name="q4" value="B"><span>Todo mês, do mesmo cliente</span></label>
+            <label><input type="radio" name="q4" value="C"><span>Vendendo um produto pronto</span></label></div></fieldset>
+          <div class="resultado" id="resultado" aria-live="polite"><p class="vazio">Responda às perguntas: as formas que combinam com você acendem no mapa.</p></div>
+        </form>
+        <div class="cartao" id="cartao" hidden aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="secao" aria-labelledby="t-fita" style="padding-left:0;padding-right:0">
+  <div class="largura" style="padding:0 var(--m);margin-bottom:40px"><p class="rotulo surge">O que você recebe</p><h2 id="t-fita" class="surge" style="--i:1">Os números <em>do guia</em></h2></div>
+  <div class="fita">
+    <div class="bloco numero surge" style="--i:0"><span class="indice">01</span><strong>30</strong><p>formas, cada uma numa página: o que é, quem paga, quanto se cobra, ferramentas, primeiro passo de hoje e o erro mais comum.</p></div>
+    <div class="bloco foto surge" style="--i:1"><img src="img/pg-forma.webp" alt="Página real da forma 01, Sites premium para pequenas empresas, com as faixas de preço do Brasil, de Portugal e da Suíça" loading="lazy" width="900" height="1350"></div>
+    <div class="bloco numero surge" style="--i:2"><span class="indice">02</span><strong>150</strong><p>prompts prontos, 5 para cada forma. Troque o que está entre colchetes e cole no ChatGPT, no Claude ou no Gemini.</p></div>
+    <div class="bloco foto surge" style="--i:3"><img src="img/pg-prompts.webp" alt="Página real do caderno de prompts com os prompts da forma 1" loading="lazy" width="900" height="1350"></div>
+    <div class="bloco numero surge" style="--i:4"><span class="indice">03</span><strong>3</strong><p>países com preço de mercado: Brasil, Portugal e Suíça. 47 faixas na planilha, cada uma com o link da fonte.</p></div>
+    <div class="bloco planilha surge" style="--i:5" aria-label="Exemplo da planilha: site simples">
+      <span class="rotulo">Site simples · planilha</span>
+      <div class="lin"><b>BR</b><span>R$ 500 – 3.000</span><small>InfinitePay</small></div>
+      <div class="lin"><b>PT</b><span>350 – 500 €</span><small>Zaask</small></div>
+      <div class="lin"><b>CH</b><span>CHF 900 – 6'400</span><small>Beyondweb</small></div>
+      <small>Faixas pesquisadas em dezembro de 2026.</small>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="dentro" aria-labelledby="t-dentro">
+  <div class="largura">
+    <div class="leque-cab">
+      <div><p class="rotulo surge">Por dentro</p><h2 id="t-dentro" class="surge" style="--i:1">Veja as páginas <em>antes de comprar</em></h2></div>
+      <p class="surge" style="--i:2">São páginas reais dos PDFs, como chegam para você: preto e dourado, sumário clicável e o link de cada fonte. Toque numa página para ver de perto.</p>
+    </div>
+    <div class="leque" id="leque">
+      <button class="folha" type="button" data-k="0" aria-label="Ampliar: sumário do e-book"><img src="img/pg-sumario.webp" alt="Sumário do e-book AI MONEY 2027" loading="lazy" width="900" height="1350"></button>
+      <button class="folha" type="button" data-k="1" aria-label="Ampliar: abertura do capítulo 1"><img src="img/pg-capitulo.webp" alt="Abertura do capítulo 1, Por que 2027 é diferente" loading="lazy" width="900" height="1350"></button>
+      <button class="folha" type="button" data-k="2" aria-label="Ampliar: página da forma 01"><img src="img/pg-forma.webp" alt="Página da forma 01 com faixas de preço e fontes" loading="lazy" width="900" height="1350"></button>
+      <button class="folha" type="button" data-k="3" aria-label="Ampliar: página do caderno de prompts"><img src="img/pg-prompts.webp" alt="Página do caderno de 150 prompts" loading="lazy" width="900" height="1350"></button>
+      <button class="folha" type="button" data-k="4" aria-label="Ampliar: página do checklist"><img src="img/pg-checklist.webp" alt="Página do checklist Estou pronto para 2027, com caixas para marcar" loading="lazy" width="900" height="1350"></button>
+    </div>
+  </div>
+  <dialog class="zoom" id="zoom" aria-label="Página ampliada"><img id="zoom-img" src="img/pg-forma.webp" alt=""><button class="botao" type="button" id="zoom-fechar">Fechar</button></dialog>
+</section>
+
+<section class="secao" id="plano" aria-labelledby="t-plano" style="background:linear-gradient(180deg,var(--tinta),#12100c 50%,var(--tinta))">
+  <div class="largura">
+    <div class="plano-cab"><p class="rotulo surge">Capítulo 12</p><h2 id="t-plano" class="surge" style="--i:1">30 dias, <em>1 a 2 horas por dia</em></h2>
+      <p class="surge" style="--i:2">No fim do mês: uma oferta pronta, 3 amostras e pelo menos 30 conversas iniciadas, ou um produto à venda. O plano funciona para qualquer uma das 30 formas.</p></div>
+    <div class="trilho" id="trilho">
+      <span class="base" aria-hidden="true"></span><span class="luz" aria-hidden="true"></span>
+      <article class="semana surge" style="--i:0"><span class="rotulo">Semana 1</span><h3>Escolher e montar a vitrine</h3><p>Faça o teste, escolha uma forma só, escreva a oferta numa frase, monte 3 pacotes com a planilha e uma vitrine mínima com contato.</p></article>
+      <article class="semana surge" style="--i:1"><span class="rotulo">Semana 2</span><h3>Fazer 3 amostras</h3><p>Liste 30 empresas, escolha as 3 com o problema mais visível e faça uma amostra para cada uma.</p></article>
+      <article class="semana surge" style="--i:2"><span class="rotulo">Semana 3</span><h3>Abordar 30 empresas</h3><p>6 mensagens por dia, uma a uma, com os modelos do bônus. Ou lance o seu produto para quem tem o problema.</p></article>
+      <article class="semana surge" style="--i:3"><span class="rotulo">Semana 4</span><h3>Fechar e pedir indicação</h3><p>Proposta com 3 pacotes, entrega com prazo escrito, uma frase sincera do cliente e uma indicação.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="secao" aria-labelledby="t-hora">
+  <div class="largura hora">
+    <div>
+      <p class="rotulo surge">Bônus · planilha "Quanto cobrar"</p>
+      <h2 id="t-hora" class="surge" style="--i:1">Quanto vale <em>a sua hora?</em></h2>
+      <p class="surge" style="--i:2;color:var(--marfim2)">Faça a conta com os seus números. A planilha faz a mesma conta e compara o seu preço com a faixa do mercado de cada serviço, no seu país.</p>
+      <form class="calc surge" style="--i:3" id="calc" novalidate aria-label="Calculadora do valor da hora">
+        <div class="campos">
+          <label>Quanto quer receber no mês<input id="c-meta" type="number" inputmode="decimal" min="0" step="50" placeholder="ex.: 2000"></label>
+          <label>Custos do mês<input id="c-custo" type="number" inputmode="decimal" min="0" step="10" placeholder="ex.: 150"></label>
+          <label>Imposto (%)<input id="c-imp" type="number" inputmode="decimal" min="0" max="60" step="1" placeholder="ex.: 6"></label>
+          <label>Horas que pode vender no mês<input id="c-horas" type="number" inputmode="decimal" min="1" step="1" placeholder="ex.: 40"></label>
+          <label>Moeda<select id="c-moeda"><option value="R$">Real (R$)</option><option value="€">Euro (€)</option><option value="CHF">Franco (CHF)</option></select></label>
+        </div>
+        <div class="valor"><small>A sua hora precisa valer pelo menos</small><strong id="c-res" aria-live="polite">R$ 57</strong><small>Conta: (o que quer receber + custos) ÷ (1 − imposto) ÷ horas.</small></div>
+        <p class="erro" id="c-erro" role="alert"></p>
+      </form>
+    </div>
+    <div>
+      <p class="rotulo surge">Junto com o e-book</p>
+      <ul class="bonus">
+        <li class="surge" style="--i:0"><span class="n">01</span><div><h3>Caderno de 150 prompts</h3><p>5 prompts para cada uma das 30 formas, em PDF de 42 páginas, prontos para copiar.</p></div></li>
+        <li class="surge" style="--i:1"><span class="n">02</span><div><h3>Planilha "Quanto cobrar"</h3><p>47 faixas de preço do Brasil, de Portugal e da Suíça com o link da fonte, e a calculadora de pacotes.</p></div></li>
+        <li class="surge" style="--i:2"><span class="n">03</span><div><h3>10 mensagens de primeira abordagem</h3><p>Modelos para WhatsApp, e-mail e DM, com as regras para não virar spam.</p></div></li>
+        <li class="surge" style="--i:3"><span class="n">04</span><div><h3>Checklist "Estou pronto para 2027?"</h3><p>20 perguntas para marcar, a sua pontuação e um plano para cada resultado.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="secao" aria-label="Para quem é e quem escreve">
+  <div class="largura quem">
+    <div class="surge"><h3>É para você se</h3><ul><li>quer uma segunda renda e tem de 1 a 2 horas por dia para isso;</li><li>tem medo de ficar para trás e quer começar por algo concreto;</li><li>é freelancer e quer saber quanto o mercado paga;</li><li>tem um negócio e quer fazer sozinho o que hoje paga caro.</li></ul></div>
+    <div class="surge" style="--i:1"><h3>Não é para você se</h3><p>procura dinheiro sem trabalho. Isso não existe, nem com IA. O plano pede de 1 a 2 horas por dia durante 30 dias.</p></div>
+    <div class="surge" style="--i:2"><h3>Quem escreve</h3><p>Nós somos a <span translate="no">Kinora Studio</span>, um estúdio na Suíça que faz sites, anúncios e motion com IA todos os dias. Este guia é o caminho que usamos dentro do estúdio, escrito para quem está começando.</p></div>
+  </div>
+</section>
+
+<section class="secao oferta" id="oferta" aria-labelledby="t-oferta">
+  <span class="fantasma" aria-hidden="true">2027</span>
+  <div class="anel surge" id="anel">
+    <p class="rotulo" translate="no">AI MONEY 2027</p>
+    <div class="mini"><img src="img/livro-noite.webp" alt="" loading="lazy" width="805" height="1410"></div>
+    <h2 id="t-oferta" class="preco">15 €</h2>
+    <p class="unico">Pagamento único · tudo incluído</p>
+    <ul>
+      <li>E-book AI MONEY 2027: 72 páginas, 30 formas e o plano de 30 dias</li>
+      <li>Caderno de 150 prompts</li>
+      <li>Planilha "Quanto cobrar" (Brasil, Portugal, Suíça)</li>
+      <li>10 mensagens de primeira abordagem</li>
+      <li>Checklist "Estou pronto para 2027?"</li>
+    </ul>
+    <a class="botao" href="https://buy.stripe.com/eVq5kC7UO7jeehsaLI1Jm06" id="comprar">Comprar por 15 € · download na hora <span class="seta" aria-hidden="true">→</span></a>
+    <p class="outra-lingua">¿Prefieres en español? <a href="https://buy.stripe.com/14AaEW5MGeLG3CO9HE1Jm07" lang="es">Compra la versión en español (15 €)</a></p>
+    <p class="garantia"><b>7 dias de garantia.</b> Leia, teste os prompts, faça a primeira semana do plano. Se não for para você, escreva para hello@kinorastudio.ch e devolvemos os 15 €. Sem perguntas.</p>
+  </div>
+</section>
+
+<section class="secao" id="duvidas" aria-labelledby="t-duvidas">
+  <div class="duvidas">
+    <p class="rotulo surge">Dúvidas</p><h2 id="t-duvidas" class="surge" style="--i:1;margin-bottom:28px">Antes de <em>comprar</em></h2>
+    <details><summary>É mais um e-book de renda extra?</summary><p>Não do jeito que você já viu. Cada forma traz o que o mercado paga no Brasil, em Portugal e na Suíça, com o link da fonte, quem paga, as ferramentas e o primeiro passo para fazer hoje. Onde não achamos fonte confiável, o guia diz isso e ensina a medir o seu mercado.</p></details>
+    <details><summary>Preciso saber programar?</summary><p>Não. As formas que mexem com sites e automação explicam o caminho com ferramentas visuais, e os prompts fazem o resto do rascunho.</p></details>
+    <details><summary>Preciso pagar ferramentas?</summary><p>Para começar, não. A maioria das ferramentas citadas tem versão grátis ou de teste. Pague só quando um cliente justificar.</p></details>
+    <details><summary>Vocês prometem quanto eu vou ganhar?</summary><p>Não. Resultados dependem do seu esforço, do seu mercado e de fatores que ninguém controla. O que o guia entrega é o caminho: escolher uma forma e ter a sua primeira oferta pronta em 30 dias, se você fizer o plano.</p></details>
+    <details><summary>Funciona no Brasil, em Portugal e na Suíça?</summary><p>Sim. As faixas de preço vêm separadas por país, cada uma com a fonte e a data da pesquisa (dezembro de 2026).</p></details>
+    <details><summary>Como eu recebo?</summary><p>Na hora: logo depois do pagamento aparece o link para baixar o e-book e três bônus em PDF, e a planilha em Excel, que abre também no Google Planilhas e no Numbers.</p></details>
+    <details><summary>E se não for para mim?</summary><p>Em até 7 dias, escreva para hello@kinorastudio.ch e devolvemos os 15 €. Sem perguntas.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="largura">
+    <p><strong translate="no">AI MONEY 2027</strong> · <span translate="no">Kinora Studio</span>, Suíça</p>
+    <p><strong>Resultados dependem do seu esforço. Não prometemos ganhos.</strong> As faixas de preço são de mercado, pesquisadas em dezembro de 2026, com a fonte de cada número; não são promessa de faturamento.</p>
+  </div>
+<div class="largura legal-links"><a href="../creative-kit/legal/imprint.html?lang=pt">Impressum</a><a href="../creative-kit/legal/privacy.html?lang=pt">Privacidade</a><a href="../creative-kit/legal/terms.html?lang=pt">Termos</a><a href="#" data-ck-open>Cookies</a></div></footer>
+
+<script type="application/json" id="kinora-teste">[
+ {"nome":"estrela do topo abre o cartão da forma","passos":[{"esperar":3200},{"clicar":"#topo-estrela-2"},{"esperar":900},{"visivel":"#cartao"},{"texto":["#cartao","Vídeos publicitários"]}]},
+ {"nome":"estrela do mapa abre o cartão da forma","passos":[{"rolar":"#ceu"},{"esperar":600},{"clicar":"#estrela-1"},{"esperar":400},{"visivel":"#cartao"},{"texto":["#cartao","Sites premium"]}]},
+ {"nome":"teste acende a rota","passos":[{"rolar":"#ceu"},{"clicar":"#teste input[name=q4][value=C]"},{"clicar":"#teste input[name=q1][value=A]"},{"esperar":500},{"muda":"#resultado"},{"conta":[".estrela.rota",3]}]},
+ {"nome":"calculadora recalcula","passos":[{"rolar":"#calc"},{"preencher":["#c-horas","20"]},{"esperar":300},{"texto":["#c-res","114"]}]},
+ {"nome":"página amplia","passos":[{"rolar":"#dentro"},{"esperar":600},{"clicar":".folha[data-k='2']"},{"esperar":400},{"visivel":"#zoom"}]}
+]</script>
+<div id="ck" class="ck" role="dialog" aria-live="polite" hidden><p>Usamos o pixel da Meta para medir nossos anúncios, só se você aceitar. Nada é guardado antes da sua escolha. <a href="../creative-kit/legal/privacy.html?lang=pt">Privacidade</a></p><div class="ck-b"><button type="button" class="ck-no" id="ckNo">Recusar</button><button type="button" id="ckYes">Aceitar</button></div></div>
+<script src="formas.js"></script>
+<script src="consent.js"></script>
+<script>
+(function(){
+const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = (s, r=document) => r.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
+
+/* ---------- entrada: livro e texto antes de 1 s; as estrelas saem da capa logo depois ---------- */
+const livroImg = $("#livro-n img");
+let foi = false;
+function abrir(){ if (foi) return; foi = true; document.body.classList.add("pronto"); iniciarCeu(); }
+(livroImg.decode ? livroImg.decode().catch(()=>{}) : Promise.resolve()).then(() => requestAnimationFrame(abrir));
+setTimeout(abrir, 900);
+
+/* ---------- barra ---------- */
+const barra = $("#barra");
+
+/* ---------- surge ao rolar ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("visto"); io.unobserve(e.target); } }), {rootMargin:"0px 0px -10% 0px"});
+$$(".surge").forEach(el => io.observe(el));
+
+/* ---------- frase que acende ---------- */
+const frase = $("#frase");
+(function(){
+  const html = [];
+  frase.childNodes.forEach(n => {
+    const ouro = n.nodeType === 1;
+    (n.textContent).split(/(\s+)/).forEach(w => { if (!w) return; html.push(/\s/.test(w) ? w : '<span class="' + (ouro ? "ouro" : "") + '">' + w + "</span>"); });
+  });
+  frase.innerHTML = html.join("");
+})();
+const palavras = $$("span", frase);
+const macro = $("#macro");
+// frase acesa, ouro aceso e linha do plano inteira desde o início (registro 11: animação só no topo)
+palavras.forEach(s => s.classList.add("on"));
+macro.style.setProperty("--luz", "1"); macro.style.setProperty("--rol", ".5");
+$("#trilho").style.setProperty("--p", "1");
+
+/* ---------- parallax de cursor e rolagem no topo ---------- */
+let mx = 0, my = 0, cx = 0, cy = 0;
+const fino = matchMedia("(pointer:fine)").matches;
+if (fino && !reduz) addEventListener("pointermove", e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+
+/* ---------- leque ---------- */
+const folhas = $$(".folha"), leque = $("#leque");
+const trilho = $("#trilho");
+function prog(el, a, b){ const r = el.getBoundingClientRect(); const h = innerHeight; return Math.min(1, Math.max(0, (h * a - r.top) / (r.height + h * b))); }
+function quadro(){
+  const y = scrollY;
+  barra.classList.toggle("cheia", y > 40);
+  cx += (mx - cx) * .06; cy += (my - cy) * .06;
+  if (!reduz){
+    const yt = Math.min(y, innerHeight);
+    livroN.style.transform = "translateX(-50%) translate3d(" + (-cx * 14).toFixed(2) + "px," + (-cy * 10 - yt * .1).toFixed(2) + "px,0)";
+    svgT.style.transform = "translate3d(" + (-cx * 28).toFixed(2) + "px," + (-cy * 18 - yt * .24).toFixed(2) + "px,0)";
+    parX = -cx * 8; parY = -cy * 6 - yt * .04;
+    const abre = 1; // leque já aberto (sem animação de rolagem fora do topo)
+    folhas.forEach((f, k) => {
+      const d = k - 2, w = f.offsetWidth;
+      f.style.transform = "translateX(" + (d * w * .62 * abre) + "px) translateZ(" + (-Math.abs(d) * 90 * abre) + "px) rotateY(" + (-d * 16 * abre) + "deg) rotateZ(" + (d * 2.2 * abre) + "deg)";
+      f.style.zIndex = 10 - Math.abs(d);
+    });
+  } else {
+    folhas.forEach((f, k) => { const d = k - 2; f.style.transform = "translateX(" + (d * f.offsetWidth * .62) + "px)"; f.style.zIndex = 10 - Math.abs(d); });
+  }
+  requestAnimationFrame(quadro);
+}
+requestAnimationFrame(quadro);
+
+/* ---------- zoom das páginas ---------- */
+const zoom = $("#zoom"), zimg = $("#zoom-img");
+folhas.forEach(f => f.addEventListener("click", () => { const i = $("img", f); zimg.src = i.src; zimg.alt = i.alt; zoom.showModal(); }));
+$("#zoom-fechar").addEventListener("click", () => zoom.close());
+zoom.addEventListener("click", e => { if (e.target === zoom) zoom.close(); });
+
+/* ---------- o céu das 30 formas ---------- */
+const P = {1:[90,128],2:[175,84],3:[262,138],4:[345,98],5:[318,196],6:[222,226],7:[128,258],8:[214,306],9:[328,286],10:[400,206],
+  11:[590,98],12:[682,64],13:[772,116],14:[862,84],15:[924,174],16:[832,226],17:[722,206],18:[630,256],
+  19:[112,436],20:[204,404],21:[294,454],22:[386,424],23:[336,546],24:[192,566],
+  25:[584,426],26:[684,394],27:[794,436],28:[904,404],29:[862,536],30:[702,566]};
+const E = {1:[[1,2],[2,3],[3,4],[4,10],[10,9],[9,8],[8,7],[7,6],[6,3],[6,5],[5,10],[7,1]],
+  2:[[11,12],[12,13],[13,14],[14,15],[15,16],[16,17],[17,13],[17,18],[18,11]],
+  3:[[19,20],[20,21],[21,22],[22,23],[23,24],[24,19],[21,23]],
+  4:[[25,26],[26,27],[27,28],[28,29],[29,30],[30,25],[27,30]]};
+const NOMES = {1:["Serviços · 1–10",64,40],2:["Produtos digitais · 11–18",570,28],3:["Conteúdo e canais · 19–24",84,372],4:["Negócios com IA · 25–30",560,356]};
+const NS = "http://www.w3.org/2000/svg", svg = $("#ceu-svg"), mapa = $("#mapa");
+const mk = (t, a, pai) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (pai) pai.appendChild(e); return e; };
+let sem = 7; const rnd = () => (sem = (sem * 16807) % 2147483647) / 2147483647;
+const fundo = mk("g", {class:"fundo", "aria-hidden":"true"}, svg);
+for (let i = 0; i < 170; i++) mk("circle", {cx:(rnd()*1000).toFixed(1), cy:(rnd()*640).toFixed(1), r:(rnd()*1.1+.2).toFixed(2), opacity:(rnd()*.35+.05).toFixed(2)}, fundo);
+const F = {}; (window.FORMAS || []).forEach(f => F[f.n] = f);
+const grupos = {};
+for (const g in E){
+  const gr = mk("g", {class:"grupo", "data-g":g}, svg); grupos[g] = gr;
+  E[g].forEach(([a,b]) => mk("line", {class:"aresta", x1:P[a][0], y1:P[a][1], x2:P[b][0], y2:P[b][1]}, gr));
+  const nm = mk("text", {class:"grupo-nome", x:NOMES[g][1], y:NOMES[g][2]}, gr); nm.textContent = NOMES[g][0];
+}
+const rotaG = mk("g", {"aria-hidden":"true"}, svg);
+Object.keys(P).forEach(k => {
+  const n = +k, f = F[n] || {t:"Forma " + n, g:1};
+  const gr = grupos[f.g] || grupos[1];
+  const s = mk("g", {class:"estrela", id:"estrela-" + n, tabindex:"0", role:"button", "aria-label":"Forma " + n + ": " + f.t, "data-n":n}, gr);
+  const r0 = 4 + ((n * 7) % 5) * .9;
+  mk("circle", {cx:P[n][0], cy:P[n][1], r:27, fill:"transparent"}, s);
+  mk("circle", {class:"halo", cx:P[n][0], cy:P[n][1], r:r0 * 4.2}, s);
+  mk("circle", {class:"nucleo", cx:P[n][0], cy:P[n][1], r:r0}, s);
+  const tx = mk("text", {x:P[n][0] + r0 + 6, y:P[n][1] - r0 - 2}, s); tx.textContent = String(n).padStart(2, "0");
+  s.addEventListener("click", () => mostrar(n));
+  s.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); mostrar(n); } });
+});
+const cartao = $("#cartao"), teste = $("#teste"), legenda = $("#legenda-mapa");
+const GN = {1:"Serviços para empresas",2:"Produtos digitais",3:"Conteúdo e canais",4:"Negócios com IA no centro"};
+function mostrar(n){
+  const f = F[n]; if (!f) return;
+  $$(".estrela.ativa").forEach(e => e.classList.remove("ativa"));
+  $("#estrela-" + n).classList.add("ativa");
+  cartao.innerHTML = '<span class="num" aria-hidden="true">' + String(n).padStart(2, "0") + '</span><p class="rotulo">' + GN[f.g] + ' · forma ' + String(n).padStart(2, "0") + '</p><h3>' + f.t + '</h3>' +
+    '<dl><div><dt>O que é</dt><dd>' + f.oque + '</dd></div><div><dt>Quem paga</dt><dd>' + f.quem + '</dd></div>' +
+    '<div class="preco"><dt>Quanto se cobra</dt><dd>' + f.quanto + '</dd></div><div><dt>Primeiro passo hoje</dt><dd>' + f.passo + '</dd></div></dl>' +
+    '<a class="link voltar" href="#teste" id="voltar">Voltar ao teste</a>';
+  teste.hidden = true; cartao.hidden = false;
+  $("#voltar").addEventListener("click", e => { e.preventDefault(); cartao.hidden = true; teste.hidden = false; $$(".estrela.ativa").forEach(x => x.classList.remove("ativa")); });
+  if (innerWidth < 900) cartao.scrollIntoView({behavior: reduz ? "auto" : "smooth", block:"start"});
+}
+$$(".circulos button").forEach(b => b.addEventListener("click", () => {
+  const on = b.getAttribute("aria-pressed") !== "true";
+  $$(".circulos button").forEach(x => x.setAttribute("aria-pressed", "false"));
+  Object.values(grupos).forEach(g => g.classList.remove("sel"));
+  if (on){ b.setAttribute("aria-pressed", "true"); grupos[b.dataset.g].classList.add("sel"); mapa.classList.add("foco"); legenda.textContent = GN[b.dataset.g]; }
+  else { mapa.classList.remove("foco"); legenda.textContent = "30 estrelas · 4 constelações"; }
+}));
+/* regras do capítulo 3 (mesma tabela do livro) */
+const REGRAS = [
+  [{q4:"C"}, [11,12,14,18]], [{q4:"B", q3:"C"}, [7,9,8]], [{q4:"B", q3:"B"}, [4,28]], [{q4:"A", q3:"B"}, [1,2,3]],
+  [{q3:"A"}, [5,6,23]], [{q3:"D"}, [26,27,10]], [{q2:"A", q1:"C"}, [19,20,17]], [{q2:"C"}, [22,27,15]], [{q1:"A"}, [12,16,29]]];
+function avaliar(){
+  const r = {}; ["q1","q2","q3","q4"].forEach(q => { const i = $('input[name="' + q + '"]:checked', teste); if (i) r[q] = i.value; });
+  const cont = {}; let linhas = 0;
+  REGRAS.forEach(([cond, fs]) => { if (Object.keys(cond).every(q => r[q] === cond[q])){ linhas++; fs.forEach(n => cont[n] = (cont[n] || 0) + 1); } });
+  const res = $("#resultado");
+  $$(".estrela.rota").forEach(e => e.classList.remove("rota")); rotaG.innerHTML = "";
+  const resp = Object.keys(r).length;
+  if (!linhas){ res.innerHTML = '<p class="vazio">' + (resp < 4 ? "Responda às perguntas: as formas que combinam com você acendem no mapa." : "Nenhuma linha da tabela combinou. Escolha a forma que você teria vontade de fazer num sábado de manhã: toque nas estrelas para comparar.") + "</p>"; return; }
+  const max = Math.max(...Object.values(cont));
+  const lista = Object.keys(cont).map(Number).sort((a, b) => cont[b] - cont[a] || a - b).slice(0, 6);
+  res.innerHTML = '<p class="rotulo">' + linhas + (linhas > 1 ? " linhas" : " linha") + ' da tabela combinaram</p><ol>' +
+    lista.map(n => '<li><button type="button" data-n="' + n + '"><b>' + String(n).padStart(2, "0") + '</b><span>' + F[n].t + (cont[n] === max && max > 1 ? " · aparece " + max + " vezes" : "") + '</span></button></li>').join("") + "</ol>";
+  $$("button[data-n]", res).forEach(b => b.addEventListener("click", () => mostrar(+b.dataset.n)));
+  lista.forEach(n => $("#estrela-" + n).classList.add("rota"));
+  const pts = lista.map(n => P[n]).sort((a, b) => a[0] - b[0]);
+  if (pts.length > 1){
+    const d = "M" + pts.map(p => p[0] + " " + p[1]).join(" L");
+    const path = mk("path", {class:"rota-linha", d}, rotaG);
+    const L = path.getTotalLength(); path.style.strokeDasharray = L; path.style.strokeDashoffset = reduz ? 0 : L;
+    if (!reduz) requestAnimationFrame(() => { path.style.transition = "stroke-dashoffset 1.4s cubic-bezier(.5,0,.5,1)"; path.style.strokeDashoffset = 0; });
+  }
+}
+teste.addEventListener("change", avaliar);
+teste.addEventListener("reset", () => setTimeout(avaliar, 0));
+teste.addEventListener("submit", e => {
+  e.preventDefault();
+  const falta = ["q1","q2","q3","q4"].filter(q => !$('input[name="' + q + '"]:checked', teste)).length;
+  if (falta) $("#resultado").innerHTML = '<p class="erro" role="alert">Falta' + (falta > 1 ? "m " + falta + " perguntas" : " 1 pergunta") + ': responda às 4 para ver as formas que combinam com você.</p>';
+  else avaliar();
+});
+
+/* ---------- calculadora ---------- */
+const cal = id => $("#" + id);
+function conta(){
+  const meta = parseFloat(cal("c-meta").value), custo = parseFloat(cal("c-custo").value) || 0, imp = parseFloat(cal("c-imp").value) || 0, horas = parseFloat(cal("c-horas").value), moeda = cal("c-moeda").value;
+  const erro = cal("c-erro");
+  if (!(meta >= 0) || !(horas > 0)){ erro.textContent = "Preencha quanto quer receber e quantas horas pode vender (mais que zero)."; cal("c-res").textContent = "—"; return; }
+  if (imp >= 100 || imp < 0){ erro.textContent = "O imposto precisa estar entre 0 e 99 %."; cal("c-res").textContent = "—"; return; }
+  erro.textContent = "";
+  const v = (meta + custo) / (1 - imp / 100) / horas;
+  const s = Math.round(v).toLocaleString(moeda === "€" ? "pt-PT" : moeda === "CHF" ? "de-CH" : "pt-BR");
+  cal("c-res").textContent = moeda === "€" ? s + " €" : moeda + " " + s;
+}
+// valores de exemplo entram pelo script: "limpar" o formulário deixa os campos vazios e a conta pede os números
+[["c-meta", 2000], ["c-custo", 150], ["c-imp", 6], ["c-horas", 40]].forEach(([id, v]) => { if (cal(id).value === "") cal(id).value = v; });
+$("#calc").addEventListener("input", conta);
+$("#calc").addEventListener("reset", () => setTimeout(() => { cal("c-res").textContent = "—"; }, 0));
+$("#calc").addEventListener("submit", e => { e.preventDefault(); conta(); });
+conta();
+
+/* ---------- anel da oferta ---------- */
+const anel = $("#anel"); let ang = 0;
+anel.style.setProperty("--a", "38deg"); // anel parado (registro 11: animação só no topo)
+
+/* ---------- o céu do topo: as 30 estrelas saem da capa e viram o mapa ---------- */
+const cena = $("#cena"), tela = $("#poeira"), ctx = tela.getContext("2d"), svgT = $("#mapa-topo"), livroN = $("#livro-n"), etiqueta = $("#etiqueta");
+const toque = matchMedia("(pointer:coarse)").matches;
+const gDe = n => n <= 10 ? 1 : n <= 18 ? 2 : n <= 24 ? 3 : 4;
+const GNT = {1:"Serviços · 01–10", 2:"Produtos · 11–18", 3:"Conteúdo · 19–24", 4:"Negócios · 25–30"};
+const pad = n => String(n).padStart(2, "0");
+let W = 0, H = 0, DPR = 1, pc = true, parX = 0, parY = 0, t0 = 0, poeira = [], motes = [], feixe = null, feixeTela = null, atual = 0, montado = false, vivo = true;
+// plano da frente: brilhos grandes e fora de foco (lente) · plano de trás: luzes quentes desfocadas atrás do livro
+const lente = $("#lente"), lctx = lente.getContext("2d");
+let frente = [], luzesFundo = [], disco = null, mexeu = false;
+function fazerDisco(){
+  disco = document.createElement("canvas"); disco.width = disco.height = 256;
+  const d = disco.getContext("2d"), g = d.createRadialGradient(128, 128, 0, 128, 128, 128);
+  g.addColorStop(0, "rgba(255,206,150,1)"); g.addColorStop(.55, "rgba(255,196,130,.55)"); g.addColorStop(.82, "rgba(255,190,120,.22)"); g.addColorStop(1, "rgba(255,190,120,0)");
+  d.fillStyle = g; d.fillRect(0, 0, 256, 256);
+}
+// frase curta do preço para o cartão do topo: o primeiro trecho do "quanto se cobra", sem a fonte entre parênteses
+function curto(n){
+  const q = F[n] && F[n].quanto; if (!q) return "";
+  const d = document.createElement("div"); d.innerHTML = q;
+  let s = d.textContent.replace(/\s+/g, " ").trim();
+  const cortes = [s.indexOf(";"), s.indexOf(" ("), s.indexOf(". ")].filter(i => i > 0);
+  if (cortes.length) s = s.slice(0, Math.min(...cortes));
+  if (s.length > 94) s = s.slice(0, s.lastIndexOf(" ", 92)) + "…";
+  const fonte = d.querySelector("a");
+  return [s, fonte ? fonte.textContent.trim() : ""];
+}
+function alvo(n){
+  const x = P[n][0], y = P[n][1], g = gDe(n);
+  if (pc){
+    if (g === 1) return [.045 + (x - 90) / 310 * .23, .15 + (y - 84) / 222 * .24];
+    if (g === 3) return [.318 + (x - 112) / 274 * .15, .17 + (y - 404) / 162 * .21];
+    if (g === 2) return [.875 + (y - 64) / 192 * .08, .2 + (x - 590) / 334 * .28];
+    return [.875 + (y - 394) / 172 * .08, .61 + (x - 584) / 320 * .26];
+  }
+  if (g === 1) return [.035 + (y - 84) / 222 * .11, .17 + (x - 90) / 310 * .60];
+  if (g === 2) return [.85 + (y - 64) / 192 * .11, .17 + (x - 590) / 334 * .33];
+  if (g === 4) return [.85 + (y - 394) / 172 * .11, .55 + (x - 584) / 320 * .25];
+  return [.25 + (x - 112) / 274 * .5, .845 + (y - 404) / 162 * .1];
+}
+function gerador(s){ return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+function medir(){
+  const r = cena.getBoundingClientRect();
+  W = r.width; H = r.height; DPR = Math.min(2, devicePixelRatio || 1); pc = innerWidth > 1100;
+  tela.width = Math.round(W * DPR); tela.height = Math.round(H * DPR);
+  svgT.setAttribute("viewBox", "0 0 " + W.toFixed(1) + " " + H.toFixed(1));
+  const rr = gerador(11);
+  poeira = Array.from({length: Math.round(W * H / 3600)}, () => {
+    const x = rr() * W, y = rr() * H, grande = rr() > .88;
+    return {x, y, r: grande ? 1 + rr() * .9 : .35 + rr() * .65, a: .08 + rr() * .5, quente: rr() < .2, fase: rr() * 6.283, vel: .25 + rr() * .8, pisca: rr() < .3,
+      // sob o texto (canto de baixo à esquerda) a poeira some para não sujar a leitura
+      sob: pc && x < W * .46 && y > H * .46};
+  });
+  // feixe: vem do alto à direita, a mesma direção da luz que bate na capa no render
+  const ox = W * .97, oy = -H * .18, ax = pc ? W * .56 : W * .42, ay = pc ? H * .62 : H * .58;
+  feixe = {ox, oy, ang: Math.atan2(ay - oy, ax - ox), L: Math.hypot(ax - ox, ay - oy) * 1.15, w0: pc ? 30 : 16, w1: pc ? 330 : 170};
+  feixeTela = document.createElement("canvas"); feixeTela.width = tela.width; feixeTela.height = tela.height;
+  const fc = feixeTela.getContext("2d"); fc.setTransform(DPR, 0, 0, DPR, 0, 0); fc.translate(feixe.ox, feixe.oy); fc.rotate(feixe.ang);
+  // o feixe é uma soma de halos macios ao longo do eixo (sem fatias: nenhuma linha dura aparece)
+  fc.globalCompositeOperation = "lighter";
+  const N = 70, passo = feixe.L / (N - 1);
+  for (let i = 0; i < N; i++){
+    const s = i / (N - 1), x = s * feixe.L, w = feixe.w0 + (feixe.w1 - feixe.w0) * s;
+    const a = Math.min(1, intensidade(s) * passo / w * 1.25);
+    const gr = fc.createRadialGradient(x, 0, 0, x, 0, w);
+    gr.addColorStop(0, "rgba(255,214,160," + a.toFixed(4) + ")"); gr.addColorStop(.45, "rgba(255,214,160," + (a * .55).toFixed(4) + ")"); gr.addColorStop(1, "rgba(255,214,160,0)");
+    fc.fillStyle = gr; fc.fillRect(x - w, -w, 2 * w, 2 * w);
+  }
+  const rm = gerador(23);
+  motes = Array.from({length: pc ? 120 : 60}, () => novoMote(rm, true));
+  // lente da frente e luzes do fundo (fora da área do texto, para não sujar a leitura)
+  lente.width = tela.width; lente.height = tela.height;
+  if (!disco) fazerDisco();
+  const rb = gerador(41), livre = (x, y) => !(pc && x < W * .47 && y > H * .40);
+  frente = []; let tent = 0;
+  while (frente.length < (pc ? 10 : 6) && tent++ < 400){
+    const x = rb() * W, y = rb() * H; if (!livre(x, y)) continue;
+    frente.push({x, y, r: (pc ? 46 : 30) + rb() * (pc ? 110 : 60), a: .05 + rb() * .07, vx: (rb() - .5) * 9, vy: -2 - rb() * 5, f: .0004 + rb() * .0008, ph: rb() * 6.283});
+  }
+  luzesFundo = Array.from({length: pc ? 8 : 5}, () => ({x: W * (pc ? .5 + rb() * .48 : rb()), y: H * (.04 + rb() * .5), r: (pc ? 60 : 36) + rb() * (pc ? 90 : 50), a: .035 + rb() * .045}));
+}
+function intensidade(s){ return .42 * Math.pow(1 - s, 1.15) * Math.min(1, s / .06); }
+function novoMote(rr, solto){
+  const s = solto ? rr() : rr() * .25;
+  return {s, d: (rr() - .5) * 1.6, vs: .006 + rr() * .012, vd: (rr() - .5) * .02, r: .5 + rr() * 1.6, a: .35 + rr() * .6, f: .0006 + rr() * .0018, ph: rr() * 6.283, rr};
+}
+function desenhar(t, dt){
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H);
+  const k = reduz ? 1 : Math.min(1, Math.max(0, (t - t0) / 900)), kf = reduz ? 1 : Math.min(1, Math.max(0, (t - t0 - 250) / 1400));
+  ctx.globalCompositeOperation = "source-over";
+  for (const p of poeira){
+    let a = p.a * k * (p.sob ? .3 : 1);
+    if (p.pisca && !reduz) a *= .6 + .4 * Math.sin(t * .001 * p.vel + p.fase);
+    ctx.globalAlpha = a; ctx.fillStyle = p.quente ? "#f3dfae" : "#efe7d6";
+    ctx.beginPath(); ctx.arc(p.x + parX * .5, p.y + parY * .5, p.r, 0, 6.283); ctx.fill();
+  }
+  ctx.globalCompositeOperation = "lighter";
+  for (const b of luzesFundo){ ctx.globalAlpha = b.a * k; ctx.drawImage(disco, b.x - b.r + parX * .3, b.y - b.r + parY * .3, b.r * 2, b.r * 2); }
+  ctx.globalAlpha = kf; ctx.drawImage(feixeTela, parX, parY, W, H);
+  const c = Math.cos(feixe.ang), s = Math.sin(feixe.ang);
+  ctx.fillStyle = "#ffe4b4";
+  for (const m of motes){
+    if (!reduz){ m.s += m.vs * dt / 1000; m.d += m.vd * dt / 1000; }
+    const w = feixe.w0 + (feixe.w1 - feixe.w0) * m.s;
+    if (m.s > .97 || Math.abs(m.d) > 1.05) Object.assign(m, novoMote(m.rr, false));
+    const dd = m.d * w, ss = m.s * feixe.L;
+    const x = feixe.ox + c * ss - s * dd + parX, y = feixe.oy + s * ss + c * dd + parY;
+    const dentro = Math.max(0, 1 - m.d * m.d);
+    ctx.globalAlpha = Math.min(1, kf * m.a * dentro * intensidade(m.s) / .2 * (.55 + .45 * Math.sin(t * m.f + m.ph)));
+    ctx.beginPath(); ctx.arc(x, y, m.r, 0, 6.283); ctx.fill();
+  }
+  ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1;
+  // lente: discos grandes, macios, à deriva; andam mais que tudo no parallax (estão mais perto de quem olha)
+  lctx.setTransform(DPR, 0, 0, DPR, 0, 0); lctx.clearRect(0, 0, W, H); lctx.globalCompositeOperation = "lighter";
+  for (const b of frente){
+    // deriva lenta em volta do ponto de origem (nunca entra na área do texto)
+    const ox = reduz ? 0 : Math.sin(t * b.f + b.ph) * b.vx * 3, oy = reduz ? 0 : Math.cos(t * b.f * .8 + b.ph) * b.vy * 3;
+    lctx.globalAlpha = b.a * kf * (reduz ? 1 : .75 + .25 * Math.sin(t * b.f * 1.7 + b.ph));
+    lctx.drawImage(disco, b.x + ox - b.r + parX * 2.2, b.y + oy - b.r + parY * 2.2, b.r * 2, b.r * 2);
+  }
+  lctx.globalAlpha = 1;
+}
+function montarTopo(animar){
+  $$("g.camadaT", svgT).forEach(g => g.remove());
+  const raiz = mk("g", {class:"camadaT"}, svgT);
+  const gL = mk("g", {"aria-hidden":"true"}, raiz), gN = mk("g", {"aria-hidden":"true"}, raiz), gE = mk("g", {}, raiz);
+  const pos = {}; for (let n = 1; n <= 30; n++){ const a = alvo(n); pos[n] = [a[0] * W, a[1] * H]; }
+  const rl = livroN.getBoundingClientRect(), rc = cena.getBoundingClientRect();
+  const sx = rl.width / 805, sy = rl.height / 1410, bx0 = rl.left - rc.left, by0 = rl.top - rc.top, rr = gerador(3);
+  const INI = {1:0, 3:300, 2:600, 4:900}, BASE = 600, idx = {1:0, 2:0, 3:0, 4:0};
+  for (const g of [1, 2, 3, 4]){
+    E[g].forEach(([a, b]) => {
+      const l = mk("line", {class:"linha", "data-g":g, x1:pos[a][0].toFixed(1), y1:pos[a][1].toFixed(1), x2:pos[b][0].toFixed(1), y2:pos[b][1].toFixed(1)}, gL);
+      // traço de atlas celeste: pontilhado, acende de uma ponta à outra depois que as estrelas pousam
+      if (animar) l.animate([{opacity:0}, {opacity:1}], {duration:700, delay:BASE + INI[g] + 1000 + idx[g] * 20, easing:"cubic-bezier(.5,0,.5,1)", fill:"backwards"});
+    });
+    if (pc){
+      const R = {1:[.045,.12,"start"], 3:[.318,.14,"start"], 2:[.958,.16,"end"], 4:[.958,.57,"end"]}[g];
+      const nm = mk("text", {class:"grupo-nome", x:(R[0] * W).toFixed(1), y:(R[1] * H).toFixed(1), "text-anchor":R[2]}, gN); nm.textContent = GNT[g];
+      if (animar) nm.animate([{opacity:0}, {opacity:1}], {duration:700, delay:BASE + INI[g] + 1200, fill:"backwards"});
+    }
+  }
+  for (let n = 1; n <= 30; n++){
+    const g = gDe(n), r0 = 2.3 + ((n * 7) % 5) * .5, f = F[n] || {t:"Forma " + n};
+    const el = mk("g", {class:"est", id:"topo-estrela-" + n, tabindex:"0", role:"button", "data-g":g, "aria-label":"Forma " + n + ": " + f.t + ". Ver o que é e quanto se cobra"}, gE);
+    el.style.transform = "translate(" + pos[n][0].toFixed(1) + "px," + pos[n][1].toFixed(1) + "px)";
+    mk("circle", {class:"alvo", r: pc ? 22 : 20}, el);
+    mk("circle", {class:"brilho", r:(r0 * 6).toFixed(1)}, el);
+    mk("circle", {class:"nucleo", r:r0.toFixed(1)}, el);
+    const tx = mk("text", {x:(r0 + 7).toFixed(1), y:(-r0 - 3).toFixed(1)}, el); tx.textContent = pad(n);
+    if (animar){
+      // ponto de partida: uma das constelações estampadas na capa (as de cima para 1 e 2, as de baixo para 3 e 4)
+      const esq = g === 1 || g === 3, cima = g === 1 || g === 2;
+      const lx = bx0 + ((esq ? 160 : 450) + rr() * 295) * sx, ly = by0 + ((cima ? 195 : 1125) + rr() * 175) * sy;
+      const atraso = BASE + INI[g] + idx[g]++ * 45;
+      el.animate([
+        {transform:"translate(" + lx.toFixed(1) + "px," + ly.toFixed(1) + "px) scale(.3)", opacity:0},
+        {transform:"translate(" + lx.toFixed(1) + "px," + ly.toFixed(1) + "px) scale(.7)", opacity:1, offset:.06},
+        {transform:"translate(" + pos[n][0].toFixed(1) + "px," + pos[n][1].toFixed(1) + "px) scale(1)", opacity:1}
+      ], {duration:1350, delay:atraso, easing:"cubic-bezier(.16,1,.3,1)", fill:"backwards"});
+      tx.animate([{opacity:0}, {opacity:.72}], {duration:500, delay:atraso + 1100, fill:"backwards"});
+    }
+    el.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") etiquetar(n); });
+    el.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") soltar(); });
+    el.addEventListener("focus", () => etiquetar(n));
+    el.addEventListener("blur", soltar);
+    el.addEventListener("click", () => { if (toque && atual !== n){ etiquetar(n); return; } abrirForma(n); });
+    el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); abrirForma(n); } });
+  }
+  montado = true;
+}
+function etiquetar(n, fixa){
+  const el = $("#topo-estrela-" + n); if (!el) return;
+  atual = n; svgT.dataset.g = gDe(n); etiqueta.classList.toggle("fixa", !!fixa);
+  $$(".mapa-topo .est.perto").forEach(x => x.classList.remove("perto")); el.classList.add("perto");
+  const [preco, fonte] = curto(n) || [];
+  const fn = fonte ? "Fonte: " + fonte + " · " : "";
+  etiqueta.innerHTML = "<b>" + pad(n) + "</b>" + (F[n] ? F[n].t : "") + (preco ? "<span class=\"faixa\">" + preco + "</span>" : "") +
+    "<small>" + fn + (fixa ? "cada estrela é uma das 30 formas · passe o cursor →" : toque ? "toque de novo para ver os outros países →" : "clique para ver os outros países e o primeiro passo →") + "</small>";
+  const r = $(".nucleo", el).getBoundingClientRect(), rc = cena.getBoundingClientRect();
+  const ex = r.left - rc.left + r.width / 2, ey = r.top - rc.top + r.height / 2;
+  etiqueta.classList.add("on");
+  const ew = etiqueta.offsetWidth, eh = etiqueta.offsetHeight;
+  let lx = ex + 20, ly = ey - eh / 2;
+  if (fixa){
+    // o cartão da chegada toma o lugar do sobretítulo, logo acima do título: não cobre nenhuma estrela
+    const h1 = $("#t1").getBoundingClientRect();
+    lx = h1.left - rc.left; ly = h1.top - rc.top - eh - 16;
+    $(".topo").classList.add("com-cartao");
+  }
+  if (lx + ew > W - 12) lx = ex - 20 - ew;
+  etiqueta.style.left = Math.max(12, Math.min(W - ew - 12, lx)) + "px";
+  etiqueta.style.top = Math.max(72, Math.min(H - eh - 12, ly)) + "px";
+}
+function soltar(){ atual = 0; delete svgT.dataset.g; etiqueta.classList.remove("on", "fixa"); $(".topo").classList.remove("com-cartao"); $$(".mapa-topo .est.perto").forEach(x => x.classList.remove("perto")); }
+// na chegada, o cartão da estrela 01 abre sozinho (a ideia aparece sem depender do cursor) até o primeiro gesto
+// (só no computador: no celular o cartão cobriria a capa, que é a peça principal da cena)
+// (com movimento reduzido também não abre: fica o sobretítulo, que diz o mesmo)
+function cartaoDaChegada(){ if (pc && !reduz && !mexeu && scrollY < 40 && !atual) etiquetar(1, true); }
+["pointerdown", "keydown", "wheel"].forEach(ev => addEventListener(ev, () => { mexeu = true; }, {once:true, passive:true}));
+cena.addEventListener("pointermove", e => { if (e.pointerType === "mouse"){ mexeu = true; } }, {once:true, passive:true});
+function abrirForma(n){
+  soltar(); mostrar(n);
+  if (innerWidth >= 900) $("#ceu").scrollIntoView({behavior: reduz ? "auto" : "smooth", block:"start"});
+}
+let ultimo = 0;
+function laco(t){
+  const dt = ultimo ? Math.min(64, t - ultimo) : 16; ultimo = t;
+  if (vivo) desenhar(t, dt);
+  if (!reduz) requestAnimationFrame(laco);
+}
+function iniciarCeu(){
+  medir(); t0 = performance.now(); montarTopo(!reduz); tela.dataset.pronto = "1";
+  if (reduz) desenhar(t0 + 5000, 0); else requestAnimationFrame(laco);
+  setTimeout(cartaoDaChegada, reduz ? 300 : 2900);
+}
+new IntersectionObserver(es => { vivo = es[0].isIntersecting; }).observe(cena);
+let espera = 0, largAnt = innerWidth;
+addEventListener("resize", () => {
+  clearTimeout(espera);
+  espera = setTimeout(() => {
+    // no celular a barra do navegador muda a altura ao rolar: só refaz quando muda a largura
+    if (!montado || (Math.abs(innerWidth - largAnt) < 2 && toque)) return;
+    largAnt = innerWidth; medir(); montarTopo(false); if (reduz) desenhar(performance.now(), 0);
+  }, 160);
+});
+addEventListener("scroll", () => { if (atual && (!toque || etiqueta.classList.contains("fixa"))) soltar(); }, {passive:true});
+
+/* ---------- botão de compra (Stripe pendente) ---------- */
+$("#comprar").addEventListener("click", e => { if (e.currentTarget.dataset.stripe === "PENDENTE") e.preventDefault(); });
+})();
+</script>
+</body>
+</html>
