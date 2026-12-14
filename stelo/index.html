@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>STELO – Stem on for dinner. Stem off for the lake.</title>
+<meta name="description" content="A double-wall steel wine glass whose stem comes off with a magnet. Add the lid and it is a travel cup. Won't shatter. Six colours, free tracked shipping.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#7a1c27">
+<link rel="canonical" href="https://kinorastudio.ch/stelo/">
+<meta property="og:title" content="STELO – Stem on for dinner. Stem off for the lake.">
+<meta property="og:description" content="Stainless-steel wine glass with a magnetic stem that comes off. Add the lid and take it anywhere.">
+<meta property="og:image" content="https://kinorastudio.ch/stelo/img/real/bar.webp">
+<link rel="preload" href="fonts/bodoni-moda-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/marca/taca-pinot-noir.webp" as="image">
+<script src="config.js"></script>
+<style>
+@font-face{font-family:"Bodoni Moda";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/bodoni-moda-400.woff2") format("woff2")}
+@font-face{font-family:"Bodoni Moda";font-style:italic;font-weight:400;font-display:swap;src:url("fonts/bodoni-moda-400-italic.woff2") format("woff2")}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/instrument-sans-variavel.woff2") format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url("fonts/instrument-serif-400-italic.woff2") format("woff2")}
+:root{--c:#7a1c27;--topo:#7a1c27;--tink:#fff;--bg:#f3e7e2;--bg2:#ead4cd;--ink:#2a1416;--ac:#7a1c27;--papel:#f7f3ee;--linha:rgba(0,0,0,.1);
+ --serif:"Bodoni Moda",Didot,"Times New Roman",serif;--it:"Instrument Serif","Bodoni Moda",serif;--sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+ --ease:cubic-bezier(.22,1,.36,1);--pad:clamp(20px,6vw,96px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--ink);background:var(--papel);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:color .6s}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:4px}
+.k{font:600 13px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ac);display:inline-flex;align-items:center;gap:12px;transition:color .6s}
+.k::before{content:"";width:34px;height:1px;background:currentColor}
+h2{font:400 clamp(34px,4.6vw,66px)/1.04 var(--serif);letter-spacing:-.015em;margin:18px 0 22px;text-wrap:balance}
+h2 em,h1 em{font-family:var(--it);font-style:italic;color:var(--ac);transition:color .6s}
+p.l{font-size:clamp(17px,1.35vw,19px);max-width:34em;color:color-mix(in srgb,var(--ink) 82%,transparent)}
+
+/* ---------- topo: muda com a cor do copo ---------- */
+.topo{position:fixed;inset:0 0 auto;z-index:50;height:64px;display:flex;align-items:center;gap:22px;padding:0 var(--pad);background:var(--topo);color:var(--tink);transition:background .7s var(--ease),color .7s,box-shadow .3s}
+.topo.solido{box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.logo{font:400 25px/1 var(--serif);letter-spacing:.32em;text-decoration:none;margin-right:auto}
+.topo nav{display:flex;gap:26px}
+.topo nav a{text-decoration:none;font-size:15px;font-weight:500;opacity:.88}
+.topo nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.lingua{appearance:none;background:transparent;color:inherit;border:1px solid currentColor;border-radius:99px;padding:8px 14px;font:600 13px var(--sans);letter-spacing:.08em;cursor:pointer;opacity:.9}
+.lingua option{color:#222}
+.topo .pilula{background:var(--tink);color:var(--topo-txt,var(--c))}
+.pilula{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 22px;border-radius:99px;background:var(--c);color:var(--tink);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;transition:background .6s,color .6s,transform .25s var(--ease),box-shadow .25s}
+.pilula:hover{transform:translateY(-2px);box-shadow:0 10px 24px color-mix(in srgb,var(--c) 40%,transparent)}
+.pilula.grande{min-height:58px;padding:0 30px;font-size:17px}
+.pilula .seta{transition:transform .25s var(--ease)}.pilula:hover .seta{transform:translateX(4px)}
+
+/* ---------- herói ---------- */
+.heroi{position:relative;min-height:100svh;padding:110px var(--pad) 40px;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:center;gap:3vw;background:radial-gradient(70% 80% at 72% 55%,var(--bg2),var(--bg) 70%);transition:background .7s;overflow:hidden}
+.heroi-txt{position:relative;z-index:2;max-width:640px}
+h1{font:400 clamp(44px,6.3vw,96px)/.98 var(--serif);letter-spacing:-.02em;margin:22px 0 26px}
+h1 span{display:block}
+.heroi .l{margin-bottom:30px}
+.compra{display:flex;flex-wrap:wrap;align-items:center;gap:18px 26px;margin-bottom:26px}
+.preco{display:flex;flex-direction:column}
+.preco b{font:400 38px/1 var(--serif)}
+.preco small{font-size:14px;opacity:.75;margin-top:6px}
+.cor-linha{display:flex;align-items:center;gap:14px;margin-bottom:12px;font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.cor-linha em{font:italic 400 24px/1 var(--it);letter-spacing:0;text-transform:none;color:var(--ac)}
+.cor-linha small{font-weight:500;letter-spacing:0;text-transform:none;opacity:.7}
+.amostras{display:flex;gap:12px;list-style:none;margin-bottom:28px;flex-wrap:wrap}
+.amostra{width:44px;height:44px;border-radius:50%;background:var(--sw);box-shadow:inset 0 -6px 10px rgba(0,0,0,.25),inset 0 4px 8px rgba(255,255,255,.3);position:relative;transition:transform .25s var(--ease)}
+.amostra::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid transparent;transition:border-color .3s}
+.amostra[aria-pressed="true"]::after{border-color:var(--ink)}
+.amostra:hover{transform:scale(1.08)}
+.confia{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;font-size:14px;opacity:.85}
+.confia li{display:flex;align-items:center;gap:8px}
+.confia li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ac)}
+.aviso{margin-top:18px;padding:14px 18px;border-radius:14px;background:#fff;font-size:15px;max-width:520px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.palco{position:relative;height:min(84svh,820px);display:grid;place-items:center}
+.palco .marca-fundo{position:absolute;inset:auto 0 50%;transform:translateY(50%);text-align:center;font:400 clamp(80px,11.5vw,230px)/1 var(--serif);letter-spacing:.04em;color:var(--ink);opacity:.06;pointer-events:none;white-space:nowrap;transition:color .6s}
+.palco .disco{position:absolute;width:min(62vh,560px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--c) 26%,#fff),color-mix(in srgb,var(--c) 10%,transparent) 70%);transition:background .7s}
+.palco .sombra{position:absolute;bottom:7%;width:min(30vh,280px);height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.32),transparent);filter:blur(4px)}
+.palco .taca{position:absolute;bottom:8%;height:min(76svh,740px);width:auto;max-width:none;filter:drop-shadow(0 26px 30px rgba(0,0,0,.18));transition:opacity .55s var(--ease),transform .8s var(--ease)}
+.palco .taca.sai{opacity:0;transform:translateY(24px) scale(.97)}
+.palco .frente{position:absolute;right:9%;bottom:-26%;height:min(52svh,500px);width:auto;max-width:none;filter:blur(7px) drop-shadow(0 20px 24px rgba(0,0,0,.2));opacity:.92;z-index:3;transform:rotate(11deg);transition:opacity .6s}
+.palco .camada{position:absolute;inset:0;display:grid;place-items:center;will-change:transform;transition:transform .5s var(--ease)}
+.palco .selo{position:absolute;right:12%;top:20%;z-index:4;width:132px;height:132px;border-radius:50%;background:var(--papel);display:grid;place-items:center;text-align:center;font:italic 400 19px/1.15 var(--it);padding:16px;box-shadow:0 14px 34px rgba(0,0,0,.12);transform:rotate(-8deg);color:var(--ink)}
+.palco .selo b{display:block;font:600 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ac);margin-bottom:4px}
+.ondas>*{opacity:0;transform:translateY(26px);animation:entra 1s var(--ease) forwards}
+
+@keyframes entra{to{opacity:1;transform:none}}
+.palco.ondas>*{transform:none;animation-name:aparece}
+@keyframes aparece{from{opacity:0}to{opacity:1}}
+.palco .selo.entrou{transform:rotate(-8deg)}
+
+/* ---------- faixa de fatos ---------- */
+.fatos{display:grid;grid-template-columns:repeat(4,1fr);background:var(--ink);color:#fff;transition:background .6s}
+.fatos li{list-style:none;padding:26px var(--pad);padding-right:16px;font:400 clamp(17px,1.5vw,21px)/1.25 var(--serif);border-right:1px solid rgba(255,255,255,.14);display:flex;gap:14px;align-items:center}
+.fatos li:last-child{border:0}
+.fatos svg{flex:none;width:30px;height:30px;stroke:#fff;fill:none;stroke-width:1.4;opacity:.8}
+
+/* ---------- seções ---------- */
+.sec{padding:clamp(80px,11vw,160px) var(--pad);position:relative}
+.duas-col{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,110px);align-items:center}
+.lista{list-style:none;margin-top:28px;display:grid;gap:14px}
+.lista li{display:flex;gap:14px;align-items:flex-start;font-size:17px}
+.lista li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:color-mix(in srgb,var(--c) 18%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23222' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;transition:background-color .6s}
+
+/* ímã: a rolagem solta e junta a haste */
+.ima{height:260vh;padding:0;background:var(--bg);transition:background .6s}
+.ima-fixo{position:sticky;top:64px;height:calc(100svh - 64px);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4vw;padding:0 var(--pad);overflow:hidden}
+.passos{list-style:none;margin-top:30px;display:grid;gap:4px;counter-reset:p}
+.passos li{display:flex;gap:16px;align-items:center;padding:12px 0;border-top:1px solid var(--linha);font:400 20px/1.2 var(--serif);opacity:.38;transition:opacity .4s}
+.passos li::before{counter-increment:p;content:"0" counter(p);font:600 13px/1 var(--sans);letter-spacing:.1em;color:var(--ac)}
+.passos li.ativo{opacity:1}
+.ima-palco{--h:min(74svh,700px);position:relative;height:var(--h);width:calc(var(--h)*.56);justify-self:center}
+.ima-palco img{position:absolute;max-width:none}
+.peca-copo{left:0;top:0;width:calc(var(--h)*.539);z-index:2;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14%);mask-image:linear-gradient(to bottom,transparent 0,#000 14%)}
+.peca-haste{left:calc(var(--h)*.0227);top:calc(var(--h)*.539);width:calc(var(--h)*.517);z-index:1;will-change:transform}
+.anel{position:absolute;left:calc(var(--h)*.08);width:calc(var(--h)*.4);top:calc(var(--h)*.43);height:calc(var(--h)*.06);border-radius:50%;border:2px solid var(--ac);opacity:0;z-index:3;pointer-events:none}
+.clic{position:absolute;right:-12%;top:calc(var(--h)*.37);font:italic 400 34px/1 var(--it);color:var(--ac);opacity:0;z-index:3}
+
+/* copo de viagem */
+.viagem{background:var(--papel)}
+.viagem .fig{position:relative;aspect-ratio:1/.9;border-radius:28px;background:radial-gradient(80% 80% at 50% 60%,#fff,var(--bg2));display:grid;place-items:center;overflow:hidden;transition:background .6s}
+.viagem .fig .cv{width:70%;margin-right:20%;margin-top:12%;filter:drop-shadow(0 24px 26px rgba(0,0,0,.18))}
+.viagem .fig .tp{position:absolute;width:25%;right:5%;top:7%;transform:rotate(-14deg);filter:drop-shadow(0 18px 20px rgba(0,0,0,.2))}
+
+/* comparação */
+.compara{background:var(--bg);transition:background .6s}
+.compara .grade{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,90px);align-items:center}
+.foto{border-radius:26px;overflow:hidden;position:relative;background:var(--bg2)}
+.foto img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);will-change:transform}
+.compara .foto{aspect-ratio:4/5}
+.tabela{width:100%;border-collapse:collapse;margin-top:26px;font-size:16px}
+.tabela th{font:600 12px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-align:left;padding:0 12px 12px 0;opacity:.7}
+.tabela th:last-child{color:var(--ac);opacity:1}
+.tabela td{padding:16px 12px 16px 0;border-top:1px solid var(--linha);vertical-align:top}
+.tabela td:first-child{font:400 18px/1.25 var(--serif);width:32%}
+.tabela td:nth-child(2){opacity:.62}
+.tabela td:last-child{font-weight:600}
+
+/* lugares */
+.lugares{background:var(--papel)}
+.lugares .cab{max-width:760px;margin-bottom:46px}
+.mosaico{display:grid;grid-template-columns:1.1fr 1fr 1fr;grid-template-rows:repeat(2,minmax(220px,30vw));gap:16px}
+.mosaico figure{border-radius:22px;overflow:hidden;position:relative;background:var(--bg2)}
+.mosaico figure:nth-child(1){grid-row:span 2}
+.mosaico figure:nth-child(4){grid-column:span 2}
+.mosaico img{width:100%;height:100%;object-fit:cover;transform:scale(1.12)}
+.mosaico figcaption{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.92);color:#222;padding:8px 14px;border-radius:99px;font-size:14px;font-weight:600}
+
+/* por dentro */
+.dentro{background:#191514;color:#f3ece6}
+.dentro .k{color:#e8c7a8}
+.dentro p.l{color:rgba(243,236,230,.8)}
+.dentro h2 em{color:#e8c7a8}
+.dentro .foto{aspect-ratio:1.1/1;background:#2a2321}
+.dentro .lista li::before{background-color:rgba(232,199,168,.25);filter:invert(1)}
+.numero{display:flex;align-items:baseline;gap:16px;margin-top:30px;padding-top:26px;border-top:1px solid rgba(255,255,255,.14)}
+.numero b{font:400 clamp(54px,6vw,86px)/1 var(--serif);color:#fff;white-space:nowrap}
+.numero span{font-size:15px;opacity:.75;max-width:16em}
+.dentro .inset{position:absolute;width:34%;right:-4%;bottom:-8%;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5);border:6px solid #191514}
+
+/* cores */
+.cores{background:var(--papel)}
+.cores .cab{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:46px;flex-wrap:wrap}
+.cores .cab p{max-width:30em}
+.grade-cores{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.cartao{border-radius:22px;padding:22px 12px 18px;background:var(--cbg);display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;transition:transform .35s var(--ease),box-shadow .35s}
+.cartao:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.1)}
+.cartao img{height:clamp(190px,21vw,330px);width:auto;filter:drop-shadow(0 16px 14px rgba(0,0,0,.16));margin-bottom:14px;transition:transform .5s var(--ease)}
+.cartao:hover img{transform:translateY(-6px) rotate(-2deg)}
+.cartao b{font:400 24px/1 var(--serif)}
+.cartao small{font-size:13px;opacity:.7;margin-top:6px}
+.cartao .esc{margin-top:12px;font-size:13px;font-weight:600;padding:7px 14px;border-radius:99px;border:1px solid rgba(0,0,0,.2)}
+.cartao[aria-pressed="true"] .esc{background:#222;color:#fff;border-color:#222}
+
+/* presente */
+.presente{padding:0;background:#0d0b0b;color:#f4eee8;display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:80vh;overflow:hidden}
+.presente .foto{border-radius:0;height:100%;min-height:420px;background:#000}
+.presente .txt{padding:clamp(60px,8vw,120px) var(--pad)}
+.presente .k{color:#e9b8c9}.presente h2 em{color:#e9b8c9}
+.presente p.l{color:rgba(244,238,232,.8)}
+
+/* o que vem */
+.caixa{background:var(--bg);transition:background .6s}
+.pecas{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
+.pecas article{background:var(--papel);border-radius:24px;padding:30px 26px;display:flex;flex-direction:column}
+.pecas .im{height:230px;display:grid;place-items:center;margin-bottom:22px}
+.pecas .im img{height:230px;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 16px 16px rgba(0,0,0,.16))}
+.pecas h3{font:400 26px/1.1 var(--serif);margin-bottom:8px}
+.pecas p{font-size:16px;opacity:.8}
+
+/* dúvidas */
+.faq{background:var(--papel)}
+.faq .grade{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,100px);align-items:start}
+.faq .foto{aspect-ratio:4/5;position:sticky;top:100px}
+details{border-top:1px solid var(--linha);padding:22px 0}
+details:last-child{border-bottom:1px solid var(--linha)}
+summary{cursor:pointer;list-style:none;font:400 22px/1.25 var(--serif);display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:300 28px/1 var(--sans);color:var(--ac);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:12px;max-width:38em;opacity:.82}
+
+/* final */
+.final{position:relative;min-height:88vh;display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden;padding:120px var(--pad)}
+.final .fundo{position:absolute;inset:0}
+.final .fundo img{width:100%;height:100%;object-fit:cover;transform:scale(1.1)}
+.final::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,8,8,.55),rgba(10,8,8,.75))}
+.final .txt{position:relative;z-index:2;max-width:820px}
+.final h2{font-size:clamp(40px,5.6vw,80px)}
+.final h2 em{color:#fff}
+.final p{opacity:.85;margin-bottom:34px}
+.final .pilula{background:#fff;color:var(--c)}
+.final .amostras{justify-content:center;margin:0 0 30px}
+.final .amostra[aria-pressed="true"]::after{border-color:#fff}
+
+/* rodapé e barra */
+.rodape{background:#141111;color:rgba(255,255,255,.75);padding:40px var(--pad) 110px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:14px}
+.rodape nav{display:flex;flex-wrap:wrap;gap:22px}
+.rodape a{text-decoration:none}.rodape a:hover{text-decoration:underline}
+.rodape .logo{color:#fff;font-size:20px}
+.barra-compra{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;border-radius:99px;background:rgba(255,255,255,.97);box-shadow:0 10px 30px rgba(0,0,0,.18);transform:translateY(140%);transition:transform .45s var(--ease)}
+.barra-compra.vista{transform:none}
+.barra-compra .mini{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:#222;white-space:nowrap}
+.barra-compra .mini i{width:22px;height:22px;border-radius:50%;background:var(--c);transition:background .6s}
+.obrigado{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:20px}
+.obrigado[hidden]{display:none}
+.obrigado div{background:#fff;color:#222;border-radius:24px;padding:36px;max-width:440px;text-align:center}
+.obrigado h3{font:400 30px/1.1 var(--serif);margin-bottom:12px}
+.obrigado button{margin-top:22px}
+
+/* revelar */
+.revela{transform:translateY(40px);transition:transform 1s var(--ease)}
+.revela.vista{transform:none}
+.pal{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.pal>span{display:inline-block;transform:translateY(105%);transition:transform .9s var(--ease);transition-delay:calc(var(--i)*55ms)}
+.titulo.vista .pal>span{transform:none}
+
+@media (max-width:1100px){.grade-cores{grid-template-columns:repeat(3,1fr)}.fatos{grid-template-columns:1fr 1fr}.fatos li:nth-child(2){border-right:0}.fatos li{border-bottom:1px solid rgba(255,255,255,.14)}}
+@media (max-width:860px){
+ .palco .frente{height:30svh;right:-14%;bottom:-8%}
+ body{font-size:16px}
+ .topo{height:58px;gap:12px}.topo nav{display:none}.logo{font-size:21px}.topo .pilula{min-height:40px;padding:0 16px;font-size:14px}
+ .heroi{grid-template-columns:1fr;padding-top:70px;min-height:auto;gap:0}
+ .palco{order:-1;height:54svh}
+ .palco .taca{height:50svh;bottom:4%}
+ .palco .selo{width:104px;height:104px;font-size:15px;right:0;top:8%}
+ .palco .marca-fundo{font-size:28vw}
+ .duas-col,.compara .grade,.faq .grade{grid-template-columns:1fr}
+ .ima{height:240vh}
+ .ima-fixo{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start;padding-top:22px;top:58px;height:calc(100svh - 58px)}
+ .ima-fixo h2{font-size:32px;margin:10px 0 8px}.ima-fixo p.l{display:none}
+ .passos{margin-top:8px}.passos li{padding:8px 0;font-size:17px}
+ .ima-palco{--h:min(50svh,520px)}
+ .mosaico{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:46vw}
+ .presente{grid-template-columns:1fr}.presente .foto{min-height:56vw}
+ .pecas{grid-template-columns:1fr}
+ .faq .foto{display:none}
+ .barra-compra{display:flex}
+ .dentro .inset{width:42%;right:-2%}
+ .fatos li{padding:18px 20px;font-size:16px}
+}
+@media (max-width:520px){.grade-cores{grid-template-columns:1fr 1fr}.tabela td:first-child{width:auto;font-size:16px}.tabela{font-size:15px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.revela,.pal>span,.ondas>*{transform:none!important;opacity:1!important}.foto img,.mosaico img{transform:none!important}}
+</style>
+</head>
+<body>
+
+<header class="topo" id="topo">
+  <a class="logo" href="#comprar" translate="no">STELO</a>
+  <nav><a href="#ima" data-t="nav1">The click</a><a href="#cores" data-t="nav2">Colours</a><a href="#faq" data-t="nav3">Questions</a></nav>
+  <select class="lingua" id="lingua" aria-label="Language"><option value="en">EN</option><option value="de">DE</option><option value="fr">FR</option><option value="it">IT</option></select>
+  <a class="pilula" href="#comprar" data-compra><span data-preco>CHF 39</span><span class="seta">→</span></a>
+</header>
+
+<main>
+<section class="heroi" id="comprar">
+  <div class="heroi-txt ondas">
+    <span class="k" data-t="eyebrow" style="animation-delay:.05s">Stainless-steel wine glass · magnetic stem</span>
+    <h1 style="animation-delay:.18s"><span data-t="h1a">Stem on for dinner.</span><em><span data-t="h1b">Stem off for the lake.</span></em></h1>
+    <p class="l" data-t="lead" style="animation-delay:.32s"></p>
+    <div style="animation-delay:.46s">
+      <div class="cor-linha"><span data-t="colour">Colour</span><em id="nome-cor" translate="no">Pinot</em><small id="acab-cor"></small></div>
+      <ul class="amostras" id="amostras"></ul>
+    </div>
+    <div class="compra" style="animation-delay:.6s">
+      <a class="pilula grande" href="#" data-compra><span data-t="buy">Order Pinot</span><span class="seta">→</span></a>
+      <div class="preco"><b data-preco>CHF 39</b><small data-t="vat"></small></div>
+    </div>
+    <ul class="confia" style="animation-delay:.74s"><li data-t="t1"></li><li data-t="t2"></li><li data-t="t3"></li></ul>
+    <p class="aviso" id="aviso-loja" hidden data-t="soon"></p>
+  </div>
+  <div class="palco ondas" aria-hidden="true">
+    <div class="camada" data-prof="4"><div class="marca-fundo" translate="no">STELO</div></div>
+    <div class="camada" data-prof="8"><div class="disco"></div></div>
+    <div class="camada" data-prof="14"><div class="sombra"></div>
+    <img class="taca" id="taca-a" src="img/marca/taca-pinot-noir.webp" alt="" width="431" height="1034">
+    <img class="taca sai" id="taca-b" src="img/marca/taca-pinot-noir.webp" alt="" width="431" height="1034"></div>
+    <div class="camada" data-prof="34" style="z-index:3"><img class="frente" id="frente" src="img/marca/taca-darknight.webp" alt="" width="437" height="1038"></div>
+    <div class="selo" style="animation-delay:.9s"><span><b data-t="seloK">Stem off</b><span data-t="seloT">travel cup in one pull</span></span></div>
+  </div>
+</section>
+
+<ul class="fatos">
+  <li><svg viewBox="0 0 32 32"><path d="M9 4h14l-2 20a5 5 0 0 1-10 0z"/><path d="M12 4l-1.4 19a5 5 0 0 0 .2 1"/></svg><span data-t="f1"></span></li>
+  <li><svg viewBox="0 0 32 32"><path d="M10 6v10a6 6 0 0 0 12 0V6"/><path d="M10 6h4v10a2 2 0 0 0 4 0V6h4"/></svg><span data-t="f2"></span></li>
+  <li><svg viewBox="0 0 32 32"><rect x="6" y="12" width="20" height="6" rx="3"/><path d="M13 12V9h6v3"/></svg><span data-t="f3"></span></li>
+  <li><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M16 9v7l5 3"/></svg><span data-t="f4"></span></li>
+</ul>
+
+<section class="ima" id="ima">
+  <div class="ima-fixo">
+    <div>
+      <span class="k" data-t="ima_k"></span>
+      <h2 class="titulo"><span data-t="ima_h"></span></h2>
+      <p class="l" data-t="ima_p"></p>
+      <ol class="passos" id="passos"><li data-t="s1"></li><li data-t="s2"></li><li data-t="s3"></li></ol>
+    </div>
+    <div class="ima-palco" aria-hidden="true">
+      <img class="peca-copo" src="img/real/ima-copo.webp" alt="" width="494" height="410">
+      <span class="anel" id="anel"></span>
+      <img class="peca-haste" id="haste" src="img/real/ima-haste.webp" alt="" width="474" height="403">
+      <span class="clic" id="clic" data-t="click">click</span>
+    </div>
+  </div>
+</section>
+
+<section class="sec viagem">
+  <div class="duas-col">
+    <div class="fig revela"><img class="cv" src="img/real/copo-e-haste-recorte.webp" alt="" width="683" height="461"><img class="tp" src="img/real/tampa-recorte.webp" alt="" width="553" height="574"></div>
+    <div class="revela">
+      <span class="k" data-t="via_k"></span>
+      <h2 class="titulo"><span data-t="via_h"></span></h2>
+      <p class="l" data-t="via_p"></p>
+      <ul class="lista"><li data-t="via_l1"></li><li data-t="via_l2"></li><li data-t="via_l3"></li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec compara">
+  <div class="grade">
+    <div class="foto revela"><img src="img/real/por-do-sol.webp" alt="" width="1536" height="1536"></div>
+    <div class="revela">
+      <span class="k" data-t="cmp_k"></span>
+      <h2 class="titulo"><span data-t="cmp_h"></span></h2>
+      <table class="tabela"><thead><tr><th></th><th data-t="cmp_a"></th><th translate="no">STELO</th></tr></thead><tbody id="linhas"></tbody></table>
+    </div>
+  </div>
+</section>
+
+<section class="sec lugares">
+  <div class="cab revela">
+    <span class="k" data-t="lug_k"></span>
+    <h2 class="titulo"><span data-t="lug_h"></span></h2>
+    <p class="l" data-t="lug_p"></p>
+  </div>
+  <div class="mosaico" id="mosaico">
+    <figure class="revela"><img src="img/real/brinde.webp" alt="" width="522" height="1100"><figcaption></figcaption></figure>
+    <figure class="revela"><img src="img/real/barco.webp" alt="" width="1100" height="1100"><figcaption></figcaption></figure>
+    <figure class="revela"><img src="img/real/picnic.webp" alt="" width="1100" height="1100"><figcaption></figcaption></figure>
+    <figure class="revela"><img src="img/real/jardim.webp" alt="" width="1536" height="1012"><figcaption></figcaption></figure>
+  </div>
+</section>
+
+<section class="sec dentro">
+  <div class="duas-col">
+    <div class="revela" style="position:relative">
+      <div class="foto"><img src="img/real/dentro.webp" alt="" width="1100" height="943"></div>
+      <div class="inset"><img src="img/real/cafe-pinot.webp" alt="" width="890" height="1100"></div>
+    </div>
+    <div class="revela">
+      <span class="k" data-t="den_k"></span>
+      <h2 class="titulo"><span data-t="den_h"></span></h2>
+      <p class="l" data-t="den_p"></p>
+      <ul class="lista"><li data-t="den_l1"></li><li data-t="den_l2"></li><li data-t="den_l3"></li></ul>
+      <div class="numero"><b>7–12 h</b><span data-t="den_nl"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec cores" id="cores">
+  <div class="cab revela">
+    <div><span class="k" data-t="cor_k"></span><h2 class="titulo"><span data-t="cor_h"></span></h2></div>
+    <p class="l" data-t="cor_p"></p>
+  </div>
+  <div class="grade-cores" id="grade-cores"></div>
+</section>
+
+<section class="presente">
+  <div class="foto"><img src="img/real/cinco-escuro.webp" alt="" width="1100" height="697"></div>
+  <div class="txt revela">
+    <span class="k" data-t="pre_k"></span>
+    <h2 class="titulo"><span data-t="pre_h"></span></h2>
+    <p class="l" data-t="pre_p"></p>
+    <a class="pilula grande" href="#cores" style="margin-top:30px;background:#fff;color:#111"><span data-t="pre_b"></span><span class="seta">→</span></a>
+  </div>
+</section>
+
+<section class="sec caixa">
+  <div class="revela"><span class="k" data-t="cx_k"></span><h2 class="titulo"><span data-t="cx_h"></span></h2></div>
+  <div class="pecas" id="pecas">
+    <article class="revela"><div class="im"><img src="img/real/copo-viagem.webp" alt="" width="357" height="461"></div><h3></h3><p></p></article>
+    <article class="revela"><div class="im"><img src="img/real/haste-solta.webp" alt="" width="304" height="350"></div><h3></h3><p></p></article>
+    <article class="revela"><div class="im"><img src="img/real/tampa-recorte.webp" alt="" width="553" height="574"></div><h3></h3><p></p></article>
+  </div>
+</section>
+
+<section class="sec faq" id="faq">
+  <div class="grade">
+    <div class="foto"><img src="img/real/noir-tampa.webp" alt="" width="1100" height="1100"></div>
+    <div><h2 class="titulo"><span data-t="faq_h"></span></h2><div id="lista-faq"></div></div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="fundo"><img src="img/real/bar.webp" alt="" width="1536" height="1484"></div>
+  <div class="txt revela">
+    <h2 id="fin-h"></h2>
+    <p data-t="fin_p"></p>
+    <ul class="amostras" id="amostras2"></ul>
+    <a class="pilula grande" href="#" data-compra><span data-t="buy">Order Pinot</span> · <span data-preco>CHF 39</span><span class="seta">→</span></a>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <span class="logo" translate="no">STELO</span>
+  <nav><a href="legal/imprint.html" data-t="imprint">Imprint</a><a href="legal/privacy.html" data-t="privacy">Privacy</a><a href="legal/terms.html" data-t="terms">Terms &amp; returns</a><a href="mailto:hello@kinorastudio.ch">hello@kinorastudio.ch</a></nav>
+</footer>
+
+<div class="barra-compra" id="barra-compra">
+  <span class="mini"><i></i><span id="mini-nome" translate="no">Pinot</span> · <span data-preco>CHF 39</span></span>
+  <a class="pilula" href="#" data-compra><span data-t="buy">Order Pinot</span></a>
+</div>
+
+<div class="obrigado" id="obrigado" hidden><div><h3 translate="no">STELO</h3><p data-t="thanks"></p><button class="pilula" type="button" onclick="this.closest('.obrigado').hidden=true">OK</button></div></div>
+
+<script src="js/stelo.js?v=6"></script>
+</body>
+</html>
