@@ -29,4 +29,5 @@ html:not([data-ok]) [data-l="en"],[data-l].on{display:block}
 <script>(function(){var sup=["en","de","fr","it","es","nl","pt"],s=null;try{s=localStorage.getItem("ld-lang")}catch(e){}
 if(!s||sup.indexOf(s)<0){var L=navigator.languages||[navigator.language||"en"];s="en";for(var i=0;i<L.length;i++){var c=(L[i]||"").slice(0,2).toLowerCase();if(sup.indexOf(c)>-1){s=c;break}}}
 var el=document.querySelector('[data-l="'+s+'"]');if(el){el.classList.add("on");document.documentElement.dataset.ok="1";document.documentElement.lang=el.lang}})();</script>
+<script src="consent.js"></script>
 </body></html>
