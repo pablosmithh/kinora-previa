@@ -14,7 +14,7 @@ en:{nav1:"The click",nav2:"Colours",nav3:"Questions",langLabel:"Language",
 eyebrow:"Stainless-steel wine glass · magnetic stem",h1a:"Stem on for dinner.",h1b:"Stem off for the lake.",
 lead:"A double-wall steel wine glass whose stem holds on with a magnet. Pull it off, click on the lid, and the same glass goes in your bag – to the boat, the pool or the balcony, where glass usually stays at home.",
 colour:"Colour",fg:"gloss",fm:"matte",fi:"iridescent",buyC:"Order {c}",vat:"incl. VAT · free tracked shipping",
-t1:"Free tracked shipping to Switzerland and all EU countries",t4:"Due to high demand, delivery takes 7–8 working days",t2:"14 days to return",t3:"Secure card payment",
+t1:"Free tracked shipping · We ship to all of Europe",t4:"Due to high demand, shipping may be delayed by 7–8 days",t2:"14 days to return",t3:"Secure card payment",
 soon:"Our shop opens in a few days. Write to hello@kinorastudio.ch and we will put one aside for you.",
 seloK:"Stem off",seloT:"a travel cup in one pull",
 f1:"Double-wall stainless steel",f2:"Magnetic stem that comes off",f3:"Lid with splash-proof spout",f4:"Holds temperature 7–12 h",
@@ -41,7 +41,7 @@ de:{nav1:"Der Klick",nav2:"Farben",nav3:"Fragen",langLabel:"Sprache",
 eyebrow:"Weinglas aus Edelstahl · magnetischer Stiel",h1a:"Mit Stiel zum Znacht.",h1b:"Ohne Stiel an den See.",
 lead:"Ein doppelwandiges Weinglas aus Edelstahl, dessen Stiel mit einem Magneten hält. Stiel abziehen, Deckel drauf – und dasselbe Glas kommt mit aufs Boot, an den Pool oder auf den Balkon, wo Glas sonst zu Hause bleibt.",
 colour:"Farbe",fg:"glänzend",fm:"matt",fi:"schimmernd",buyC:"{c} bestellen",vat:"inkl. MwSt. · gratis Versand mit Tracking",
-t1:"Gratis Versand mit Tracking in die Schweiz und alle EU-Länder",t4:"Wegen hoher Nachfrage beträgt die Lieferzeit 7–8 Werktage",t2:"14 Tage Rückgaberecht",t3:"Sichere Kartenzahlung",
+t1:"Gratis Versand mit Tracking · Wir liefern in ganz Europa",t4:"Wegen hoher Nachfrage kann sich der Versand um 7–8 Tage verzögern",t2:"14 Tage Rückgaberecht",t3:"Sichere Kartenzahlung",
 soon:"Unser Shop öffnet in wenigen Tagen. Schreiben Sie an hello@kinorastudio.ch – wir legen Ihnen eines zur Seite.",
 seloK:"Ohne Stiel",seloT:"in einem Zug zum Becher",
 f1:"Doppelwandiger Edelstahl",f2:"Magnetischer Stiel zum Abnehmen",f3:"Deckel mit Spritzschutz",f4:"Hält 7–12 h die Temperatur",
@@ -68,7 +68,7 @@ fr:{nav1:"Le clic",nav2:"Couleurs",nav3:"Questions",langLabel:"Langue",
 eyebrow:"Verre à vin en inox · pied magnétique",h1a:"Avec le pied pour le dîner.",h1b:"Sans le pied pour le lac.",
 lead:"Un verre à vin en inox à double paroi, dont le pied tient grâce à un aimant. Retirez le pied, posez le couvercle : le même verre vous suit sur le bateau, au bord de la piscine ou sur le balcon, là où le verre reste d'habitude à la maison.",
 colour:"Couleur",fg:"brillant",fm:"mat",fi:"irisé",buyC:"Commander {c}",vat:"TVA incluse · livraison offerte avec suivi",
-t1:"Livraison offerte avec suivi en Suisse et dans toute l'UE",t4:"En raison d'une forte demande, la livraison prend 7 à 8 jours ouvrés",t2:"14 jours pour retourner",t3:"Paiement sécurisé par carte",
+t1:"Livraison offerte avec suivi · Nous livrons dans toute l'Europe",t4:"En raison d'une forte demande, la livraison peut être retardée de 7 à 8 jours",t2:"14 jours pour retourner",t3:"Paiement sécurisé par carte",
 soon:"Notre boutique ouvre dans quelques jours. Écrivez à hello@kinorastudio.ch et nous vous en mettons un de côté.",
 seloK:"Sans le pied",seloT:"un gobelet en un geste",
 f1:"Inox à double paroi",f2:"Pied magnétique amovible",f3:"Couvercle anti-éclaboussures",f4:"Garde la température 7–12 h",
@@ -95,7 +95,7 @@ it:{nav1:"Il clic",nav2:"Colori",nav3:"Domande",langLabel:"Lingua",
 eyebrow:"Calice in acciaio inox · stelo magnetico",h1a:"Con lo stelo per la cena.",h1b:"Senza stelo per il lago.",
 lead:"Un calice in acciaio inox a doppia parete, con lo stelo che si aggancia grazie a un magnete. Togli lo stelo, metti il coperchio: lo stesso calice viene con te in barca, a bordo piscina o sul balcone, dove il vetro di solito resta a casa.",
 colour:"Colore",fg:"lucido",fm:"opaco",fi:"iridescente",buyC:"Ordina {c}",vat:"IVA inclusa · spedizione gratuita tracciata",
-t1:"Spedizione gratuita tracciata in Svizzera e in tutta l'UE",t4:"A causa dell'elevata richiesta, la consegna richiede 7–8 giorni lavorativi",t2:"14 giorni per il reso",t3:"Pagamento sicuro con carta",
+t1:"Spedizione gratuita tracciata · Spediamo in tutta Europa",t4:"A causa dell'elevata richiesta, la spedizione può subire un ritardo di 7–8 giorni",t2:"14 giorni per il reso",t3:"Pagamento sicuro con carta",
 soon:"Il nostro negozio apre tra pochi giorni. Scrivi a hello@kinorastudio.ch e te ne teniamo uno da parte.",
 seloK:"Senza stelo",seloT:"un bicchiere da viaggio in un gesto",
 f1:"Acciaio inox a doppia parete",f2:"Stelo magnetico removibile",f3:"Coperchio antischizzo",f4:"Mantiene la temperatura 7–12 h",
@@ -121,7 +121,14 @@ thanks:"Grazie! Il tuo ordine è confermato. Riceverai il numero di tracciamento
 };
 var LANGS=["en","de","fr","it"];
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
-var lang="en",cor=CORES[0];
+var TK={
+en:{p1:"1 glass",p2:"2 glasses",p3:"3 glasses",save:"Save {x}",kitT:"Your colours:",kitH:"Tap a colour above to change the highlighted one.",buyN:"Order {n} glasses",packs:"How many?"},
+de:{p1:"1 Glas",p2:"2 Gläser",p3:"3 Gläser",save:"Sie sparen {x}",kitT:"Ihre Farben:",kitH:"Tippen Sie oben auf eine Farbe, um die markierte zu ändern.",buyN:"{n} Gläser bestellen",packs:"Wie viele?"},
+fr:{p1:"1 verre",p2:"2 verres",p3:"3 verres",save:"Économisez {x}",kitT:"Vos couleurs :",kitH:"Touchez une couleur ci-dessus pour changer celle qui est encadrée.",buyN:"Commander {n} verres",packs:"Combien ?"},
+it:{p1:"1 calice",p2:"2 calici",p3:"3 calici",save:"Risparmi {x}",kitT:"I tuoi colori:",kitH:"Tocca un colore qui sopra per cambiare quello evidenziato.",buyN:"Ordina {n} calici",packs:"Quanti?"}
+};
+Object.keys(TK).forEach(function(l){if(T[l])for(var k in TK[l])T[l][k]=TK[l][k]});
+var lang="en",cor=CORES[0],N=1,KIT=[],VAGA=0;
 try{var s=localStorage.getItem("stelo-lang"),q=(location.search.match(/[?&]lang=(\w\w)/)||[])[1];
  if(q&&LANGS.indexOf(q)>-1)lang=q;else if(s&&LANGS.indexOf(s)>-1)lang=s;else{var L=navigator.languages||[navigator.language||""];for(var i=0;i<L.length;i++){var c=(L[i]||"").slice(0,2).toLowerCase();if(LANGS.indexOf(c)>-1){lang=c;break}}}
  var sc=localStorage.getItem("stelo-cor");CORES.forEach(function(x){if(x.id===sc)cor=x});
@@ -130,7 +137,10 @@ var tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
 var reg=((navigator.languages||[navigator.language||""]).join(" ").match(/-(CH|LI)\b/i)||[])[1];
 var MOEDA=(/Zurich|Vaduz|Busingen/.test(tz)||reg)?"CHF":"EUR";
 var P=(window.STELO&&window.STELO.preco)||{CHF:39,EUR:39};
-function preco(){return MOEDA==="CHF"?"CHF "+P.CHF+".–":"€ "+P.EUR}
+var PK=(window.STELO&&window.STELO.pacotes)||{2:{CHF:69,EUR:69},3:{CHF:95,EUR:95}};
+function valor(n){return n===1?P[MOEDA]:PK[n][MOEDA]}
+function fmt(v){return MOEDA==="CHF"?"CHF "+v+".–":"€ "+v}
+function preco(n){return fmt(valor(n||N))}
 function t(k){return (T[lang]&&T[lang][k]!=null)?T[lang][k]:T.en[k]}
 function acab(x){return t(x.acab==="m"?"fm":x.acab==="i"?"fi":"fg")}
 
@@ -145,6 +155,7 @@ CORES.forEach(function(x){var i=new Image();i.src="img/marca/taca-"+x.id+".webp"
 
 var A=$("#taca-a"),B=$("#taca-b"),primeira=true;
 function escolhe(x){
+ if(N>1&&!primeira){KIT[VAGA]=x;VAGA=(VAGA+1)%N}
  var mudou=x!==cor;cor=x;try{localStorage.setItem("stelo-cor",x.id)}catch(e){}
  var R=document.documentElement.style;
  R.setProperty("--c",x.c);R.setProperty("--ac",x.ac);R.setProperty("--bg",x.bg);R.setProperty("--bg2",x.bg2);R.setProperty("--ink",x.ink);R.setProperty("--tink",x.tink);
@@ -159,7 +170,13 @@ function escolhe(x){
  primeira=false;textos();
 }
 function textos(){
- $$("[data-t='buy']").forEach(function(s){s.textContent=t("buyC").replace("{c}",cor.nome)});
+ $$("[data-t='buy']").forEach(function(s){s.textContent=N>1?t("buyN").replace("{n}",N):t("buyC").replace("{c}",cor.nome)});
+ $$("[data-preco]").forEach(function(el){el.textContent=preco()});
+ $$("[data-pp]").forEach(function(el){el.textContent=preco(+el.dataset.pp)});
+ $$("[data-save]").forEach(function(el){var n=+el.dataset.save,s=n*P[MOEDA]-valor(n);el.textContent=s>0?t("save").replace("{x}",fmt(s)):""});
+ $("#pacotes").setAttribute("aria-label",t("packs"));
+ $$(".pac").forEach(function(b){b.setAttribute("aria-checked",+b.dataset.n===N?"true":"false")});
+ var k=$("#kit");k.hidden=N<2;if(N>1){$("#kit-cores").innerHTML=KIT.map(function(x,i){return '<span class="ch'+(i===VAGA?" prox":"")+'" style="--sw:'+(x.grad||x.c)+'"><i></i>'+x.nome+"</span>"}).join(" ")}
  $("#fin-h").innerHTML=t("fin_h").replace("{c}",'<em translate="no">'+cor.nome+"</em>");
  $$(".cartao").forEach(function(b){b.querySelector(".esc").textContent=b.dataset.cor===cor.id?t("chosen"):t("choose")});
  $$("[data-acab]").forEach(function(s){s.textContent=t(s.dataset.acab==="m"?"fm":s.dataset.acab==="i"?"fi":"fg")});
@@ -182,12 +199,18 @@ function aplica(l){
 }
 $("#lingua").addEventListener("change",function(e){aplica(e.target.value)});
 
+/* kit: 1, 2 ou 3 taças (um de cada cor, a pessoa troca) */
+$$(".pac").forEach(function(b){b.addEventListener("click",function(){
+ N=+b.dataset.n;VAGA=0;var i=CORES.indexOf(cor);KIT=[];for(var j=0;j<N;j++)KIT.push(CORES[(i+j)%CORES.length]);
+ if(N>1)VAGA=1%N;textos();
+})});
+
 /* compra */
 $$("[data-compra]").forEach(function(a){a.addEventListener("click",function(e){
- var link=(window.STELO&&window.STELO.checkout)||"";
+ var S=window.STELO||{},link=(N===1?S.checkout:S["checkout"+N])||"";
  e.preventDefault();
  if(!link){$("#aviso-loja").hidden=false;document.getElementById("comprar").scrollIntoView({behavior:"smooth"});return}
- location.href=link+(link.indexOf("?")>-1?"&":"?")+"client_reference_id="+encodeURIComponent(cor.id)+"&locale="+lang;
+ location.href=link+(link.indexOf("?")>-1?"&":"?")+"client_reference_id="+encodeURIComponent(N>1?KIT.map(function(x){return x.id}).join("_"):cor.id)+"&locale="+lang;
 })});
 
 /* revelar ao rolar */

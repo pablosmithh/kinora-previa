@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://kinorastudio.ch/stelo/img/real/bar.webp">
 <link rel="preload" href="fonts/bodoni-moda-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/marca/taca-pinot-noir.webp" as="image">
-<script src="config.js?v=2"></script>
+<script src="config.js?v=3"></script>
 <style>
 @font-face{font-family:"Bodoni Moda";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/bodoni-moda-400.woff2") format("woff2")}
 @font-face{font-family:"Bodoni Moda";font-style:italic;font-weight:400;font-display:swap;src:url("fonts/bodoni-moda-400-italic.woff2") format("woff2")}
@@ -71,6 +71,17 @@ h1 span{display:block}
 .confia{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;font-size:14px;opacity:.85}
 .confia li{display:flex;align-items:center;gap:8px}
 .confia li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ac)}
+.pacotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:520px;margin:-8px 0 18px}
+.pac{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.55);border:1.5px solid var(--linha);text-align:left;color:var(--ink);transition:border-color .25s,background .25s,transform .25s var(--ease)}
+.pac b{font-size:15px;font-weight:600}.pac span{font:400 20px/1.1 var(--serif)}
+.pac i{font-style:normal;font-size:12px;font-weight:600;color:var(--ac);margin-top:2px}
+.pac[aria-checked="true"]{border-color:var(--ac);background:#fff;transform:translateY(-1px)}
+.kit{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:14px;margin:-6px 0 18px;max-width:520px}
+.kit .ch{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:99px;background:#fff;font-weight:600}
+.kit .ch i{width:18px;height:18px;border-radius:50%;background:var(--sw)}
+.kit .ch.prox{outline:1.5px dashed var(--ac);outline-offset:1px}
+.kit small{flex-basis:100%;opacity:.7}
+@media(max-width:520px){.pac{padding:10px}.pac span{font-size:17px}.pac b{font-size:13px}}
 .aviso{margin-top:18px;padding:14px 18px;border-radius:14px;background:#fff;font-size:15px;max-width:520px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
 .palco{position:relative;height:min(84svh,820px);display:grid;place-items:center}
 .palco .marca-fundo{position:absolute;inset:auto 0 50%;transform:translateY(50%);text-align:center;font:400 clamp(80px,11.5vw,230px)/1 var(--serif);letter-spacing:.04em;color:var(--ink);opacity:.06;pointer-events:none;white-space:nowrap;transition:color .6s}
@@ -281,6 +292,12 @@ details p{margin-top:12px;max-width:38em;opacity:.82}
     <div style="animation-delay:.46s">
       <div class="cor-linha"><span data-t="colour">Colour</span><em id="nome-cor" translate="no">Pinot</em><small id="acab-cor"></small></div>
       <ul class="amostras" id="amostras"></ul>
+      <div class="pacotes" id="pacotes" role="radiogroup">
+        <button type="button" class="pac" data-n="1" role="radio"><b data-t="p1">1 glass</b><span data-pp="1"></span></button>
+        <button type="button" class="pac" data-n="2" role="radio"><b data-t="p2">2 glasses</b><span data-pp="2"></span><i data-save="2"></i></button>
+        <button type="button" class="pac" data-n="3" role="radio"><b data-t="p3">3 glasses</b><span data-pp="3"></span><i data-save="3"></i></button>
+      </div>
+      <p class="kit" id="kit" hidden><span data-t="kitT">Your colours:</span> <span id="kit-cores"></span><small data-t="kitH"></small></p>
     </div>
     <div class="compra" style="animation-delay:.6s">
       <a class="pilula grande" href="#" data-compra><span data-t="buy">Order Pinot</span><span class="seta">→</span></a>
@@ -434,6 +451,6 @@ details p{margin-top:12px;max-width:38em;opacity:.82}
 
 <div class="obrigado" id="obrigado" hidden><div><h3 translate="no">STELO</h3><p data-t="thanks"></p><button class="pilula" type="button" onclick="this.closest('.obrigado').hidden=true">OK</button></div></div>
 
-<script src="js/stelo.js?v=7"></script>
+<script src="js/stelo.js?v=9"></script>
 </body>
 </html>
