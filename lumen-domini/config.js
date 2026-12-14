@@ -8,7 +8,7 @@
    preco:    PREÇO PROPOSTO (decisão do senhor pendente). CHF para Suíça/Liechtenstein, EUR para o resto.
    video:    caminho do filme 9:16 dentro desta pasta; vazio = a seção do filme fica escondida. */
 window.LD = {
-  checkout: "",
+  checkout: "https://buy.stripe.com/eVq5kCejc472flwdXU1Jm08",
   preco: { CHF: 49, EUR: 49 },
   video: "video/lumen-domini-filme-v3.mp4"   /* 14/12: filme do anúncio sem texto */
 };
