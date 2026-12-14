@@ -229,6 +229,12 @@ details p{margin-top:12px;max-width:38em;opacity:.82}
 .rodape nav{display:flex;flex-wrap:wrap;gap:22px}
 .rodape a{text-decoration:none}.rodape a:hover{text-decoration:underline}
 .rodape .logo{color:#fff;font-size:20px}
+.rodape .logo-grande{flex-basis:100%;text-align:center;font-size:clamp(60px,14.5vw,230px);line-height:.95;letter-spacing:.14em;white-space:nowrap;margin:24px 0 22px;padding-left:.14em;color:transparent;background:linear-gradient(100deg,#8d817c 0%,#8d817c 38%,#fff 50%,#8d817c 62%,#8d817c 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;animation:stelo-brilho 7s ease-in-out infinite;user-select:none}
+.rodape .logo-grande span{display:inline-block;opacity:0;transform:translateY(55%) scale(.96);filter:blur(6px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform 1.1s cubic-bezier(.2,.8,.2,1),filter .9s;background:inherit;-webkit-background-clip:text;background-clip:text}
+.rodape.vis .logo-grande span{opacity:1;transform:none;filter:none}
+.rodape.vis .logo-grande span:nth-child(2){transition-delay:.08s}.rodape.vis .logo-grande span:nth-child(3){transition-delay:.16s}.rodape.vis .logo-grande span:nth-child(4){transition-delay:.24s}.rodape.vis .logo-grande span:nth-child(5){transition-delay:.32s}
+@keyframes stelo-brilho{0%,35%{background-position:100% 0}75%,100%{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.rodape .logo-grande{animation:none}.rodape .logo-grande span{opacity:1;transform:none;filter:none;transition:none}}
 .barra-compra{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;border-radius:99px;background:rgba(255,255,255,.97);box-shadow:0 10px 30px rgba(0,0,0,.18);transform:translateY(140%);transition:transform .45s var(--ease)}
 .barra-compra.vista{transform:none}
 .barra-compra .mini{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:#222;white-space:nowrap}
@@ -343,7 +349,7 @@ details p{margin-top:12px;max-width:38em;opacity:.82}
 
 <section class="sec viagem">
   <div class="duas-col">
-    <div class="fig revela"><img class="cv" src="img/real/copo-e-haste-recorte.webp" alt="" width="683" height="461"><img class="tp" src="img/real/tampa-recorte.webp" alt="" width="553" height="574"></div>
+    <div class="fig revela" style="background:#dedfe3"><img src="img/real/sem-haste-v2.webp" alt="" width="1536" height="1024" style="width:100%;height:100%;object-fit:contain"></div>
     <div class="revela">
       <span class="k" data-t="via_k"></span>
       <h2 class="titulo"><span data-t="via_h"></span></h2>
@@ -355,7 +361,7 @@ details p{margin-top:12px;max-width:38em;opacity:.82}
 
 <section class="sec compara">
   <div class="grade">
-    <div class="foto revela"><img src="img/real/por-do-sol.webp" alt="" width="1536" height="1536"></div>
+    <div class="foto revela"><img src="img/real/por-do-sol-v2-45.webp" alt="" width="1049" height="1312"></div>
     <div class="revela">
       <span class="k" data-t="cmp_k"></span>
       <h2 class="titulo"><span data-t="cmp_h"></span></h2>
@@ -403,7 +409,7 @@ details p{margin-top:12px;max-width:38em;opacity:.82}
 </section>
 
 <section class="presente">
-  <div class="foto"><img src="img/real/cinco-escuro.webp" alt="" width="1100" height="697"></div>
+  <div class="foto" style="background:#171415;padding:0 5%"><img src="img/real/cinco-cores-v2.webp" alt="" width="1671" height="941" style="object-fit:contain;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)"></div>
   <div class="txt revela">
     <span class="k" data-t="pre_k"></span>
     <h2 class="titulo"><span data-t="pre_h"></span></h2>
@@ -423,7 +429,7 @@ details p{margin-top:12px;max-width:38em;opacity:.82}
 
 <section class="sec faq" id="faq">
   <div class="grade">
-    <div class="foto"><img src="img/real/noir-tampa.webp" alt="" width="1100" height="1100"></div>
+    <div class="foto"><img src="img/real/noir-tampa-v2-45.webp" alt="" width="1049" height="1312"></div>
     <div><h2 class="titulo"><span data-t="faq_h"></span></h2><div id="lista-faq"></div></div>
   </div>
 </section>
@@ -440,7 +446,7 @@ details p{margin-top:12px;max-width:38em;opacity:.82}
 </main>
 
 <footer class="rodape">
-  <span class="logo" translate="no">STELO</span>
+  <div class="logo logo-grande" translate="no" aria-label="STELO"><span>S</span><span>T</span><span>E</span><span>L</span><span>O</span></div>
   <nav><a href="legal/imprint.html" data-t="imprint">Imprint</a><a href="legal/privacy.html" data-t="privacy">Privacy</a><a href="legal/terms.html" data-t="terms">Terms &amp; returns</a><a href="mailto:hello@kinorastudio.ch">hello@kinorastudio.ch</a></nav>
 </footer>
 
@@ -452,5 +458,6 @@ details p{margin-top:12px;max-width:38em;opacity:.82}
 <div class="obrigado" id="obrigado" hidden><div><h3 translate="no">STELO</h3><p data-t="thanks"></p><button class="pilula" type="button" onclick="this.closest('.obrigado').hidden=true">OK</button></div></div>
 
 <script src="js/stelo.js?v=9"></script>
+<script>(function(){var r=document.querySelector('.rodape');if(!r)return;if(!('IntersectionObserver' in window)){r.classList.add('vis');return}new IntersectionObserver(function(e,o){e.forEach(function(x){if(x.isIntersecting){r.classList.add('vis');o.disconnect()}})},{threshold:.25}).observe(r)})();</script>
 </body>
 </html>
