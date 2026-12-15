@@ -210,6 +210,7 @@ $$("[data-compra]").forEach(function(a){a.addEventListener("click",function(e){
  var S=window.STELO||{},link=(N===1?S.checkout:S["checkout"+N])||"";
  e.preventDefault();
  if(!link){$("#aviso-loja").hidden=false;document.getElementById("comprar").scrollIntoView({behavior:"smooth"});return}
+ try{var PR=(S.pacotes&&S.pacotes[N])||S.preco||{};window.steloCheckout&&window.steloCheckout(PR.CHF||39)}catch(_){}
  location.href=link+(link.indexOf("?")>-1?"&":"?")+"client_reference_id="+encodeURIComponent(N>1?KIT.map(function(x){return x.id}).join("_"):cor.id)+"&locale="+lang;
 })});
 
