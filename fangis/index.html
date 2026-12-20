@@ -6,8 +6,6 @@
 <script>/* idioma automático SÓ na raiz (inglês): sem escolha guardada e com o navegador em de/fr/it, vai para a pasta do idioma mantendo ?query e #hash (o Stripe volta para /fangis/?ok=1). Escolha "en" guardada = nunca redireciona. */(function(){try{var s=null;try{s=localStorage.getItem("fangis-lang")}catch(e){}if(s==="en")return;var l=String(s||(navigator.languages&&navigator.languages[0])||navigator.language||"").slice(0,2).toLowerCase();if(!/^(de|fr|it)$/.test(l))return;var p=location.pathname;if(!/\/$/.test(p))p=/\.html?$/.test(p)?p.replace(/[^\/]*$/,""):p+"/";location.replace(p+l+"/"+location.search+location.hash)}catch(e){}})();</script>
 <title>FANGIS – Light game for cats and dogs · CHF 39</title>
 <meta name="description" content="A paw-shaped projector sends a nimble squirrel of light darting across the floor. You stay on the sofa, your cat goes hunting. Free shipping with tracking.">
-<!-- RASCUNHO LOCAL (20/12/2026): tirar o noindex só quando o senhor aprovar a publicação em kinorastudio.ch/fangis -->
-<meta name="robots" content="noindex">
 <link rel="canonical" href="https://kinorastudio.ch/fangis/">
 <link rel="alternate" hreflang="en" href="https://kinorastudio.ch/fangis/">
 <link rel="alternate" hreflang="de" href="https://kinorastudio.ch/fangis/de/">
