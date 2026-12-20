@@ -1,0 +1,15 @@
+/* FANGIS · páginas legais (rascunho, 20/12/2026) */
+@font-face{font-family:"Fredoka";src:url("../fonts/fredoka-one-400.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Nunito";src:url("../fonts/nunito-variavel.woff2") format("woff2");font-weight:200 1000;font-display:swap}
+:root{--papier:#fff6ea;--kakao:#2e1d16;--honig:#ffc65c;--aprikose:#a8450f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papier);color:var(--kakao);font:400 17px/1.65 "Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.w{max-width:760px;margin:0 auto;padding:40px 22px 90px}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid rgba(46,29,22,.12);padding-bottom:18px;margin-bottom:46px}
+.home{font:400 22px/1 "Fredoka",system-ui,sans-serif;letter-spacing:.04em;color:var(--kakao);text-decoration:none}
+h1{font:400 clamp(34px,6vw,52px)/1.05 "Fredoka",system-ui,sans-serif;margin:0 0 10px}
+h2{font:400 23px/1.2 "Fredoka",system-ui,sans-serif;color:var(--aprikose);margin:38px 0 8px}
+.meta{opacity:.7;font-size:14px;margin:0 0 30px}
+a{color:var(--aprikose)}
+ul,ol{padding-left:22px}
+.modelo{border:2px dashed rgba(46,29,22,.25);padding:16px 18px;border-radius:14px;font-size:16px}
