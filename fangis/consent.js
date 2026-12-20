@@ -4,7 +4,9 @@
    - Purchase: o Stripe devolve o comprador para /fangis/?ok=1; dispara uma vez por sessão. */
 (function () {
   var KEY = "kinora-consent", PIXEL = "648607591019994", PRECO = 39, MOEDA = "CHF";
-  var t = ["Meta-Pixel zur Werbemessung – nur mit Ihrer Zustimmung.", "Datenschutz", "Ablehnen", "Akzeptieren"];
+  /* textos por idioma: window.FANGIS_TXT.ck (definido no index.html de cada idioma); sem ele, alemão */
+  var TX = window.FANGIS_TXT || {};
+  var t = TX.ck || ["Meta-Pixel zur Werbemessung – nur mit Ihrer Zustimmung.", "Datenschutz", "Ablehnen", "Akzeptieren"];
 
   function load() {
     if (window.fbq) return;
@@ -23,7 +25,7 @@
   /* compacto: uma faixa baixa no canto, texto curto e os dois botões na mesma linha */
   box.style.cssText = "position:fixed;left:12px;bottom:12px;z-index:1000;width:min(560px,calc(100% - 24px));margin:0;background:#2e1d16;color:#fff6ea;border:1px solid #5a3a2a;border-radius:18px;padding:8px 8px 8px 16px;box-shadow:0 14px 40px rgba(0,0,0,.35);font:600 14px/1.35 Nunito,system-ui,sans-serif;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px";
   var p = document.createElement("p"); p.style.cssText = "margin:0;flex:1 1 220px"; p.textContent = t[0] + " ";
-  var a = document.createElement("a"); a.href = "legal/datenschutz.html"; a.textContent = t[1]; a.style.color = "#ffc65c"; p.appendChild(a);
+  var a = document.createElement("a"); a.href = (TX.base || "") + "legal/datenschutz.html"; a.textContent = t[1]; a.style.color = "#ffc65c"; p.appendChild(a);
   var bx = document.createElement("div"); bx.style.cssText = "display:flex;gap:8px;margin-left:auto";
   function botao(txt, cheio) {
     var b = document.createElement("button"); b.type = "button"; b.textContent = txt;

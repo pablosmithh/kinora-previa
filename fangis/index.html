@@ -1,14 +1,25 @@
 <!doctype html>
-<html lang="de-CH">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>FANGIS – Lichtspiel für Katzen und Hunde · CHF 39.–</title>
-<meta name="description" content="Ein Projektor in Pfotenform wirft ein flinkes Eichhörnchen aus Licht auf den Boden. Sie bleiben auf dem Sofa, Ihr Büsi geht auf Jagd. Gratisversand mit Tracking.">
+<script>/* idioma automático SÓ na raiz (inglês): sem escolha guardada e com o navegador em de/fr/it, vai para a pasta do idioma mantendo ?query e #hash (o Stripe volta para /fangis/?ok=1). Escolha "en" guardada = nunca redireciona. */(function(){try{var s=null;try{s=localStorage.getItem("fangis-lang")}catch(e){}if(s==="en")return;var l=String(s||(navigator.languages&&navigator.languages[0])||navigator.language||"").slice(0,2).toLowerCase();if(!/^(de|fr|it)$/.test(l))return;var p=location.pathname;if(!/\/$/.test(p))p=/\.html?$/.test(p)?p.replace(/[^\/]*$/,""):p+"/";location.replace(p+l+"/"+location.search+location.hash)}catch(e){}})();</script>
+<title>FANGIS – Light game for cats and dogs · CHF 39</title>
+<meta name="description" content="A paw-shaped projector sends a nimble squirrel of light darting across the floor. You stay on the sofa, your cat goes hunting. Free shipping with tracking.">
+<!-- RASCUNHO LOCAL (20/12/2026): tirar o noindex só quando o senhor aprovar a publicação em kinorastudio.ch/fangis -->
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://kinorastudio.ch/fangis/">
+<link rel="alternate" hreflang="en" href="https://kinorastudio.ch/fangis/">
+<link rel="alternate" hreflang="de" href="https://kinorastudio.ch/fangis/de/">
+<link rel="alternate" hreflang="fr" href="https://kinorastudio.ch/fangis/fr/">
+<link rel="alternate" hreflang="it" href="https://kinorastudio.ch/fangis/it/">
+<link rel="alternate" hreflang="x-default" href="https://kinorastudio.ch/fangis/">
+<meta property="og:url" content="https://kinorastudio.ch/fangis/">
+<meta property="og:locale" content="en_GB">
 <meta name="theme-color" content="#1e1a2b">
-<meta property="og:title" content="FANGIS – Sie bleiben auf dem Sofa. Ihr Büsi geht auf Jagd.">
-<meta property="og:description" content="Ein Eichhörnchen aus Licht flitzt über den Boden. Gratisversand mit Sendungsverfolgung, 14 Tage Rückgaberecht.">
-<meta property="og:image" content="img/stube-abend.webp">
+<meta property="og:title" content="FANGIS – You stay on the sofa. Your cat goes hunting.">
+<meta property="og:description" content="A squirrel of light darts across the floor. Free shipping with tracking, 14-day returns.">
+<meta property="og:image" content="https://kinorastudio.ch/fangis/img/stube-abend.webp">
 <link rel="preload" href="fonts/fredoka-one-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/stube-abend.webp" as="image">
 <style>
@@ -452,23 +463,50 @@ html.mit-pfote a,html.mit-pfote button,html.mit-pfote summary,html.mit-pfote [ro
  .revela,.lead,.kauf,.runde,.wort>span{opacity:1!important;transform:none!important}
  .fang-stempel{opacity:1!important;transform:rotate(-4deg)!important}
 }
+
+/* seletor de idioma (EN · DE · FR · IT): em linha no computador, menu compacto no celular */
+.kopf-r{display:flex;align-items:center;gap:14px}
+.kopf .sprachen{display:flex;align-items:center;gap:1px;font:800 13px/1 "Nunito",system-ui;letter-spacing:.06em}
+.kopf .sprachen a{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:36px;padding:0 6px;border-radius:999px;text-decoration:none;opacity:.72;border:1.5px solid transparent;transition:opacity .2s,border-color .2s}
+.kopf .sprachen a:hover{opacity:1}
+.kopf .sprachen a[aria-current]{opacity:1;border-color:currentColor}
+.kopf .sprachen span{opacity:.4}
+.sprache-m{display:none;position:relative}
+.sprache-m summary{list-style:none;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 13px;border-radius:999px;border:1.5px solid currentColor;font:800 13px/1 "Nunito",system-ui;letter-spacing:.06em;cursor:pointer}
+.sprache-m summary::-webkit-details-marker{display:none}
+.sprache-m summary::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .25s}
+.sprache-m[open] summary::after{transform:translateY(1px) rotate(-135deg)}
+.sprache-m>div{position:absolute;right:0;top:calc(100% + 8px);min-width:176px;display:grid;gap:2px;padding:6px;background:var(--kakao);color:var(--papier);border-radius:16px;box-shadow:0 18px 40px -12px rgba(0,0,0,.55)}
+.sprache-m>div a{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:44px;padding:0 12px;border-radius:10px;text-decoration:none;font:700 15px/1 "Nunito",system-ui}
+.sprache-m>div a b{font-weight:800;font-size:12px;letter-spacing:.08em;opacity:.55}
+.sprache-m>div a[aria-current]{background:rgba(255,198,92,.16);color:var(--honig)}
+@media (max-width:1100px){.kopf nav:not(.sprachen){display:none}}
+@media (max-width:820px){.kopf .sprachen{display:none}.sprache-m{display:block}}
+@media (max-width:560px){.kopf .kp{display:none}.kopf-r{gap:10px}}
+@media (max-width:389px){.kopf{gap:10px}.kopf-r{gap:8px}.sprache-m summary{padding:0 9px;gap:5px}.kopf .knopf.klein{padding:12px 12px;font-size:14px}}
+@media (max-width:340px){.kopf .marke{font-size:21px;gap:7px}.kopf .marke svg{width:24px;height:24px}.sprache-m summary::after{display:none}}
+html[lang="en"] .held h1 .z{text-wrap:balance}
 </style>
 </head>
 <body>
-<a class="skip" href="#so">Zum Inhalt</a>
+<a class="skip" href="#so">Skip to content</a>
 
 <header class="kopf" id="kopf">
- <a class="marke" href="#spiel" translate="no" aria-label="FANGIS, zum Anfang">
+ <a class="marke" href="#spiel" translate="no" aria-label="FANGIS, back to top">
   <svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="42" rx="15" ry="13" fill="currentColor"/><ellipse cx="14" cy="26" rx="6.5" ry="8" fill="currentColor"/><ellipse cx="25" cy="15" rx="6.5" ry="8.5" fill="currentColor"/><ellipse cx="39" cy="15" rx="6.5" ry="8.5" fill="currentColor"/><ellipse cx="50" cy="26" rx="6.5" ry="8" fill="currentColor"/><circle cx="32" cy="43" r="4.5" fill="#ffc65c"/></svg>
   FANGIS
  </a>
- <nav aria-label="Seiten-Navigation"><a href="#so">So spielt es</a><a href="#regel">Die Regel</a><a href="#tiere">Katze &amp; Hund</a><a href="#fragen">Fragen</a></nav>
- <a class="knopf klein" href="#kaufen" data-compra><span data-preis>CHF 39.–</span> · Bestellen</a>
+ <nav aria-label="Page navigation"><a href="#so">How it works</a><a href="#regel">The rule</a><a href="#tiere">Cat &amp; dog</a><a href="#fragen">Questions</a></nav>
+ <div class="kopf-r">
+  <nav class="sprachen" aria-label="Language"><a href="./" hreflang="en" lang="en" data-lang="en" aria-current="page">EN</a><span aria-hidden="true">·</span><a href="de/" hreflang="de" lang="de-CH" data-lang="de">DE</a><span aria-hidden="true">·</span><a href="fr/" hreflang="fr" lang="fr-CH" data-lang="fr">FR</a><span aria-hidden="true">·</span><a href="it/" hreflang="it" lang="it-CH" data-lang="it">IT</a></nav>
+  <details class="sprache-m"><summary aria-label="Language: English">EN</summary><div><a href="./" hreflang="en" lang="en" data-lang="en" aria-current="page">English <b>EN</b></a><a href="de/" hreflang="de" lang="de-CH" data-lang="de">Deutsch <b>DE</b></a><a href="fr/" hreflang="fr" lang="fr-CH" data-lang="fr">Français <b>FR</b></a><a href="it/" hreflang="it" lang="it-CH" data-lang="it">Italiano <b>IT</b></a></div></details>
+  <a class="knopf klein" href="#kaufen" data-compra><span class="kp" data-preis>CHF 39</span><span><span class="kp">· </span>Order</span></a>
+ </div>
 </header>
 
 <main>
 <!-- 1 · TOPO -->
-<section class="held" id="spiel" aria-label="FANGIS Lichtspiel">
+<section class="held" id="spiel" aria-label="FANGIS light game">
  <div class="szene" aria-hidden="true">
   <img class="stube" src="img/stube-abend.webp" alt="" width="2880" height="1586" fetchpriority="high">
   <div class="dunkel"></div>
@@ -479,34 +517,34 @@ html.mit-pfote a,html.mit-pfote button,html.mit-pfote summary,html.mit-pfote [ro
   <img class="projektor" id="projektor" src="img/projektor.webp" alt="" width="760" height="840">
   <span class="linse" id="linse"></span>
   <div class="staub" id="staub"></div>
-  <div class="katze" id="katze"><img src="img/katze-sprung.webp" alt="" width="870" height="600"><span class="marke-anh"><span class="oese"></span><small>Fänge</small><b id="zahl">0</b></span></div>
+  <div class="katze" id="katze"><img src="img/katze-sprung.webp" alt="" width="870" height="600"><span class="marke-anh"><span class="oese"></span><small>Catches</small><b id="zahl">0</b></span></div>
  </div>
  <div class="boden" id="boden">
-  <img class="tier" id="tier" src="img/hoernchen.webp" alt="Eichhörnchen aus Licht – antippen, um es zu fangen" width="760" height="540" role="button" tabindex="0">
+  <img class="tier" id="tier" src="img/hoernchen.webp" alt="Squirrel made of light – tap to catch it" width="760" height="540" role="button" tabindex="0">
  </div>
  <div class="blase" id="blase" role="status" aria-live="polite"></div>
  <div class="demo-pfote" id="demo" aria-hidden="true"><svg viewBox="0 0 64 64"><g fill="#ffc65c" stroke="#2e1d16" stroke-width="3"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="14" cy="27" rx="6" ry="7.5"/><ellipse cx="25" cy="16" rx="6" ry="8"/><ellipse cx="39" cy="16" rx="6" ry="8"/><ellipse cx="50" cy="27" rx="6" ry="7.5"/></g></svg></div>
 
  <div class="text">
-  <span class="kicker">Lichtspiel für Katzen und Hunde</span>
-  <h1 id="titel"><span class="z">Sie bleiben auf dem Sofa.</span><span class="z">Ihr Büsi geht auf <em class="v2">Jagd.</em></span></h1>
-  <p class="lead"><span translate="no">FANGIS</span> ist ein kleiner Projektor in Pfotenform. Einstecken, einschalten, Licht dimmen – und <span data-m="lead">ein Eichhörnchen aus Licht flitzt zwischen leuchtenden Löchern über den Boden</span>. Sie müssen nichts halten und nichts schwenken.</p>
+  <span class="kicker">Light game for cats and dogs</span>
+  <h1 id="titel"><span class="z">You stay on the sofa.</span><span class="z">Your cat goes <em class="v2">hunting.</em></span></h1>
+  <p class="lead"><span translate="no">FANGIS</span> is a small projector shaped like a paw. Plug it in, switch it on, dim the lights – and <span data-m="lead">a squirrel made of light darts across the floor between glowing holes</span>. Nothing to hold, nothing to wave around.</p>
   <div class="kauf" id="kaufen">
-   <a class="knopf" href="#kaufen" data-compra>FANGIS bestellen – <span data-preis>CHF 39.–</span></a>
-   <div class="preis"><small>inkl. MwSt. · Gratisversand <br>mit Sendungsverfolgung</small></div>
+   <a class="knopf" href="#kaufen" data-compra>Order FANGIS – <span data-preis>CHF 39</span></a>
+   <div class="preis"><small>incl. VAT · Free shipping <br>with tracking</small></div>
   </div>
-  <p class="runde" id="runde"><span class="tipp" id="tipp"><span data-m="tipp">Probieren Sie es selbst: Erwischen Sie das Eichhörnchen.</span></span>
-   <button class="schalter" id="schalter" type="button" aria-pressed="false"><i></i>Stubenlicht an</button></p>
+  <p class="runde" id="runde"><span class="tipp" id="tipp"><span data-m="tipp">Try it yourself: catch the squirrel.</span></span>
+   <button class="schalter" id="schalter" type="button" aria-pressed="false"><i></i>Lights on</button></p>
  </div>
- <p class="licht-hinweis" id="licht-hinweis">Bei hellem Licht verblasst das Spiel – darum ist FANGIS ein Spiel für den Abend.</p>
+ <p class="licht-hinweis" id="licht-hinweis">In bright light the game fades – that's why <span translate="no">FANGIS</span> is an evening game.</p>
  <svg class="rand" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C 180 20, 330 88, 520 58 S 860 10, 1040 52 S 1300 86, 1440 40 V90 H0Z" fill="#fff6ea"/></svg>
 </section>
 
 <!-- 2 · SO SPIELT ES -->
 <section class="sektion papier so" id="so" data-wander>
  <div class="innen">
-  <span class="k">So spielt es</span>
-  <h2 class="revela">In drei Handgriffen wird der Boden zum <em class="ton">Spielfeld.</em></h2>
+  <span class="k">How it works</span>
+  <h2 class="revela">Three simple steps turn the floor into a <em class="ton">playground.</em></h2>
   <div class="raster">
    <figure class="raum" id="raum" data-s="1">
     <div class="raum-bild" aria-hidden="true">
@@ -520,15 +558,15 @@ html.mit-pfote a,html.mit-pfote button,html.mit-pfote summary,html.mit-pfote [ro
      <img class="r-proj" src="img/projektor.webp" alt="" width="760" height="840" loading="lazy">
      <span class="r-linse"></span>
     </div>
-    <figcaption><b>Schritt</b> <span id="raum-t">1 von 3 · Einstecken</span></figcaption>
+    <figcaption><b>Step</b> <span id="raum-t">1 of 3 · Plug in</span></figcaption>
    </figure>
    <div>
     <ol class="schritte">
-     <li class="revela"><span class="n" aria-hidden="true">1</span><div><h3>Einstecken</h3><p>Das USB-Kabel kommt an ein Handy-Netzteil, eine Powerbank oder den Laptop. Batterien braucht es keine.</p></div></li>
-     <li class="revela"><span class="n" aria-hidden="true">2</span><div><h3>Hinstellen</h3><p>Die Pfote auf den Boden oder ein tiefes Regal stellen, die Linse zur freien Fläche.</p></div></li>
-     <li class="revela"><span class="n" aria-hidden="true">3</span><div><h3>Licht dimmen</h3><p data-m="schritt3">Im abgedunkelten Raum leuchtet das Spiel am schönsten. Dann flitzt das Eichhörnchen los – und Ihr Büsi hinterher.</p></div></li>
+     <li class="revela"><span class="n" aria-hidden="true">1</span><div><h3>Plug in</h3><p>The USB cable goes into a phone charger, a power bank or your laptop. No batteries needed.</p></div></li>
+     <li class="revela"><span class="n" aria-hidden="true">2</span><div><h3>Set it down</h3><p>Stand the paw on the floor or a low shelf, with the lens facing an open space.</p></div></li>
+     <li class="revela"><span class="n" aria-hidden="true">3</span><div><h3>Dim the lights</h3><p data-m="schritt3">The game glows brightest in a darkened room. Then the squirrel darts off – with your cat right behind it.</p></div></li>
     </ol>
-    <div class="notiz revela"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="7" fill="#ffc65c"/><g stroke="#c8541c" stroke-width="2.4" stroke-linecap="round"><path d="M16 2v4M16 26v4M2 16h4M26 16h4M6 6l3 3M23 23l3 3M26 6l-3 3M9 23l-3 3"/></g></svg><span>Bei hellem Tageslicht ist das Lichtbild schwach. <b>FANGIS ist ein Spiel für den Abend</b> – oder für den Regentag mit zugezogenen Vorhängen.</span></div>
+    <div class="notiz revela"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="7" fill="#ffc65c"/><g stroke="#c8541c" stroke-width="2.4" stroke-linecap="round"><path d="M16 2v4M16 26v4M2 16h4M26 16h4M6 6l3 3M23 23l3 3M26 6l-3 3M9 23l-3 3"/></g></svg><span>In bright daylight the projection is faint. <b><span translate="no">FANGIS</span> is an evening game</b> – or a rainy-day game with the curtains drawn.</span></div>
    </div>
   </div>
  </div>
@@ -538,19 +576,19 @@ html.mit-pfote a,html.mit-pfote button,html.mit-pfote summary,html.mit-pfote [ro
 <section class="sektion regel" id="regel" data-wander>
  <div class="innen">
   <div class="raster">
-   <img class="gatta revela" id="gatta" src="img/katze-schaut.webp" alt="Eine graue Katze sitzt aufmerksam da und schaut auf den Boden" width="660" height="900" loading="lazy">
+   <img class="gatta revela" id="gatta" src="img/katze-schaut.webp" alt="A grey cat sits alert, watching the floor" width="660" height="900" loading="lazy">
    <div>
-    <span class="k">Die FANGIS-Regel</span>
-    <h2 class="revela">Jede Runde endet mit einem <em class="v2">Fang.</em></h2>
-    <p class="revela">Licht kann man jagen, aber nicht fangen. Darum spielen wir Fangis so: etwa zehn Minuten Lichtjagd, dann werfen Sie ein Spielmäuschen oder geben ein Leckerli. So hört Ihr Büsi mit einem Erfolg auf, statt danach noch lange das Licht zu suchen.</p>
+    <span class="k">The FANGIS rule</span>
+    <h2 class="revela">Every round ends with a <em class="v2">catch.</em></h2>
+    <p class="revela">You can chase light, but you can't catch it. So this is how we play <span translate="no">FANGIS</span>: about ten minutes of light hunting, then you toss a toy mouse or give a treat. That way your cat ends on a win instead of searching for the light long afterwards.</p>
     <div class="uhr" id="uhr" aria-hidden="true">
      <div class="fuell" id="fuell"></div>
-     <span class="marke-z" style="left:0">Licht an</span>
-     <span class="marke-z" style="left:50%">jagen, lauern, springen</span>
-     <span class="marke-z" style="left:100%">ca. 10 Min.</span>
+     <span class="marke-z" style="left:0">Light on</span>
+     <span class="marke-z" style="left:50%">chase, stalk, pounce</span>
+     <span class="marke-z" style="left:100%">about 10 min</span>
      <svg class="maus" id="maus" viewBox="0 0 64 40"><ellipse cx="30" cy="24" rx="20" ry="13" fill="#9a8a80"/><circle cx="47" cy="14" r="7" fill="#b9a89c"/><circle cx="50" cy="22" r="2" fill="#2e1d16"/><circle cx="56" cy="25" r="2.4" fill="#e78b8b"/><path d="M10 26 C -2 30, 2 38, 14 36" stroke="#9a8a80" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
     </div>
-    <span class="fang-stempel" id="stempel">Fang! Dann Licht aus und Stecker ziehen.</span>
+    <span class="fang-stempel" id="stempel">Catch! Then lights off and unplug.</span>
    </div>
   </div>
  </div>
@@ -559,20 +597,20 @@ html.mit-pfote a,html.mit-pfote button,html.mit-pfote summary,html.mit-pfote [ro
 <!-- 4 · COMPARAÇÃO -->
 <section class="sektion papier vergleich" id="vergleich" data-wander>
  <div class="innen">
-  <span class="k">Laserpointer oder FANGIS</span>
-  <h2 class="revela">Kein roter Punkt, den Sie halten <em class="ton">müssen.</em></h2>
+  <span class="k">Laser pointer or FANGIS</span>
+  <h2 class="revela">No red dot you have to <em class="ton">hold.</em></h2>
   <div class="duell">
    <article class="seite laser revela" aria-labelledby="d-laser">
     <div class="feld" aria-hidden="true">
      <img class="f-stube" src="img/stube-abend.webp" alt="" width="2880" height="1586" loading="lazy">
      <span class="l-spur"></span><span class="l-punkt"></span>
     </div>
-    <h3 id="d-laser"><span class="punkt" aria-hidden="true"></span>Laserpointer</h3>
+    <h3 id="d-laser"><span class="punkt" aria-hidden="true"></span>Laser pointer</h3>
     <dl>
-     <div><dt>Wer bewegt das Licht?</dt><dd>Ihre Hand, die ganze Zeit</dd></div>
-     <div><dt>Wohin fällt das Licht?</dt><dd>Dorthin, wo die Hand gerade zielt</dd></div>
-     <div><dt>Was sieht Ihr Büsi?</dt><dd>Einen Punkt</dd></div>
-     <div><dt>Wie endet das Spiel?</dt><dd>Der Punkt ist weg, die Katze sucht</dd></div>
+     <div><dt>Who moves the light?</dt><dd>Your hand, the whole time</dd></div>
+     <div><dt>Where does the light land?</dt><dd>Wherever your hand happens to aim</dd></div>
+     <div><dt>What does your cat see?</dt><dd>A dot</dd></div>
+     <div><dt>How does the game end?</dt><dd>The dot is gone, the cat keeps searching</dd></div>
     </dl>
    </article>
    <article class="seite fangis revela" aria-labelledby="d-fangis">
@@ -584,10 +622,10 @@ html.mit-pfote a,html.mit-pfote button,html.mit-pfote summary,html.mit-pfote [ro
     </div>
     <h3 id="d-fangis"><img class="mini-tier" data-m-src src="img/hoernchen.webp" alt="" width="760" height="540"><span translate="no">FANGIS</span></h3>
     <dl>
-     <div><dt>Wer bewegt das Licht?</dt><dd>Es läuft von selbst</dd></div>
-     <div><dt>Wohin fällt das Licht?</dt><dd>Auf den Boden vor der Pfote</dd></div>
-     <div><dt>Was sieht Ihr Büsi?</dt><dd data-m="sieht">Ein Eichhörnchen zwischen leuchtenden Löchern</dd></div>
-     <div><dt>Wie endet das Spiel?</dt><dd>Mit einem echten Fang</dd></div>
+     <div><dt>Who moves the light?</dt><dd>It runs by itself</dd></div>
+     <div><dt>Where does the light land?</dt><dd>On the floor in front of the paw</dd></div>
+     <div><dt>What does your cat see?</dt><dd data-m="sieht">A squirrel between glowing holes</dd></div>
+     <div><dt>How does the game end?</dt><dd>With a real catch</dd></div>
     </dl>
    </article>
   </div>
@@ -597,15 +635,15 @@ html.mit-pfote a,html.mit-pfote button,html.mit-pfote summary,html.mit-pfote [ro
 <!-- 5 · GATO E CÃO -->
 <section class="sektion papier tiere" id="tiere" data-wander>
  <div class="innen">
-  <span class="k">Für Katze und Hund</span>
-  <h2 class="revela">Katzen pirschen sich an. Hunde wollen <em class="ton">mitrennen.</em></h2>
+  <span class="k">For cats and dogs</span>
+  <h2 class="revela">Cats creep up. Dogs want to <em class="ton">join the chase.</em></h2>
   <div class="buehne">
-   <figure class="k1 revela" id="tier-k"><img src="img/katze-sprung.webp" alt="Eine getigerte Katze springt mit ausgestreckten Pfoten" width="870" height="600" loading="lazy"></figure>
-   <figure class="k2 revela" id="tier-h"><img src="img/hund.webp" alt="Ein Beagle duckt sich mit der Nase am Boden" width="930" height="700" loading="lazy"></figure>
+   <figure class="k1 revela" id="tier-k"><img src="img/katze-sprung.webp" alt="A tabby cat leaps with its paws outstretched" width="870" height="600" loading="lazy"></figure>
+   <figure class="k2 revela" id="tier-h"><img src="img/hund.webp" alt="A beagle crouches with its nose to the floor" width="930" height="700" loading="lazy"></figure>
   </div>
   <div class="unten">
-   <p class="revela"><span translate="no">FANGIS</span> ist für beide gemacht: Die Katze lauert am Rand und springt im richtigen Moment, der Hund geht tief und rennt hinterher. Mehrere Tiere im selben Haushalt spielen oft zusammen – dann gibt es am Schluss eben zwei Leckerli.</p>
-   <div class="ehrlich revela"><b>Ehrlich gesagt</b>Nicht jedes Tier mag Lichtspiele. Manche springen sofort, andere schauen erst eine Weile zu. Wenn Ihres nicht will, schicken Sie <span translate="no">FANGIS</span> innert 14 Tagen zurück.</div>
+   <p class="revela"><span translate="no">FANGIS</span> is made for both: the cat lies in wait at the edge and pounces at just the right moment, the dog gets down low and races after it. Several pets in the same home often play together – then there are simply two treats at the end.</p>
+   <div class="ehrlich revela"><b>To be honest</b>Not every pet likes light games. Some pounce right away, others watch for a while first. If yours isn't keen, send <span translate="no">FANGIS</span> back within 14 days.</div>
   </div>
  </div>
 </section>
@@ -613,23 +651,23 @@ html.mit-pfote a,html.mit-pfote button,html.mit-pfote summary,html.mit-pfote [ro
 <!-- 6 · O OBJETO -->
 <section class="sektion pfote" id="pfote" data-wander>
  <div class="innen">
-  <span class="k">Was Sie bekommen</span>
-  <h2 class="revela"><span class="z">Aus: eine Pfote im Regal.</span> <span class="z">An: ein <em class="ton">Spielfeld</em> am Boden.</span></h2>
-  <p class="revela" style="margin:16px auto 0">Ausgeschaltet sieht <span translate="no">FANGIS</span> nicht nach Technik aus. Eingeschaltet wirft die Linse vorne das Lichtbild auf den Boden.</p>
-  <button class="schalter pf-schalter revela" id="pfote-schalter" type="button" aria-pressed="false"><i></i>Einschalten</button>
+  <span class="k">What you get</span>
+  <h2 class="revela"><span class="z">Off: a paw on the shelf.</span> <span class="z">On: a <em class="ton">playground</em> on the floor.</span></h2>
+  <p class="revela" style="margin:16px auto 0">Switched off, <span translate="no">FANGIS</span> doesn't look like tech. Switched on, the lens at the front casts the projection onto the floor.</p>
+  <button class="schalter pf-schalter revela" id="pfote-schalter" type="button" aria-pressed="false"><i></i>Switch on</button>
   <div class="objekt">
    <div class="produkt">
-    <img src="img/projektor.webp" alt="Der FANGIS-Projektor: weisse Pfote mit schwarzen Ballen, blaue Linse vorne, schwarzer Standfuss" width="760" height="840" loading="lazy">
+    <img src="img/projektor.webp" alt="The FANGIS projector: white paw with black pads, blue lens at the front, black stand" width="760" height="840" loading="lazy">
     <span class="podest" aria-hidden="true"></span>
     <span class="p-strahl" aria-hidden="true"></span>
     <span class="p-linse" aria-hidden="true"></span>
     <div class="p-boden" aria-hidden="true"><span class="loch" style="left:22%;top:58%"></span><span class="loch" style="left:50%;top:30%"></span><span class="loch" style="left:78%;top:60%"></span><img class="p-tier" data-m-src src="img/hoernchen.webp" alt="" width="760" height="540"></div>
    </div>
    <div class="rufe">
-    <div class="ruf r1 revela"><b>Pfotenform</b>Weiss, mit schwarzen Ballen<svg viewBox="0 0 120 30"><path d="M0 14 H70 L118 28"/></svg></div>
-    <div class="ruf r2 revela"><b>Linse vorne</b>Hier kommt das Lichtbild heraus<svg viewBox="0 0 110 30"><path d="M110 14 H50 L2 4"/></svg></div>
-    <div class="ruf r3 revela"><b>Standfuss</b>Steht ruhig auf Boden oder Regal<svg viewBox="0 0 120 30"><path d="M0 14 H80 L118 6"/></svg></div>
-    <div class="ruf r4 revela"><b>USB-Strom</b>Netzteil, Powerbank oder Laptop<svg viewBox="0 0 100 30"><path d="M100 14 H40 L2 2"/></svg></div>
+    <div class="ruf r1 revela"><b>Paw shape</b>White, with black pads<svg viewBox="0 0 120 30"><path d="M0 14 H70 L118 28"/></svg></div>
+    <div class="ruf r2 revela"><b>Lens at the front</b>This is where the projection comes out<svg viewBox="0 0 110 30"><path d="M110 14 H50 L2 4"/></svg></div>
+    <div class="ruf r3 revela"><b>Stand</b>Sits steady on the floor or a shelf<svg viewBox="0 0 120 30"><path d="M0 14 H80 L118 6"/></svg></div>
+    <div class="ruf r4 revela"><b>USB power</b>Charger, power bank or laptop<svg viewBox="0 0 100 30"><path d="M100 14 H40 L2 2"/></svg></div>
    </div>
   </div>
  </div>
@@ -638,17 +676,17 @@ html.mit-pfote a,html.mit-pfote button,html.mit-pfote summary,html.mit-pfote [ro
 <!-- 7 · PERGUNTAS -->
 <section class="sektion papier fragen" id="fragen">
  <div class="innen">
-  <span class="k">Fragen</span>
-  <h2 class="revela">Bevor Sie <em class="ton">bestellen.</em></h2>
+  <span class="k">Questions</span>
+  <h2 class="revela">Before you <em class="ton">order.</em></h2>
   <div class="liste">
-   <details><summary>Funktioniert es auch tagsüber?</summary><p>Am schönsten leuchtet es in einem abgedunkelten Raum oder am Abend. Bei hellem Tageslicht ist das Bild schwach, wie bei jedem Projektor. Oben auf dieser Seite können Sie es ausprobieren: Schalten Sie das Stubenlicht an.</p></details>
-   <details><summary>Ist das Licht gefährlich für die Augen?</summary><p>Das Lichtbild fällt schräg auf den Boden, nicht in die Augen. Trotzdem gilt wie bei jeder Lampe: Ihr Tier soll nicht direkt in die Linse schauen. Sie selbst auch nicht.</p></details>
-   <details><summary>Darf FANGIS laufen, wenn ich weg bin?</summary><p>Nein. <span translate="no">FANGIS</span> ist ein Spiel für gemeinsame Zeit: Sie schalten ein, schauen zu und schalten wieder aus. Ziehen Sie den Stecker, wenn Sie den Raum verlassen.</p></details>
-   <details><summary>Springen die Figuren aus dem Boden?</summary><p>Nein. Das Lichtbild ist flach, wie ein kleines Kino auf dem Boden, und es reagiert nicht auf Berührung. Gejagt wird trotzdem – und am Schluss kommt der echte Fang.</p></details>
-   <details><summary>Braucht es Batterien?</summary><p>Nein. Der Strom kommt über das USB-Kabel, zum Beispiel aus einem Handy-Netzteil, einer Powerbank oder dem Laptop.</p></details>
-   <details><summary>Auf welchem Boden spielt es sich am besten?</summary><p>Auf einer freien, ebenen Fläche: Parkett, Fliesen, Laminat oder ein kurzer Teppich.</p></details>
-   <details><summary>Wie wird versendet?</summary><p>Der Versand ist gratis. Sobald Ihr Paket unterwegs ist, erhalten Sie die Sendungsnummer per E-Mail.</p></details>
-   <details><summary>Und wenn es meinem Tier nicht gefällt?</summary><p>Sie haben 14 Tage Zeit, <span translate="no">FANGIS</span> zurückzuschicken. Schreiben Sie an <a href="mailto:hello@kinorastudio.ch">hello@kinorastudio.ch</a> – wir sagen Ihnen, wie.</p></details>
+   <details><summary>Does it work during the day too?</summary><p>It glows best in a darkened room or in the evening. In bright daylight the picture is faint, as with any projector. You can try it at the top of this page: switch the lights on.</p></details>
+   <details><summary>Is the light bad for the eyes?</summary><p>The projection falls at an angle onto the floor, not into the eyes. Still, as with any lamp: your pet shouldn't look straight into the lens. Neither should you.</p></details>
+   <details><summary>Can FANGIS run while I'm out?</summary><p>No. <span translate="no">FANGIS</span> is a game for time together: you switch it on, watch, and switch it off again. Unplug it when you leave the room.</p></details>
+   <details><summary>Do the figures jump out of the floor?</summary><p>No. The projection is flat, like a little cinema on the floor, and it doesn't react to touch. There's still plenty of hunting – and at the end comes the real catch.</p></details>
+   <details><summary>Does it need batteries?</summary><p>No. Power comes through the USB cable, for example from a phone charger, a power bank or your laptop.</p></details>
+   <details><summary>Which floor works best?</summary><p>A clear, level surface: parquet, tiles, laminate or a short-pile rug.</p></details>
+   <details><summary>How is it shipped?</summary><p>Shipping is free. As soon as your parcel is on its way, you'll get the tracking number by email.</p></details>
+   <details><summary>What if my pet doesn't like it?</summary><p>You have 14 days to send <span translate="no">FANGIS</span> back. Write to <a href="mailto:hello@kinorastudio.ch">hello@kinorastudio.ch</a> – we'll tell you how.</p></details>
   </div>
  </div>
 </section>
@@ -659,34 +697,35 @@ html.mit-pfote a,html.mit-pfote button,html.mit-pfote summary,html.mit-pfote [ro
  <div class="loecher" aria-hidden="true"><span class="loch" style="left:22%;top:50%"></span><span class="loch" style="left:50%;top:30%"></span><span class="loch" style="left:78%;top:55%"></span></div>
  <div class="innen">
   <p class="bilanz" id="bilanz"></p>
-  <h2>Heute Abend ist <em class="v2">Fangis.</em></h2>
-  <p>Gratisversand mit Sendungsverfolgung · 14 Tage Rückgaberecht · sichere Kartenzahlung</p>
-  <a class="knopf" href="#kaufen" data-compra>FANGIS bestellen – <span data-preis>CHF 39.–</span></a>
+  <h2>Tonight we play <em class="v2"><span translate="no">Fangis</span>.</em></h2>
+  <p>Free shipping with tracking · 14-day returns · secure card payment</p>
+  <a class="knopf" href="#kaufen" data-compra>Order FANGIS – <span data-preis>CHF 39</span></a>
  </div>
 </section>
 </main>
 
 <footer>
  <div class="innen">
-  <span><span translate="no">FANGIS</span> ist ein Shop von <span translate="no">Kinora</span>, Schweiz. Illustrationen: <span translate="no">Kinora</span>.</span>
-  <nav aria-label="Rechtliches"><a href="legal/impressum.html">Impressum</a><a href="legal/datenschutz.html">Datenschutz</a><a href="legal/agb.html">AGB &amp; Rückgabe</a></nav>
+  <span><span translate="no">FANGIS</span> is a shop by <span translate="no">Kinora</span>, Switzerland. Illustrations: <span translate="no">Kinora</span>.</span>
+  <nav aria-label="Legal"><a href="legal/impressum.html" hreflang="de">Legal notice</a><a href="legal/datenschutz.html" hreflang="de">Privacy</a><a href="legal/agb.html" hreflang="de">Terms &amp; returns</a></nav>
  </div>
 </footer>
 
-<div class="leiste" id="leiste" aria-hidden="true"><span translate="no">FANGIS · <span data-preis>CHF 39.–</span></span><a class="knopf klein" href="#kaufen" data-compra tabindex="-1">Bestellen</a></div>
-<div class="hinweis" id="aviso-loja" role="alert" hidden><b>Gleich ist es so weit.</b><br>Unser Shop öffnet bald. Schreiben Sie an <a href="mailto:hello@kinorastudio.ch">hello@kinorastudio.ch</a> – wir legen Ihnen eine Pfote zur Seite.<br><button class="knopf klein dunkel" type="button" id="aviso-zu">Alles klar</button></div>
-<div class="hinweis" id="obrigado" role="status" hidden><b>Danke!</b><br>Ihre Bestellung ist bestätigt. Die Sendungsnummer kommt per E-Mail. Heute Abend ist Fangis.<br><button class="knopf klein dunkel" type="button" id="danke-zu">Schliessen</button></div>
+<div class="leiste" id="leiste" aria-hidden="true"><span translate="no">FANGIS · <span data-preis>CHF 39</span></span><a class="knopf klein" href="#kaufen" data-compra tabindex="-1">Order</a></div>
+<div class="hinweis" id="aviso-loja" role="alert" hidden><b>Almost there.</b><br>Our shop opens soon. Write to <a href="mailto:hello@kinorastudio.ch">hello@kinorastudio.ch</a> – we'll set a paw aside for you.<br><button class="knopf klein dunkel" type="button" id="aviso-zu">Got it</button></div>
+<div class="hinweis" id="obrigado" role="status" hidden><b>Thank you!</b><br>Your order is confirmed. The tracking number will follow by email. Tonight we play <span translate="no">Fangis</span>.<br><button class="knopf klein dunkel" type="button" id="danke-zu">Close</button></div>
 
 <div class="pfote-zeiger" id="zeiger" aria-hidden="true"><svg viewBox="0 0 64 64"><g fill="#ffc65c" stroke="#2e1d16" stroke-width="3"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="14" cy="27" rx="6" ry="7.5"/><ellipse cx="25" cy="16" rx="6" ry="8"/><ellipse cx="39" cy="16" rx="6" ry="8"/><ellipse cx="50" cy="27" rx="6" ry="7.5"/></g></svg></div>
 <img class="wander" id="wander" src="img/hoernchen.webp" alt="" width="760" height="540" aria-hidden="true">
 
 <script type="application/json" id="kinora-teste">[
  {"nome":"Kaufknopf ohne Stripe-Link zeigt den Hinweis","passos":[{"clicar":".kauf .knopf"},{"esperar":500},{"visivel":"#aviso-loja"}]},
- {"nome":"Stubenlicht-Schalter wechselt","passos":[{"esperar":3200},{"clicar":"#schalter"},{"esperar":400},{"texto":["#schalter","Stubenlicht aus"]}]},
+ {"nome":"Stubenlicht-Schalter wechselt","passos":[{"esperar":3200},{"clicar":"#schalter"},{"esperar":400},{"texto":["#schalter","Lights off"]}]},
  {"nome":"Lichttier fangen zählt","passos":[{"esperar":4200},{"clicar":"#tier"},{"esperar":600},{"muda":"#zahl"}]},
- {"nome":"Pfote schaltet ein und aus","passos":[{"rolar":"#pfote"},{"esperar":1600},{"texto":["#pfote-schalter","Ausschalten"]},{"clicar":"#pfote-schalter"},{"esperar":400},{"texto":["#pfote-schalter","Einschalten"]}]},
+ {"nome":"Pfote schaltet ein und aus","passos":[{"rolar":"#pfote"},{"esperar":1600},{"texto":["#pfote-schalter","Switch off"]},{"clicar":"#pfote-schalter"},{"esperar":400},{"texto":["#pfote-schalter","Switch on"]}]},
  {"nome":"Frage öffnet","passos":[{"rolar":"#fragen"},{"clicar":"#fragen summary"},{"esperar":300},{"visivel":"#fragen details[open] p"}]}
 ]</script>
+<script>/* textos que o JS escreve (idioma desta página) */window.FANGIS_TXT={"chf": "CHF {v}", "eur": "€{v}", "ck": ["Meta pixel for ad measurement – only with your consent.", "Privacy", "Decline", "Accept"], "mot": {"hoernchen": {"lead": "a squirrel made of light darts across the floor between glowing holes", "tipp": "Try it yourself: catch the squirrel.", "schritt3": "The game glows brightest in a darkened room. Then the squirrel darts off – with your cat right behind it.", "sieht": "A squirrel between glowing holes", "alt": "Squirrel made of light – tap to catch it"}, "koi": {"lead": "koi made of light glide through a glowing pond on the floor", "tipp": "Try it yourself: catch the fish.", "schritt3": "The game glows brightest in a darkened room. Then the fish swim off – with your cat right behind them.", "sieht": "Fish in a glowing pond", "alt": "Fish made of light – tap to catch it"}}, "spruch": ["Gotcha!", "Two! Your cat would be proud.", "Three – now all that's missing is the treat.", "Meow! Another round?"], "licht": ["Lights on", "Lights off"], "wo": "Hm. Where did it go?", "plus": "+1 catch", "passo": ["Plug in", "Set it down", "Dim the lights"], "von": "of", "pfote": ["Switch on", "Switch off"], "base": "","bilanz":function(n){return "You've already made "+(n===1?"one catch":n+" catches")+" today. Now it's your cat's turn."}};</script>
 <script src="config.js"></script>
 <script src="js/fangis.js"></script>
 <script src="consent.js"></script>

@@ -1,13 +1,24 @@
-/* FANGIS · loja (rascunho local, 20/12/2026). Texto de-CH no index.html; aqui: o jogo de pegar a luz, a pata-cursor,
+/* FANGIS · loja (rascunho local, 20/12/2026). Texto de cada idioma no index.html da pasta (en na raiz, de/ fr/ it/);
+   as frases que o JS escreve vêm de window.FANGIS_TXT (script inline antes deste arquivo); sem ele, alemão. Aqui: o jogo de pegar a luz, a pata-cursor,
    a luz que passa pelas seções, a regra que se enche com a rolagem e o botão de compra (Stripe via config.js). */
 (function(){
 "use strict";
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var C=window.FANGIS||{},MOTIV=C.motiv==="koi"?"koi":"hoernchen";
+var T=window.FANGIS_TXT||{},B=T.base||"";
+var LANG=(document.documentElement.lang||"de").slice(0,2).toLowerCase();if(!/^(en|de|fr|it)$/.test(LANG))LANG="de";
+/* seletor de idioma: guarda a escolha (a raiz em inglês só redireciona sozinha se não houver escolha) e leva a query (utm) junto */
+$$("[data-lang]").forEach(function(a){a.addEventListener("click",function(){
+ try{localStorage.setItem("fangis-lang",a.dataset.lang)}catch(e){}
+ var q=location.search.replace(/([?&])ok=1(&|$)/,"$1").replace(/[?&]$/,"");
+ if(q&&a.href.indexOf("?")<0)a.href=a.href.split("#")[0]+q;
+})});
 var MOT={
  hoernchen:{src:"img/hoernchen.webp",lead:"ein Eichhörnchen aus Licht flitzt zwischen leuchtenden Löchern über den Boden",tipp:"Probieren Sie es selbst: Erwischen Sie das Eichhörnchen.",schritt3:"Im abgedunkelten Raum leuchtet das Spiel am schönsten. Dann flitzt das Eichhörnchen los – und Ihr Büsi hinterher.",sieht:"Ein Eichhörnchen zwischen leuchtenden Löchern",alt:"Eichhörnchen aus Licht – antippen, um es zu fangen"},
  koi:{src:"img/koi.webp",lead:"Koi-Fische aus Licht ziehen durch einen leuchtenden Teich auf dem Boden",tipp:"Probieren Sie es selbst: Erwischen Sie den Fisch.",schritt3:"Im abgedunkelten Raum leuchtet das Spiel am schönsten. Dann ziehen die Fische los – und Ihr Büsi hinterher.",sieht:"Fische in einem leuchtenden Teich",alt:"Fisch aus Licht – antippen, um ihn zu fangen"}
 }[MOTIV];
+if(T.mot&&T.mot[MOTIV])for(var k0 in T.mot[MOTIV])MOT[k0]=T.mot[MOTIV][k0];
+MOT.src=B+MOT.src;
 $$("[data-m]").forEach(function(el){var v=MOT[el.dataset.m];if(v)el.textContent=v});
 $$("#tier,#wander,[data-m-src]").forEach(function(im){im.src=MOT.src});
 $("#tier").setAttribute("alt",MOT.alt);
@@ -17,9 +28,9 @@ var tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
 var reg=((navigator.languages||[navigator.language||""]).join(" ").match(/-(CH|LI)\b/i)||[])[1];
 var MOEDA=(/Zurich|Vaduz|Busingen/.test(tz)||reg)?"CHF":"EUR";
 var P=C.preco||{CHF:39,EUR:39};
-function fmt(v){return MOEDA==="CHF"?"CHF "+v+".–":"€ "+v}
+/* formato por idioma: T.chf / T.eur com {v} (de/fr/it "CHF 39.–", en "CHF 39") */
+function fmt(v){return (MOEDA==="CHF"?(T.chf||"CHF {v}.–"):(T.eur||"€ {v}")).replace("{v}",v)}
 $$("[data-preis]").forEach(function(el){el.textContent=fmt(P[MOEDA])});
-$$("[data-compra]").forEach(function(a){if(/CHF 39\.–/.test(a.textContent))a.textContent=a.textContent.replace("CHF 39.–",fmt(P[MOEDA]))});
 
 var reduz=matchMedia("(prefers-reduced-motion: reduce)").matches;
 var fein=matchMedia("(pointer:fine)").matches;
@@ -28,10 +39,10 @@ function cl(v){return v<0?0:v>1?1:v}
 /* ---------- placar ---------- */
 var N=0;try{N=+(localStorage.getItem("fangis-gefangen")||0)}catch(e){}
 var zahl=$("#zahl");zahl.textContent=N;
-function bilanz(){var b=$("#bilanz");b.textContent=N>0?("Sie haben heute schon "+N+"× gefangen. Jetzt ist Ihr Büsi dran."):""}
+function bilanz(){var b=$("#bilanz");b.textContent=N>0?(T.bilanz?T.bilanz(N):("Sie haben heute schon "+N+"× gefangen. Jetzt ist Ihr Büsi dran.")):""}
 bilanz();
 function zaehle(){N++;try{localStorage.setItem("fangis-gefangen",N)}catch(e){}zahl.textContent=N;zahl.classList.remove("hupf");void zahl.offsetWidth;zahl.classList.add("hupf");setTimeout(function(){zahl.classList.remove("hupf")},450);bilanz()}
-var SPRUCH=["Erwischt!","Zwei! Ihr Büsi wäre stolz.","Drei – jetzt fehlt nur noch das Leckerli.","Miau! Noch eine Runde?"];
+var SPRUCH=T.spruch||["Erwischt!","Zwei! Ihr Büsi wäre stolz.","Drei – jetzt fehlt nur noch das Leckerli.","Miau! Noch eine Runde?"];
 var blase=$("#blase"),blT;
 function sag(t){blase.textContent=t;blase.classList.add("zeigt");clearTimeout(blT);blT=setTimeout(function(){blase.classList.remove("zeigt")},1900)}
 
@@ -110,7 +121,7 @@ new IntersectionObserver(function(es){es.forEach(function(en){aktiv=en.isInterse
 
 /* luz da sala: mostra por que é um jogo da noite */
 var sch=$("#schalter");
-sch.addEventListener("click",function(){var an=sch.getAttribute("aria-pressed")!=="true";sch.setAttribute("aria-pressed",an?"true":"false");held.classList.toggle("taghell",an);sch.lastChild.textContent=an?"Stubenlicht aus":"Stubenlicht an";if(an)sag("Hm. Wo ist es hin?")});
+sch.addEventListener("click",function(){var an=sch.getAttribute("aria-pressed")!=="true";sch.setAttribute("aria-pressed",an?"true":"false");held.classList.toggle("taghell",an);var LI=T.licht||["Stubenlicht an","Stubenlicht aus"];sch.lastChild.textContent=an?LI[1]:LI[0];if(an)sag(T.wo||"Hm. Wo ist es hin?")});
 
 /* entrada: sala acesa → luz apaga → lente → feixe → buracos → bicho → título */
 /* pata de demonstração: aparece ao lado do esquilo e dá um tapinha; some no primeiro gesto do visitante */
@@ -152,14 +163,14 @@ function lauf(sek){
  setTimeout(function(){laeuft=false;wander.className="wander"},2650);
 }
 wander.addEventListener("pointerdown",function(e){if(!laeuft)return;var r=wander.getBoundingClientRect();zaehle();wander.classList.add("erwischt");plus(r.left+r.width/2,r.top)});
-function plus(x,y){var p=document.createElement("span");p.textContent="+1 Fang";p.style.cssText="position:fixed;z-index:3001;left:"+x+"px;top:"+y+"px;transform:translate(-50%,0);font:400 20px/1 Fredoka,system-ui;color:#c8541c;pointer-events:none;transition:transform .9s cubic-bezier(.16,1,.3,1),opacity .9s";document.body.appendChild(p);requestAnimationFrame(function(){p.style.transform="translate(-50%,-50px)";p.style.opacity="0"});setTimeout(function(){p.remove()},950)}
+function plus(x,y){var p=document.createElement("span");p.textContent=T.plus||"+1 Fang";p.style.cssText="position:fixed;z-index:3001;left:"+x+"px;top:"+y+"px;transform:translate(-50%,0);font:400 20px/1 Fredoka,system-ui;color:#c8541c;pointer-events:none;transition:transform .9s cubic-bezier(.16,1,.3,1),opacity .9s";document.body.appendChild(p);requestAnimationFrame(function(){p.style.transform="translate(-50%,-50px)";p.style.opacity="0"});setTimeout(function(){p.remove()},950)}
 var gesehen={};
 var wo=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&!gesehen[en.target.id]&&performance.now()>3500){gesehen[en.target.id]=1;setTimeout(function(){lauf(en.target)},250)}})},{threshold:.35});
 $$("[data-wander]").forEach(function(s){wo.observe(s)});
 
 /* ---------- 2 · a sala em três passos: cada passo muda a sala (cabo acende, lugar marcado, luz apaga e o jogo abre) ---------- */
-var raum=$("#raum"),so=$("#so"),rt=$("#raum-t"),lis=$$(".schritte li"),PASSO=["Einstecken","Hinstellen","Licht dimmen"],klein=matchMedia("(max-width:900px)");
-function schritt(n){if(raum.dataset.s==n)return;raum.dataset.s=n;rt.textContent=n+" von 3 · "+PASSO[n-1];lis.forEach(function(li,k){li.classList.toggle("jetzt",k===n-1)})}
+var raum=$("#raum"),so=$("#so"),rt=$("#raum-t"),lis=$$(".schritte li"),PASSO=T.passo||["Einstecken","Hinstellen","Licht dimmen"],VON=T.von||"von",klein=matchMedia("(max-width:900px)");
+function schritt(n){if(raum.dataset.s==n)return;raum.dataset.s=n;rt.textContent=n+" "+VON+" 3 · "+PASSO[n-1];lis.forEach(function(li,k){li.classList.toggle("jetzt",k===n-1)})}
 var sio=new IntersectionObserver(function(es){if(klein.matches)return;es.forEach(function(en){if(en.isIntersecting){so.classList.add("lauft");schritt(lis.indexOf(en.target)+1)}})},{rootMargin:"-40% 0px -40% 0px"});
 lis.forEach(function(li,k){sio.observe(li);li.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse"){so.classList.add("lauft");schritt(k+1)}})});
 /* no celular o quadro não fica preso: os passos se revezam sozinhos enquanto a sala está na tela */
@@ -172,7 +183,7 @@ if(reduz&&klein.matches)schritt(3);
 
 /* ---------- 6 · a pata nos dois estados ---------- */
 var pf=$("#pfote"),pfs=$("#pfote-schalter"),pfJa=false;
-function pfSet(an){pf.classList.toggle("ein",an);pfs.setAttribute("aria-pressed",an?"true":"false");pfs.lastChild.textContent=an?"Ausschalten":"Einschalten"}
+function pfSet(an){pf.classList.toggle("ein",an);pfs.setAttribute("aria-pressed",an?"true":"false");var PF=T.pfote||["Einschalten","Ausschalten"];pfs.lastChild.textContent=an?PF[1]:PF[0]}
 pfs.addEventListener("click",function(){pfJa=true;pfSet(pfs.getAttribute("aria-pressed")!=="true")});
 new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting&&!pfJa){pfJa=true;setTimeout(function(){pfSet(true)},reduz?0:250)}})},{threshold:.3}).observe(pf);
 
@@ -200,8 +211,11 @@ $$("[data-compra]").forEach(function(a){a.addEventListener("click",function(e){
  e.preventDefault();
  if(!link){aviso.hidden=false;$("#aviso-zu").focus();return}
  try{window.fangisCheckout&&window.fangisCheckout(P.CHF||39)}catch(_){}
- location.href=link+(link.indexOf("?")>-1?"&":"?")+"client_reference_id=fangis-"+MOTIV+"&locale=de";
+ location.href=fangisLink();
 })});
+/* link do Stripe com o idioma da página (locale = en/de/fr/it, tirado do <html lang>) */
+function fangisLink(){var link=(window.FANGIS&&window.FANGIS.checkout)||"";if(!link)return "";return link+(link.indexOf("?")>-1?"&":"?")+"client_reference_id=fangis-"+MOTIV+"&locale="+LANG}
+window.fangisLink=fangisLink;
 $("#aviso-zu").addEventListener("click",function(){aviso.hidden=true});
 if(/[?&]ok=1/.test(location.search)){$("#obrigado").hidden=false}
 $("#danke-zu").addEventListener("click",function(){$("#obrigado").hidden=true});
