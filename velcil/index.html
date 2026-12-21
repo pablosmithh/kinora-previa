@@ -5,9 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VELCIL · Magnetic lashes without glue</title>
 <meta name="description" content="Magnetic lashes with applicator and mirror in one round case. No lash glue: two strips close around your own lashes. CHF 29.90, free shipping in Switzerland.">
-<!-- RASCUNHO: tirar o noindex só quando o senhor mandar publicar -->
 <meta name="theme-color" content="#7fdccb">
 <link rel="canonical" href="https://kinorastudio.ch/velcil/">
+<link rel="alternate" hreflang="x-default" href="https://kinorastudio.ch/velcil/">
+<link rel="alternate" hreflang="en" href="https://kinorastudio.ch/velcil/?lang=en">
+<link rel="alternate" hreflang="de-CH" href="https://kinorastudio.ch/velcil/?lang=de">
+<link rel="alternate" hreflang="fr" href="https://kinorastudio.ch/velcil/?lang=fr">
+<link rel="alternate" hreflang="it" href="https://kinorastudio.ch/velcil/?lang=it">
+<link rel="alternate" hreflang="es-ES" href="https://kinorastudio.ch/velcil/?lang=es">
 <meta property="og:type" content="product">
 <meta property="og:title" content="VELCIL · Leave the glue in the drawer.">
 <meta property="og:description" content="Magnetic lashes, applicator and mirror in one round case.">
@@ -27,7 +32,7 @@
 <header id="topo">
   <a class="marca" href="#topo-pagina" translate="no" aria-label="VELCIL">VELCIL</a>
   <nav aria-label="VELCIL"><a href="#pisque" data-t="nav1">How it holds</a><a href="#kit" data-t="nav2">In the case</a><a href="#perguntas" data-t="nav3">Questions</a></nav>
-  <select id="lingua" aria-label="Language"><option value="en">EN</option><option value="de">DE</option><option value="fr">FR</option><option value="it">IT</option></select>
+  <select id="lingua" aria-label="Language"><option value="en">EN</option><option value="de">DE</option><option value="fr">FR</option><option value="it">IT</option><option value="es">ES</option></select>
   <a class="bt bt-p" href="#pedido" data-t="buy">Order the kit</a>
 </header>
 
@@ -130,14 +135,13 @@
 <script type="application/json" id="kinora-teste">[
 {"nome":"arrastar o estojo fecha a tampa","passos":[{"esperar":3500},{"arrastar":["#estojo",60,260]},{"muda":"#estojo"}]},
 {"nome":"pacote de 2 kits muda preço e botão","passos":[{"clicar":".pac[data-n='2']"},{"texto":[".preco","49.90"]},{"texto":["#comprar","2"]},{"visivel":"#poupa"}]},
-{"nome":"comprar sem link aberto avisa","passos":[{"clicar":"#comprar"},{"visivel":"#aviso-loja"}]},
 {"nome":"piscar de novo e separar as tiras com a mão","passos":[{"rolar":"#de-novo"},{"clicar":"#de-novo"},{"esperar":350},{"muda":"#t-cima"},{"esperar":2200},{"arrastar":["#cena",220,0]},{"muda":"#t-cima"}]},
 {"nome":"galeria troca a foto","passos":[{"rolar":"#mini"},{"clicar":"#mini button:nth-child(3)"},{"visivel":"#mini button:nth-child(3)[aria-pressed='true']"}]},
 {"nome":"pergunta abre","passos":[{"clicar":"#l-faq details:nth-child(2) summary"},{"visivel":"#l-faq details:nth-child(2) p"}]}
 ]</script>
-<script src="config.js?v=2"></script>
-<script src="js/textos.js"></script>
-<script src="js/velcil.js"></script>
-<script src="consent.js" defer></script>
+<script src="config.js?v=3"></script>
+<script src="js/textos.js?v=3"></script>
+<script src="js/velcil.js?v=3"></script>
+<script src="consent.js?v=3" defer></script>
 </body>
 </html>

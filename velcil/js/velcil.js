@@ -1,12 +1,14 @@
 /* VELCIL · idioma, pacotes, compra e o movimento de abrir e fechar. Sem bibliotecas. */
 (function () {
 "use strict";
-var T = window.VELCIL_T, C = window.VELCIL || {}, LANGS = ["en", "de", "fr", "it"], P = C.preco || { 1: 29.9, 2: 49.9, 3: 69.9 };
+var T = window.VELCIL_T, C = window.VELCIL || {}, LANGS = ["en", "de", "fr", "it", "es"], PADRAO = { 1: 29.9, 2: 49.9, 3: 69.9 }, P = C.preco || PADRAO;
+/* espanhol = Espanha: preços em euro e links de pagamento próprios (config.js, bloco es) */
+function loja() { return lang === "es" ? C.es || {} : C; }
 var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };
 var reduz = matchMedia("(prefers-reduced-motion: reduce)").matches, celular = matchMedia("(max-width:760px)").matches, emPe = celular || matchMedia("(max-aspect-ratio:1/1)").matches, lang = "en", N = 1;
 function cl(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
 function suave(v) { return v * v * (3 - 2 * v); }
-function fmt(v) { return "CHF " + v.toFixed(2); }
+function fmt(v) { return lang === "es" ? v.toFixed(2).replace(".", ",") + " €" : "CHF " + v.toFixed(2); }
 function t(k) { return T[lang][k] != null ? T[lang][k] : T.en[k]; }
 
 /* ---------- idioma ---------- */
@@ -17,7 +19,7 @@ try {
 } catch (e) {}
 function lista(id, itens) { $(id).innerHTML = itens.map(function (x) { return "<li>" + x + "</li>"; }).join(""); }
 function aplica(l) {
-  lang = l; document.documentElement.lang = l === "de" ? "de-CH" : l; $("#lingua").value = l; $("#lingua").setAttribute("aria-label", t("lang"));
+  lang = l; P = loja().preco || PADRAO; document.documentElement.lang = l === "de" ? "de-CH" : l === "es" ? "es-ES" : l; $("#lingua").value = l; $("#lingua").setAttribute("aria-label", t("lang"));
   $$("[data-t]").forEach(function (el) { el.textContent = t(el.dataset.t); });  document.title = t("title"); $('meta[name="description"]').content = t("desc");
   $$("#tempos li").forEach(function (li, i) { li.textContent = t("pis")[i]; });
   $("#passos").innerHTML = t("pin").map(function (p) { return '<div class="passo"><h3>' + p[0] + "</h3><p>" + p[1] + "</p></div>"; }).join("");
@@ -25,7 +27,7 @@ function aplica(l) {
   $("#numeros").innerHTML = t("med").map(function (m) { return "<div><dt>" + m[0] + "</dt><dd>" + m[1] + "</dd></div>"; }).join("");
   lista("#l-sim", t("sim")); lista("#l-nao", t("nao")); lista("#l-cont", t("cont")); lista("#l-gar", t("gar")); lista("#l-seg", t("seg"));
   $("#l-faq").innerHTML = t("faq").map(function (f) { return "<details><summary>" + f[0] + "</summary><p>" + f[1] + "</p></details>"; }).join("");
-  var de = l === "de", a = $$("#legais a"); a[0].href = "legal/" + (de ? "impressum" : "imprint") + ".html"; a[1].href = "legal/" + (de ? "datenschutz" : "privacy") + ".html"; a[2].href = "legal/" + (de ? "agb" : "terms") + ".html";
+  var a = $$("#legais a"); ({ de: ["impressum", "datenschutz", "agb"], es: ["aviso-legal", "privacidad", "condiciones"] }[l] || ["imprint", "privacy", "terms"]).forEach(function (n, i) { a[i].href = "legal/" + n + ".html"; });
   $("#pacotes").setAttribute("aria-label", t("packs")); $("#prazo").textContent = t("prazo").replace("{d}", C.prazo || ""); pacotes();
 }
 $("#lingua").addEventListener("change", function (e) { try { localStorage.setItem("velcil-lang", e.target.value); } catch (_) {} aplica(e.target.value); quadro(); });
@@ -44,10 +46,10 @@ $("#pacotes").addEventListener("keydown", function (e) {
   e.preventDefault(); N = (N - 1 + d + 3) % 3 + 1; pacotes(); $('.pac[data-n="' + N + '"]').focus();
 });
 $("#comprar").addEventListener("click", function () {
-  var link = C[N === 1 ? "checkout" : "checkout" + N];
+  var link = loja()[N === 1 ? "checkout" : "checkout" + N];
   if (!link) { $("#aviso-loja").hidden = false; return; }
   try { window.velcilCheckout && window.velcilCheckout(P[N]); } catch (_) {}
-  location.href = link + (link.indexOf("?") > -1 ? "&" : "?") + "client_reference_id=velcil-" + N + "&locale=" + lang;
+  location.href = link + (link.indexOf("?") > -1 ? "&" : "?") + "client_reference_id=velcil-" + (lang === "es" ? "es-" : "") + N + "&locale=" + lang;
 });
 if (C.natal) $("#natal").hidden = false; if (C.prazo) $("#prazo").hidden = false;
 if (/[?&]ok=1/.test(location.search)) $("#obrigado").hidden = false;
