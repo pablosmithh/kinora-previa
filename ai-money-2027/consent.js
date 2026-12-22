@@ -20,6 +20,6 @@
     var lg = e.target.closest && e.target.closest('a[href^="legal/"]');
     if (lg && lg.href.indexOf("?") < 0) lg.href = lg.getAttribute("href") + "?lang=" + (document.documentElement.lang || "en");
     var a = e.target.closest && e.target.closest('a[href^="https://buy.stripe.com/"]');
-    if (a && window.fbq) window.fbq("track", "InitiateCheckout", { value: 15, currency: "EUR" });
+    if (a && window.fbq) window.fbq("track", "InitiateCheckout", { value: parseFloat(document.documentElement.getAttribute("data-valor")) || 15, currency: "EUR" });
   }, true);
 })();
