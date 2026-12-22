@@ -26,7 +26,7 @@ $("#tier").setAttribute("alt",MOT.alt);
 /* preço e moeda (CHF na Suíça/Liechtenstein, EUR no resto) */
 var tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
 var reg=((navigator.languages||[navigator.language||""]).join(" ").match(/-(CH|LI)\b/i)||[])[1];
-var MOEDA=(/Zurich|Vaduz|Busingen/.test(tz)||reg)?"CHF":"EUR";
+var MOEDA="EUR"; /* 22/12/2026: o senhor vende só na UE, não na Suíça */
 var P=C.preco||{CHF:39,EUR:39};
 /* formato por idioma: T.chf / T.eur com {v} (de/fr/it "CHF 39.–", en "CHF 39") */
 function fmt(v){return (MOEDA==="CHF"?(T.chf||"CHF {v}.–"):(T.eur||"€ {v}")).replace("{v}",v)}
