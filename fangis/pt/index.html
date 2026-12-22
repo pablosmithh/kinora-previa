@@ -485,6 +485,119 @@ html.mit-pfote a,html.mit-pfote button,html.mit-pfote summary,html.mit-pfote [ro
 @media (max-width:389px){.kopf{gap:10px}.kopf-r{gap:8px}.sprache-m summary{padding:0 9px;gap:5px}.kopf .knopf.klein{padding:12px 12px;font-size:14px}}
 @media (max-width:340px){.kopf .marke{font-size:21px;gap:7px}.kopf .marke svg{width:24px;height:24px}.sprache-m summary::after{display:none}}
 html[lang="en"] .held h1 .z{text-wrap:balance}
+/* ================= PT · conversão (rascunho 22/12/2026): vídeo do topo, escolha 1 ou Pack 2, entrega, pagamento,
+   avaliações (escondidas), caixa e garantia, "sem laser". Tudo só nesta página: config.js, js/fangis.js e consent.js ficam iguais. */
+.sr{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;padding:0}
+/* marcador de rascunho: o senhor preenche antes de publicar (amarelo de propósito, para não passar despercebido) */
+.confirmar{display:inline-block;font:800 12.5px/1.35 "Nunito",system-ui,sans-serif;letter-spacing:0;text-transform:none;font-style:normal;color:#5b2a0c;background:#ffe98a;border:1px dashed #a8450f;border-radius:6px;padding:1px 6px;vertical-align:middle;white-space:normal;text-align:left}
+.text fieldset,.text label,.text figure,.text input{pointer-events:auto}
+
+/* vídeo do topo: polaroide de papel ao lado da compra (computador) / ao lado da escolha (celular) */
+.k-linha{display:contents}
+.k-video{margin:0;position:absolute;z-index:3;--kv:clamp(150px,15vw,232px);width:var(--kv);top:4px;left:calc(96vw - var(--kv) - clamp(20px,6vw,96px))}
+.k-rahmen{position:relative;padding:6px;border-radius:22px;background:var(--papier);transform:rotate(2.2deg);box-shadow:0 30px 50px -20px rgba(0,0,0,.7),0 0 0 1px rgba(46,29,22,.08);
+ opacity:0;translate:0 14px;transition:opacity .8s var(--aus) .75s,translate .9s var(--aus) .75s}
+.k-rahmen video{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:16px;background:#14101c}
+.k-tag{position:absolute;left:14px;bottom:14px;font:800 12.5px/1 "Nunito",system-ui;color:var(--papier);background:rgba(20,14,30,.62);padding:6px 9px;border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.k-pausa{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;padding:0;border-radius:50%;background:transparent;cursor:pointer;display:grid;place-items:center}
+.k-pausa::before{content:"";width:32px;height:32px;border-radius:50%;background:rgba(20,14,30,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);grid-area:1/1}
+.k-pausa svg{grid-area:1/1;width:14px;height:14px;position:relative;fill:var(--papier)}
+.k-pausa .ic-play,.k-pausa[aria-pressed="true"] .ic-pausa{display:none}
+.k-pausa[aria-pressed="true"] .ic-play{display:block}
+.sem-laser{margin:14px 2px 0;font-size:14px;line-height:1.4;font-weight:700;color:rgba(255,246,234,.9);opacity:0;transition:opacity .8s var(--aus) .95s}
+.sem-laser b{color:var(--honig);font-weight:800}
+.an .k-rahmen{opacity:1;translate:0 0}
+.an .sem-laser{opacity:1}
+
+/* escolha antes de pagar: 1 FANGIS (marcado) ou Pack 2 */
+.wahl{border:0;margin:0 0 16px;padding:0;min-width:0;display:grid;grid-template-columns:auto 1fr;gap:10px;width:min(600px,46vw);opacity:0;transform:translateY(14px);transition:opacity .7s var(--aus) .5s,transform .7s var(--aus) .5s}
+.an .wahl{opacity:1;transform:none}
+.wahl input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.wahl label{position:relative;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"d n p" ". s s";column-gap:12px;row-gap:3px;align-items:center;padding:12px 14px 12px 12px;border-radius:16px;border:1.5px solid rgba(255,246,234,.24);background:rgba(20,14,30,.46);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer;transition:border-color .3s,background .3s,box-shadow .3s}
+.wahl label:hover{border-color:rgba(255,198,92,.62)}
+.wahl input:checked+label{border-color:var(--honig);background:rgba(255,198,92,.14);box-shadow:inset 0 0 0 1px var(--honig),0 16px 30px -18px rgba(255,170,60,.85)}
+.wahl input:focus-visible+label{outline:3px solid var(--honig);outline-offset:3px}
+.w-dot{grid-area:d;width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,246,234,.55);display:grid;place-items:center;transition:border-color .3s}
+.w-dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--honig);transform:scale(0);transition:transform .4s var(--feder)}
+.wahl input:checked+label .w-dot{border-color:var(--honig)}
+.wahl input:checked+label .w-dot::after{transform:scale(1)}
+.w-name{grid-area:n;font:400 18px/1.1 "Fredoka",system-ui;color:var(--papier)}
+.w-preis{grid-area:p;font:400 19px/1.1 "Fredoka",system-ui;color:var(--honig);white-space:nowrap;text-align:right}
+.w-preis s{display:block;font:700 13px/1 "Nunito";color:rgba(255,246,234,.6)}
+.anker[hidden]{display:none!important}
+.w-sub{grid-area:s;font-size:13.5px;line-height:1.3;font-weight:700;color:rgba(255,246,234,.8)}
+.w-poupa{display:inline-block;background:var(--honig);color:var(--kakao);border-radius:999px;padding:2px 8px;font-weight:800;font-size:12.5px;line-height:1.2;margin:0 4px 2px 0}
+
+/* entrega e pagamento junto ao botão */
+.kauf .preis{display:block;line-height:1.35}
+.preis small{display:inline}
+.preis>.confirmar{margin-left:4px}
+.preis .entrega{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;margin-top:4px;color:var(--honig)}
+.preis .entrega svg{width:18px;height:18px;flex:none}
+.k-pay{flex-basis:100%;margin:0;font-size:14px;line-height:1.9;font-weight:700;color:rgba(255,246,234,.88)}
+.k-pay svg{width:16px;height:16px;display:inline-block;vertical-align:-3px;margin-right:6px}
+.pm{display:inline-block;font:800 12.5px/1 "Nunito",system-ui;letter-spacing:.02em;padding:4px 7px;margin:0 1px 0 3px;border-radius:7px;border:1px solid rgba(255,246,234,.34);background:rgba(255,246,234,.07);color:var(--papier);white-space:nowrap}
+.fang .k-pay{text-align:center;margin:16px auto 0;max-width:none}
+@media (min-width:821px){.held{min-height:840px}.text{top:clamp(92px,12vh,140px)}.kauf{width:min(640px,48vw);gap:12px 22px}}
+
+@media (max-width:820px){
+ .k-linha{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1fr);grid-template-areas:"v w" "c c";gap:12px;margin:0 0 16px}
+ .k-video{display:contents}
+ .k-rahmen{grid-area:v;align-self:start;padding:4px;border-radius:18px;transform:rotate(-1.6deg)}
+ .k-rahmen video{border-radius:14px}
+ .k-tag{left:10px;bottom:10px;font-size:11.5px;padding:5px 7px}
+ .k-pausa{right:4px;top:4px}
+ .sem-laser{grid-area:c;margin:2px 0 0}
+ .wahl{grid-area:w;grid-template-columns:1fr;gap:8px;margin:0;align-content:start}
+ .wahl label{grid-template-columns:auto 1fr;grid-template-areas:"d n" "d p" "s s";padding:10px 12px;row-gap:2px}
+ .w-name{font-size:16.5px}
+ .w-preis{text-align:left;font-size:17px}
+ .w-preis s{display:inline;margin-right:6px}
+ .w-sub{font-size:13px}
+ .w-para{display:block;margin-top:3px}
+ .kauf{gap:12px 22px}
+}
+
+/* avaliações (escondidas até haver avaliações reais) */
+.stimmen{background-color:var(--papier)}
+.av-media{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin:18px 0 0;font-weight:800}
+.sterne{color:#e9a22e;letter-spacing:.06em;font-size:20px;line-height:1;text-shadow:0 1px 0 rgba(120,60,0,.15)}
+.av-lista{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);margin-top:40px}
+.av{margin:0;background:#fffbf5;border-radius:26px;padding:18px 18px 22px;box-shadow:0 30px 60px -40px rgba(46,29,22,.5);display:flex;flex-direction:column;gap:12px}
+.av-foto{aspect-ratio:4/3;border-radius:18px;background:var(--papier2);border:2px dashed rgba(168,69,15,.32);display:grid;place-items:center;text-align:center;padding:12px;overflow:hidden}
+.av-foto img{width:100%;height:100%;object-fit:cover}
+.av blockquote{margin:0;font:400 20px/1.3 "Fredoka",system-ui}
+.av figcaption{font-size:15px;font-weight:700;color:var(--kakao2);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+@media (max-width:820px){.av-lista{grid-template-columns:1fr}}
+
+/* "o que recebes": caixa, garantia e devolução */
+.caixa{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:clamp(14px,2vw,24px);margin:0 auto;max-width:1040px;text-align:left;position:relative;z-index:3}
+.cx{background:#fffbf5;color:var(--kakao);border-radius:26px;padding:22px 22px 24px;box-shadow:0 30px 60px -36px rgba(20,14,30,.55),0 0 0 1px rgba(46,29,22,.06)}
+.cx-ic{width:44px;height:44px;border-radius:14px;background:var(--papier2);display:grid;place-items:center;color:var(--aprikose-d)}
+.cx-ic svg{width:26px;height:26px}
+.cx h3{font-size:23px;line-height:1.15;margin:12px 0 10px}
+.cx p{margin:0;font-size:16px;line-height:1.5;color:var(--kakao2)}
+.cx p+p{margin-top:8px}
+.cx ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:16px;font-weight:700}
+.cx li{display:block;padding-left:26px;position:relative}
+.cx li .confirmar{margin-left:4px}
+.cx li::before{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><g fill='%23f08a4b'><ellipse cx='12' cy='15.5' rx='5.2' ry='4.4'/><circle cx='5.2' cy='9.6' r='2.2'/><circle cx='9.2' cy='5.6' r='2.3'/><circle cx='14.8' cy='5.6' r='2.3'/><circle cx='18.8' cy='9.6' r='2.2'/></g></svg>") center/contain no-repeat}
+.cx a{color:var(--aprikose-d);font-weight:800}
+@media (max-width:900px){.caixa{grid-template-columns:1fr;max-width:560px}}
+
+/* comparação: a frase "sem laser" assenta por baixo do duelo */
+.sem-laser-linha{display:flex;align-items:center;gap:14px;margin:30px auto 0;max-width:720px!important;width:fit-content;background:#fffbf5;border-radius:999px;padding:10px 22px 10px 10px;box-shadow:0 24px 50px -34px rgba(46,29,22,.55),0 0 0 1px rgba(46,29,22,.06);font-weight:700;font-size:17px;line-height:1.4}
+.sem-laser-linha b{font-weight:800;color:var(--aprikose-d)}
+.sl-ic{width:46px;height:46px;flex:none;border-radius:50%;background:var(--kakao);display:grid;place-items:center}
+.sl-ic svg{width:30px;height:30px}
+@media (max-width:820px){.sem-laser-linha{border-radius:22px;align-items:flex-start;padding:12px 16px 12px 12px;font-size:16px}}
+
+/* barra fixa do celular: preço + portes numa coluna */
+.leiste .l-txt{display:flex;flex-direction:column;gap:3px;font:400 17px/1 "Fredoka",system-ui}
+.leiste .l-txt small{font:800 12.5px/1 "Nunito",system-ui;color:var(--honig);letter-spacing:.01em}
+
+@media (prefers-reduced-motion:reduce){.k-rahmen,.sem-laser,.wahl{opacity:1!important;translate:none!important;transform:none!important}.k-rahmen{transform:rotate(2.2deg)!important}.k-pausa{display:none}}
+@media (prefers-reduced-motion:reduce) and (max-width:820px){.k-rahmen{transform:rotate(-1.6deg)!important}}
 </style>
 </head>
 <body>
@@ -528,9 +641,31 @@ html[lang="en"] .held h1 .z{text-wrap:balance}
   <span class="kicker">Jogo de luz para gatos e cães</span>
   <h1 id="titel"><span class="z">Tu ficas no sofá.</span><span class="z">O teu gato vai <em class="v2">à caça.</em></span></h1>
   <p class="lead"><span translate="no">FANGIS</span> é um pequeno projetor em forma de pata. Liga o cabo, acende-o, baixa as luzes – e <span data-m="lead">um esquilo de luz corre pelo chão entre buracos luminosos</span>. Nada para segurar, nada para abanar.</p>
+  <div class="k-linha">
+   <figure class="k-video">
+    <div class="k-rahmen">
+     <!-- VÍDEO DO TOPO: 6,2 s em loop, sem som, 720x900 (4:5). Fonte: anexos/1797774459-anuncio.mp4 (17,60–22,12 s + 25,12–26,80 s), sem legendas nem logótipos.
+          Atenção antes de publicar: é filmagem do produto de origem; o rato de luz e os aros parecem retocados (mais vivos do que a projeção plana descrita nas Perguntas).
+          Por isso a etiqueta "Imagem ilustrativa". O ideal: trocar por um vídeo nosso, filmado com o FANGIS real. Com movimento reduzido só aparece a primeira imagem. -->
+     <video src="media/hero.mp4" poster="media/hero.jpg" width="720" height="900" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"></video>
+     <span class="k-tag">Imagem ilustrativa</span>
+     <button class="k-pausa" type="button" aria-pressed="false" aria-label="Pausar o vídeo"><svg class="ic-pausa" viewBox="0 0 14 14" aria-hidden="true"><rect x="2.5" y="1.5" width="3.2" height="11" rx="1"/><rect x="8.3" y="1.5" width="3.2" height="11" rx="1"/></svg><svg class="ic-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3.5 1.8v10.4L12 7z"/></svg></button>
+    </div>
+    <figcaption class="sem-laser"><b>Sem laser</b> — projeção de luz suave, feita para o chão.</figcaption>
+   </figure>
+   <fieldset class="wahl">
+    <legend class="sr">Escolhe a tua encomenda</legend>
+    <input type="radio" name="pacote" id="op-1" value="1" autocomplete="off" checked>
+    <label for="op-1"><span class="w-dot" aria-hidden="true"></span><span class="w-name">1 <span translate="no">FANGIS</span></span><span class="w-preis"><!-- ÂNCORA DE PREÇO, ESCONDIDA: pela diretiva Omnibus (UE) um preço riscado tem de ser o preço mais baixo REAL dos últimos 30 dias. Os 34 € nunca foram um desconto de 49 €, por isso o 49 € não entra. Só tirar o "hidden" se houver um preço anterior real e provado. --><s class="anker" hidden><span class="confirmar" data-aviso>[CONFIRMAR: preço anterior real dos últimos 30 dias]</span></s>34 €</span></label>
+    <input type="radio" name="pacote" id="op-2" value="2" autocomplete="off">
+    <label for="op-2"><span class="w-dot" aria-hidden="true"></span><span class="w-name">Pack 2 <span translate="no">FANGIS</span></span><span class="w-preis">54,90 €</span><span class="w-sub"><span class="w-poupa">poupas 13,10 €</span> <span class="w-para">um para ti, um para oferecer</span></span></label>
+   </fieldset>
+  </div>
   <div class="kauf" id="kaufen">
    <a class="knopf" href="#kaufen" data-compra>Encomendar FANGIS – <span data-preis>€34</span></a>
-   <div class="preis"><small>IVA incl. · Portes grátis <br>com seguimento</small></div>
+   <div class="preis"><small>IVA incl. · Portes grátis <br>com seguimento</small><small class="entrega"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5h11v9h-11z"/><path d="M13.5 9.5h4l3 3v3h-7"/><circle cx="7" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg><span>Entrega em 5 dias úteis</span></small></div>
+   <!-- MB WAY e Multibanco: confirmar que estão ATIVOS no checkout da Shopify (Definições › Pagamentos) antes de publicar. -->
+   <p class="k-pay"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg><span>Pagamento seguro ·</span> <span class="pm">MB WAY</span>, <span class="pm">Multibanco</span> e <span class="pm">cartão</span></p>
   </div>
   <p class="runde" id="runde"><span class="tipp" id="tipp"><span data-m="tipp">Experimenta: apanha o esquilo.</span></span>
    <button class="schalter" id="schalter" type="button" aria-pressed="false"><i></i>Acender a luz</button></p>
@@ -628,6 +763,7 @@ html[lang="en"] .held h1 .z{text-wrap:balance}
     </dl>
    </article>
   </div>
+  <p class="sem-laser-linha revela"><span class="sl-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="5" fill="#ff3030"/><circle cx="16" cy="16" r="9" fill="#ff3030" opacity=".25"/><path d="M6 26 26 6" stroke="#fff6ea" stroke-width="3" stroke-linecap="round"/></svg></span><span><b>Sem laser</b> — projeção de luz suave, feita para o chão.</span></p>
  </div>
 </section>
 
@@ -643,6 +779,37 @@ html[lang="en"] .held h1 .z{text-wrap:balance}
   <div class="unten">
    <p class="revela"><span translate="no">FANGIS</span> foi feito para os dois: o gato fica à espreita na borda e salta no momento certo, o cão baixa-se e corre atrás. Muitas vezes, vários animais da mesma casa brincam juntos – aí, no fim, há simplesmente duas guloseimas.</p>
    <div class="ehrlich revela"><b>Sejamos sinceros</b>Nem todos os animais gostam de jogos de luz. Uns saltam logo, outros ficam primeiro a observar. Se o teu não achar graça, envia o <span translate="no">FANGIS</span> de volta no prazo de 14 dias.</div>
+  </div>
+ </div>
+</section>
+
+<!-- 5b · AVALIAÇÕES — ESCONDIDA (hidden) até haver avaliações VERDADEIRAS de compradores. Nunca inventar.
+     Para mostrar: 1) cola em cada cartão o texto real (palavra por palavra), o nome como o cliente autorizou, a cidade e, se houver, a foto do animal (<img> dentro de .av-foto; sem foto, apaga o .av-foto);
+     2) põe a média e o número reais na linha .av-media; 3) apaga todos os marcadores [AVALIAÇÃO REAL …]; 4) tira o atributo hidden da <section> abaixo. -->
+<section class="sektion papier stimmen" id="avaliacoes" aria-labelledby="av-t" hidden>
+ <div class="innen">
+  <span class="k">Avaliações</span>
+  <h2 class="revela" id="av-t">Quem já joga <em class="ton">à noite.</em></h2>
+  <p class="av-media"><span class="sterne" aria-hidden="true">★★★★★</span> <span class="confirmar" data-aviso>[AVALIAÇÃO REAL: média]</span> de 5 · <span class="confirmar" data-aviso>[AVALIAÇÃO REAL: número de avaliações]</span> avaliações</p>
+  <div class="av-lista">
+   <figure class="av revela">
+    <div class="av-foto"><span class="confirmar" data-aviso>[AVALIAÇÃO REAL 1: foto do animal (opcional, apagar este bloco se não houver)]</span></div>
+    <span class="sterne" aria-hidden="true">★★★★★</span><span class="sr">[AVALIAÇÃO REAL 1: estrelas] de 5 estrelas</span>
+    <blockquote><span class="confirmar" data-aviso>[AVALIAÇÃO REAL 1: texto curto, palavra por palavra]</span></blockquote>
+    <figcaption><span class="confirmar" data-aviso>[AVALIAÇÃO REAL 1: nome]</span> · <span class="confirmar" data-aviso>[AVALIAÇÃO REAL 1: cidade]</span></figcaption>
+   </figure>
+   <figure class="av revela">
+    <div class="av-foto"><span class="confirmar" data-aviso>[AVALIAÇÃO REAL 2: foto do animal (opcional, apagar este bloco se não houver)]</span></div>
+    <span class="sterne" aria-hidden="true">★★★★★</span><span class="sr">[AVALIAÇÃO REAL 2: estrelas] de 5 estrelas</span>
+    <blockquote><span class="confirmar" data-aviso>[AVALIAÇÃO REAL 2: texto curto, palavra por palavra]</span></blockquote>
+    <figcaption><span class="confirmar" data-aviso>[AVALIAÇÃO REAL 2: nome]</span> · <span class="confirmar" data-aviso>[AVALIAÇÃO REAL 2: cidade]</span></figcaption>
+   </figure>
+   <figure class="av revela">
+    <div class="av-foto"><span class="confirmar" data-aviso>[AVALIAÇÃO REAL 3: foto do animal (opcional, apagar este bloco se não houver)]</span></div>
+    <span class="sterne" aria-hidden="true">★★★★★</span><span class="sr">[AVALIAÇÃO REAL 3: estrelas] de 5 estrelas</span>
+    <blockquote><span class="confirmar" data-aviso>[AVALIAÇÃO REAL 3: texto curto, palavra por palavra]</span></blockquote>
+    <figcaption><span class="confirmar" data-aviso>[AVALIAÇÃO REAL 3: nome]</span> · <span class="confirmar" data-aviso>[AVALIAÇÃO REAL 3: cidade]</span></figcaption>
+   </figure>
   </div>
  </div>
 </section>
@@ -669,6 +836,14 @@ html[lang="en"] .held h1 .z{text-wrap:balance}
     <div class="ruf r4 revela"><b>Alimentação USB</b>Carregador, powerbank ou portátil<svg viewBox="0 0 100 30"><path d="M100 14 H40 L2 2"/></svg></div>
    </div>
   </div>
+  <div class="caixa">
+   <div class="cx revela"><span class="cx-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4z"/><path d="M3.5 7.5 12 11.5l8.5-4M12 11.5v9"/></svg></span><h3>Na caixa</h3>
+    <ul><li>Projetor <span translate="no">FANGIS</span></li><li>Cabo USB de 2 metros</li><li>Guia rápido</li></ul></div>
+   <div class="cx revela"><span class="cx-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6z"/><path d="m8.8 12.2 2.3 2.3 4.2-4.6" stroke-linecap="round"/></svg></span><h3>Garantia de 3 anos</h3>
+     <p>3 anos de garantia legal, como manda a lei em Portugal.</p></div>
+   <div class="cx revela"><span class="cx-ic"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7 4.5 11.5 9 16"/><path d="M4.5 11.5H15a4.5 4.5 0 0 1 0 9h-2"/></svg></span><h3>14 dias para devolver</h3>
+    <p>Se o teu animal não achar graça, envia o <span translate="no">FANGIS</span> de volta.</p><p>O envio de volta é grátis.</p></div>
+  </div>
  </div>
 </section>
 
@@ -685,6 +860,8 @@ html[lang="en"] .held h1 .z{text-wrap:balance}
    <details><summary>Precisa de pilhas?</summary><p>Não. A energia chega pelo cabo USB, por exemplo de um carregador de telemóvel, de um powerbank ou do teu portátil.</p></details>
    <details><summary>Que chão funciona melhor?</summary><p>Uma superfície livre e plana: parquet, mosaico, flutuante ou um tapete de pelo curto.</p></details>
    <details><summary>Como é feito o envio?</summary><p>O envio é grátis. Assim que a tua encomenda seguir, recebes o número de seguimento por email.</p></details>
+   <details><summary>Quanto tempo demora a entrega?</summary><p>Entrega em 5 dias úteis · Portes grátis com seguimento </p></details>
+   <details><summary>Como posso pagar?</summary><p>Pagamento seguro com MB WAY, Multibanco ou cartão.</p></details>
    <details><summary>E se o meu animal não gostar?</summary><p>Tens 14 dias para enviar o <span translate="no">FANGIS</span> de volta. Escreve para <a href="mailto:hello@kinorastudio.ch">hello@kinorastudio.ch</a> – nós explicamos como.</p></details>
   </div>
  </div>
@@ -699,6 +876,7 @@ html[lang="en"] .held h1 .z{text-wrap:balance}
   <h2>Hoje à noite jogamos <em class="v2"><span translate="no">Fangis</span>.</em></h2>
   <p>Portes grátis com seguimento · Devolução em 14 dias · Pagamento seguro com cartão</p>
   <a class="knopf" href="#kaufen" data-compra>Encomendar FANGIS – <span data-preis>€34</span></a>
+  <p class="k-pay"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg><span>Pagamento seguro ·</span> <span class="pm">MB WAY</span>, <span class="pm">Multibanco</span> e <span class="pm">cartão</span></p>
  </div>
 </section>
 </main>
@@ -710,7 +888,7 @@ html[lang="en"] .held h1 .z{text-wrap:balance}
  </div>
 </footer>
 
-<div class="leiste" id="leiste" aria-hidden="true"><span translate="no">FANGIS · <span data-preis>€34</span></span><a class="knopf klein" href="#kaufen" data-compra tabindex="-1">Encomendar</a></div>
+<div class="leiste" id="leiste" aria-hidden="true"><span class="l-txt"><span><span translate="no">FANGIS</span> — <span data-preis>€34</span></span><small><span class="sr"> · </span>Portes grátis</small></span><a class="knopf klein" href="#kaufen" data-compra tabindex="-1">Encomendar</a></div>
 <div class="hinweis" id="aviso-loja" role="alert" hidden><b>Quase lá.</b><br>A nossa loja abre em breve. Escreve para <a href="mailto:hello@kinorastudio.ch">hello@kinorastudio.ch</a> – guardamos uma pata para ti.<br><button class="knopf klein dunkel" type="button" id="aviso-zu">Entendido</button></div>
 <div class="hinweis" id="obrigado" role="status" hidden><b>Obrigado!</b><br>A tua encomenda está confirmada. O número de seguimento segue por email. Hoje à noite jogamos <span translate="no">Fangis</span>.<br><button class="knopf klein dunkel" type="button" id="danke-zu">Fechar</button></div>
 
@@ -728,5 +906,34 @@ html[lang="en"] .held h1 .z{text-wrap:balance}
 <script src="../config.js"></script>
 <script src="../js/fangis.js"></script>
 <script src="../consent.js"></script>
+<script>
+/* PT · escolha 1 FANGIS / Pack 2 e vídeo do topo (rascunho 22/12/2026). config.js, js/fangis.js e consent.js ficam iguais:
+   - 1 FANGIS (marcado): tudo exatamente como hoje (link do config.js, píxel pelo consent.js).
+   - Pack 2: o mesmo clique do js/fangis.js vai para o link do pack e o píxel recebe 54,90 EUR. */
+(function(){
+ "use strict";
+ var C=window.FANGIS||{},LINK1=C.checkout||"";
+ var PACK={link:"https://fgtkq0-6b.myshopify.com/cart/56482068529493:1",valor:54.90,texto:"54,90 €"};
+ var precos=[].slice.call(document.querySelectorAll("[data-preis]")),orig=precos.map(function(e){return e.textContent});
+ var pack=false,base=window.fangisCheckout;
+ window.fangisCheckout=function(v){
+  if(pack){if(window.fbq)window.fbq("track","InitiateCheckout",{value:PACK.valor,currency:"EUR",content_name:"FANGIS Pack 2",num_items:2});return}
+  return base&&base.apply(this,arguments);
+ };
+ var op2=document.getElementById("op-2");
+ function aplica(p){pack=p;C.checkout=p?PACK.link:LINK1;precos.forEach(function(e,i){e.textContent=p?PACK.texto:orig[i]})}
+ [].forEach.call(document.querySelectorAll("input[name=pacote]"),function(r){r.addEventListener("change",function(){aplica(op2.checked)})});
+ addEventListener("pageshow",function(){aplica(op2.checked)});
+ aplica(op2.checked);
+
+ /* vídeo: só toca com movimento permitido e enquanto está na tela; com movimento reduzido fica a primeira imagem */
+ var v=document.querySelector(".k-rahmen video"),bt=document.querySelector(".k-pausa");if(!v)return;
+ var mq=matchMedia("(prefers-reduced-motion: reduce)"),parado=false,visivel=false;
+ function toca(){if(mq.matches||parado||!visivel){v.pause();return}var p=v.play();if(p&&p.catch)p.catch(function(){})}
+ new IntersectionObserver(function(es){es.forEach(function(en){visivel=en.isIntersecting;toca()})},{threshold:.2}).observe(v);
+ if(mq.addEventListener)mq.addEventListener("change",toca);
+ bt.addEventListener("click",function(){parado=!parado;bt.setAttribute("aria-pressed",parado?"true":"false");bt.setAttribute("aria-label",parado?"Reproduzir o vídeo":"Pausar o vídeo");toca()});
+})();
+</script>
 </body>
 </html>
