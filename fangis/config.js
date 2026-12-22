@@ -7,7 +7,7 @@
              "koi" = peixes num lago de luz: SÓ se o senhor trocar para um fornecedor da versão koi
              (pata de gato); muda o bicho de luz da página e as frases marcadas com data-m. */
 window.FANGIS = {
-  checkout: "",
-  preco: { CHF: 39, EUR: 39 },
+  checkout: "https://fgtkq0-6b.myshopify.com/cart/56479075041621:1",
+  preco: { CHF: 34, EUR: 34 },
   motiv: "hoernchen"
 };

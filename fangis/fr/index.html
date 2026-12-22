@@ -1,24 +1,730 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr-CH">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>FANGIS</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FANGIS – Jeu de lumière pour chats et chiens · CHF 34.–</title>
+<meta name="description" content="Un projecteur en forme de patte fait filer un écureuil de lumière sur le sol. Vous restez sur le canapé, votre chat part à la chasse. Livraison gratuite avec suivi.">
+<link rel="canonical" href="https://kinorastudio.ch/fangis/fr/">
+<link rel="alternate" hreflang="en" href="https://kinorastudio.ch/fangis/">
+<link rel="alternate" hreflang="de" href="https://kinorastudio.ch/fangis/de/">
+<link rel="alternate" hreflang="fr" href="https://kinorastudio.ch/fangis/fr/">
+<link rel="alternate" hreflang="it" href="https://kinorastudio.ch/fangis/it/">
+<link rel="alternate" hreflang="x-default" href="https://kinorastudio.ch/fangis/">
+<meta property="og:url" content="https://kinorastudio.ch/fangis/fr/">
+<meta property="og:locale" content="fr_CH">
+<meta name="theme-color" content="#1e1a2b">
+<meta property="og:title" content="FANGIS – Vous restez sur le canapé. Votre chat part à la chasse.">
+<meta property="og:description" content="Un écureuil de lumière file sur le sol. Livraison gratuite avec suivi, retour possible sous 14 jours.">
+<meta property="og:image" content="https://kinorastudio.ch/fangis/img/stube-abend.webp">
+<link rel="preload" href="../fonts/fredoka-one-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../img/stube-abend.webp" as="image">
 <style>
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#14110d;color:#f3ead9;font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;padding:24px;box-sizing:border-box}
-main{max-width:520px;text-align:center}
-h1{font-size:30px;letter-spacing:.04em;margin:0 0 14px}
-p{margin:0 0 10px;color:#d9cdb6}
-a{color:#ffc65c}
-.mehr{margin-top:26px;font-size:14px;color:#9e927c}
+@font-face{font-family:"Fredoka";src:url("../fonts/fredoka-one-400.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Nunito";src:url("../fonts/nunito-variavel.woff2") format("woff2");font-weight:200 1000;font-display:swap}
+:root{
+ --nacht:#1e1a2b;--nacht2:#2a2238;--kakao:#2e1d16;--kakao2:#5b3b2c;--papier:#fff6ea;--papier2:#fbe9d2;
+ --honig:#ffc65c;--aprikose:#f08a4b;--aprikose-d:#a8450f;--linse:#3d6bff;
+ --aus:cubic-bezier(.16,1,.3,1);--feder:cubic-bezier(.34,1.56,.64,1);--sinus:cubic-bezier(.5,0,.5,1);
+ --r:22px;--maxw:1180px
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papier);color:var(--kakao);font:500 18px/1.6 "Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Fredoka",system-ui,sans-serif;font-weight:400;margin:0;letter-spacing:.005em}
+/* a palavra-chave não muda de letra: ganha o rastro de luz do esquilo por baixo (o mesmo gesto do produto) */
+em.v2{font-style:normal;padding-bottom:.1em;background-repeat:no-repeat;background-position:0 100%;background-size:100% .26em;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'><path d='M3 12 C 30 3, 52 18, 80 10 S 130 4, 158 11 S 188 14, 197 7' fill='none' stroke='%23f08a4b' stroke-width='5' stroke-linecap='round'/></svg>")}
+.held em.v2,.fang em.v2{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'><path d='M3 12 C 30 3, 52 18, 80 10 S 130 4, 158 11 S 188 14, 197 7' fill='none' stroke='%23ffc65c' stroke-width='5' stroke-linecap='round'/></svg>")}
+/* o rastro de luz fica só em 3 títulos (Jagd, Fang, Fangis); nos outros a palavra só ganha a cor */
+em.ton{font-style:normal;color:var(--aprikose-d)}
+@property --rx{syntax:"<percentage>";inherits:false;initial-value:0%}
+@property --ry{syntax:"<percentage>";inherits:false;initial-value:0%}
+.skip{position:absolute;left:-999px;top:8px;background:var(--honig);color:var(--kakao);padding:8px 14px;border-radius:999px;z-index:2000}
+.skip:focus{left:12px}
+:focus-visible{outline:3px solid var(--honig);outline-offset:3px;border-radius:8px}
+/* papel: grão de aquarela em todas as seções claras */
+.papier{background-color:var(--papier);position:relative;isolation:isolate}
+.papier::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .22  0 0 0 0 .12  0 0 0 .075 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* ---------- topo fixo ---------- */
+.kopf{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px clamp(18px,4vw,48px);color:var(--papier);transition:background .4s,color .4s,box-shadow .4s}
+.kopf.nacht{background:rgba(24,18,30,.86);box-shadow:0 1px 0 rgba(255,246,234,.06);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.kopf.hell{background:rgba(255,246,234,.92);color:var(--kakao);box-shadow:0 1px 0 rgba(46,29,22,.08);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.marke{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font:400 26px/1 "Fredoka",system-ui;letter-spacing:.05em}
+.marke svg{width:30px;height:30px}
+.kopf nav{display:flex;gap:26px;font-weight:700;font-size:15px}
+.kopf nav a{text-decoration:none;opacity:.85}
+.kopf nav a:hover{opacity:1}
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;font:800 17px/1 "Nunito",system-ui;padding:17px 26px;background:var(--honig);color:var(--kakao);text-decoration:none;cursor:pointer;box-shadow:0 10px 30px -8px rgba(255,170,60,.7),inset 0 -3px 0 rgba(0,0,0,.12);transition:transform .35s var(--feder),box-shadow .35s}
+.knopf:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 16px 36px -8px rgba(255,170,60,.85),inset 0 -3px 0 rgba(0,0,0,.12)}
+.knopf:active{transform:translateY(1px) scale(.98)}
+.knopf.klein{padding:13px 18px;min-height:42px;font-size:15px}
+.knopf.dunkel{background:var(--kakao);color:var(--papier);box-shadow:0 10px 26px -10px rgba(46,29,22,.6)}
+@media (max-width:820px){.kopf nav{display:none}}
+
+/* ---------- 1 · topo: a sala à noite e o jogo ---------- */
+.held{position:relative;height:100vh;height:100svh;min-height:680px;max-height:1100px;overflow:hidden;background:var(--nacht);color:var(--papier);isolation:isolate}
+.szene{position:absolute;inset:0}
+.stube{position:absolute;inset:-3%;width:106%;height:106%;max-width:none;object-fit:cover;object-position:12% 60%;transform:scale(1.06);transition:transform 2.4s var(--aus),filter 1.2s;will-change:transform}
+.an .stube{transform:scale(1)}
+/* LICHT AUS: a sala apaga de verdade (a própria imagem escurece) e só a poça de luz do projetor revela o chão */
+.an .szene>.stube{filter:brightness(.3) saturate(.7) contrast(1.06);transition:transform 2.4s var(--aus),filter 1.1s var(--sinus) .15s}
+.held.taghell .szene>.stube{filter:brightness(1.02) saturate(1)}
+.dunkel{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.1s var(--sinus) .15s;
+ background:linear-gradient(90deg,rgba(12,8,16,.55) 0%,rgba(12,8,16,.25) 40%,rgba(12,8,16,0) 62%),radial-gradient(ellipse 80% 70% at 60% 75%,rgba(0,0,0,0) 40%,rgba(8,5,12,.45) 100%)}
+.lichtkreis{position:absolute;inset:0;pointer-events:none;
+ -webkit-mask-image:radial-gradient(closest-side,#000 42%,rgba(0,0,0,.6) 68%,rgba(0,0,0,0) 100%);mask-image:radial-gradient(closest-side,#000 42%,rgba(0,0,0,.6) 68%,rgba(0,0,0,0) 100%);
+ -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:0 0;mask-size:0 0;-webkit-mask-position:var(--kx,60%) var(--ky,80%);mask-position:var(--kx,60%) var(--ky,80%);
+ transition:-webkit-mask-size 1.1s var(--aus) .6s,mask-size 1.1s var(--aus) .6s,-webkit-mask-position 1.1s var(--aus) .6s,mask-position 1.1s var(--aus) .6s,opacity .6s}
+.an .lichtkreis{-webkit-mask-size:var(--mw) var(--mh);mask-size:var(--mw) var(--mh);-webkit-mask-position:var(--mx) var(--my);mask-position:var(--mx) var(--my)}
+.lichtkreis .stube{filter:sepia(.42) saturate(1.35) brightness(1.1) contrast(1.04)!important}
+.held.taghell .lichtkreis{opacity:.2}
+/* a pata de demonstração: mostra o jogo antes de o visitante mexer o mouse */
+.demo-pfote{position:absolute;z-index:9;width:58px;height:58px;left:0;top:0;opacity:0;pointer-events:none;transform:translate(-50%,-50%) rotate(-24deg)}
+.demo-pfote svg{width:100%;height:100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.demo-pfote.zeigt{animation:tapp 1.5s var(--aus) forwards}
+.demo-pfote.weg{opacity:0!important;transition:opacity .3s;animation:none}
+@keyframes tapp{0%{opacity:0;transform:translate(10%,30%) rotate(-10deg)}35%{opacity:1;transform:translate(-50%,-50%) rotate(-24deg)}50%{transform:translate(-50%,-40%) rotate(-24deg) scale(.86)}65%{transform:translate(-50%,-50%) rotate(-24deg) scale(1)}100%{opacity:1;transform:translate(-50%,-50%) rotate(-24deg)}}
+.held::after{content:"";position:absolute;inset:0;z-index:9;pointer-events:none;opacity:.55;mix-blend-mode:soft-light;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .4  0 0 0 0 .3  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.an .dunkel{opacity:1}
+.held.taghell .dunkel{opacity:.15;transition-delay:0s}
+.held.taghell .stube{filter:brightness(1.08) saturate(1.05)}
+/* o chão inclinado: o que é projetado fica no plano do piso, na frente do projetor (que está ao fundo) e atrás do gato (que está perto da câmera) */
+.boden{position:absolute;left:35%;right:17%;top:60%;bottom:7%;transform:perspective(760px) rotateX(60deg);transform-origin:50% 100%;transform-style:preserve-3d;z-index:5}
+.boden::before{content:"";position:absolute;inset:-12% -8% -6%;border-radius:50%;mix-blend-mode:screen;opacity:0;transition:opacity 1s var(--aus) .6s;
+ background:radial-gradient(ellipse 50% 50% at 50% 46%,rgba(255,196,120,.34),rgba(255,160,80,.14) 55%,rgba(255,150,70,0) 100%)}
+.an .boden::before{opacity:1}
+.held.taghell .boden::before{opacity:.12}
+.katze,.hund,.projektor{pointer-events:none}
+.loch{position:absolute;width:14%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(.2);opacity:0;
+ background:radial-gradient(circle,rgba(10,6,4,.85) 0 40%,rgba(255,196,96,.95) 47%,rgba(255,132,40,.85) 54%,rgba(255,132,40,.2) 64%,rgba(255,132,40,0) 72%);
+ box-shadow:0 0 30px 6px rgba(255,150,50,.35);transition:opacity .5s var(--aus),transform .6s var(--feder)}
+.an .loch{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.loch::after{content:"";position:absolute;inset:-14%;border-radius:50%;border:2px dotted rgba(255,214,140,.55);animation:funkeln 3.2s var(--sinus) infinite}
+@keyframes funkeln{50%{transform:rotate(30deg) scale(1.04);opacity:.4}}
+.held.taghell .loch{opacity:.16!important}
+/* o bicho de luz: levantado 42° do piso para a silhueta ler (deitado no plano ele virava mancha) */
+.tier{position:absolute;width:41%;left:50%;top:50%;transform-origin:50% 100%;transform:translate(-50%,-92%) rotateX(-42deg) scale(.2);opacity:0;cursor:none;z-index:4;
+ filter:saturate(1.35) brightness(1.12) drop-shadow(0 0 1.5px rgba(70,28,0,.95)) drop-shadow(0 2px 3px rgba(40,14,0,.6)) drop-shadow(0 0 14px rgba(255,150,60,.75));
+ transition:left .75s var(--sinus),top .75s var(--sinus),transform .45s var(--feder),opacity .3s}
+.tier.raus{opacity:1;transform:translate(-50%,-92%) rotateX(-42deg) scale(var(--s,1)) scaleX(var(--dir,1))}
+.tier.rennt{transform:translate(-50%,-92%) rotateX(-42deg) scale(.95) scaleX(var(--dir,1)) rotate(-4deg)}
+.tier.weg{opacity:0;transform:translate(-50%,-60%) rotateX(-42deg) scale(.15);transition:transform .2s ease-in,opacity .2s}
+.tier.gefangen{opacity:0;transform:translate(-50%,-92%) rotateX(-42deg) scale(1.8);transition:transform .45s var(--aus),opacity .45s}
+.held.taghell .tier{opacity:.22}
+.kegel{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:screen;opacity:0;transition:opacity .9s var(--aus) .55s}
+.an .kegel{opacity:.6}
+.held.taghell .kegel{opacity:.15}
+/* projetor ao fundo, no chão perto da janela: luz quente do abajur na borda esquerda, foto puxada para a cor da sala */
+.projektor{position:absolute;right:22%;bottom:35%;width:clamp(100px,8.8vw,156px);z-index:4;filter:brightness(.74) sepia(.18) saturate(.9) contrast(.96) drop-shadow(-3px -2px 5px rgba(255,190,110,.35)) drop-shadow(0 10px 10px rgba(0,0,0,.45));transition:filter .6s}
+.schatten{position:absolute;right:21%;bottom:34.1%;width:clamp(124px,10.6vw,190px);height:30px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.55),rgba(0,0,0,0) 70%);z-index:4;filter:blur(3px)}
+.linse{position:absolute;width:18px;height:18px;border-radius:50%;z-index:6;background:radial-gradient(#fff 0 20%,#8fb0ff 40%,rgba(61,107,255,0) 72%);box-shadow:0 0 22px 8px rgba(61,107,255,.55);opacity:0;transform:scale(.3);transition:opacity .5s var(--aus) .4s,transform .7s var(--feder) .4s}
+.an .linse{opacity:1;transform:scale(1);animation:atmen 2.6s var(--sinus) 1.3s infinite}
+@keyframes atmen{50%{box-shadow:0 0 30px 12px rgba(61,107,255,.4)}}
+/* o cão no plano do meio, inteiro, de olho na luz */
+.held .hund{display:none}
+.hund{position:absolute;left:45%;bottom:31%;width:clamp(110px,9.5vw,160px);z-index:3;transform:scaleX(-1);filter:brightness(.66) saturate(.85) sepia(.18) drop-shadow(0 8px 8px rgba(0,0,0,.35));opacity:0;transition:opacity 1s var(--aus) .6s}
+.an .hund{opacity:1}
+.hund.wuff{animation:wuff .7s var(--feder)}
+@keyframes wuff{40%{transform:scaleX(-1) translate(-10px,-12px) rotate(3deg)}}
+/* o gato perto da câmera, recebendo a luz quente do jogo na frente; a marca da coleira conta as caçadas */
+.katze{position:absolute;right:1.5vw;bottom:3vh;width:clamp(240px,25vw,430px);z-index:7;transform-origin:50% 70%;opacity:0;transform:translateX(12%) scaleX(-1);transition:opacity .9s var(--aus) .3s,transform 1.2s var(--aus) .3s}
+.katze>img{width:100%;filter:brightness(.62) saturate(.95) drop-shadow(5px -2px 6px rgba(255,168,80,.3)) drop-shadow(0 24px 22px rgba(0,0,0,.5));transition:filter .6s}
+.held.taghell .katze>img{filter:brightness(1) saturate(1.05) drop-shadow(0 24px 22px rgba(0,0,0,.3))}
+.marke-anh{position:absolute;left:73%;top:36%;width:64px;height:64px;margin-left:-32px;border-radius:50%;transform:scaleX(-1) rotate(-8deg);transform-origin:50% 0;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--kakao);
+ background:radial-gradient(circle at 35% 30%,#fff1c4 0,#ffd36b 38%,#e9a22e 80%,#b9741a 100%);box-shadow:inset 0 -3px 0 rgba(120,60,0,.25),0 6px 12px rgba(0,0,0,.35);animation:pendel 3.4s var(--sinus) infinite}
+.marke-anh .oese{position:absolute;top:-9px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:3px solid #caa25a}
+.marke-anh small{font:800 14px/1 "Nunito";letter-spacing:.02em}
+.marke-anh b{font:400 24px/1 "Fredoka";display:inline-block;transition:transform .45s var(--feder)}
+.marke-anh b.hupf{transform:scale(1.5)}
+@keyframes pendel{50%{transform:scaleX(-1) rotate(6deg)}}
+.an .katze{opacity:1;transform:scaleX(-1)}
+.katze.wackel{animation:wackel .9s var(--sinus)}
+@keyframes wackel{0%,100%{transform:scaleX(-1) rotate(0)}20%{transform:scaleX(-1) rotate(-2.2deg)}40%{transform:scaleX(-1) rotate(2deg)}60%{transform:scaleX(-1) rotate(-1.6deg)}80%{transform:scaleX(-1) rotate(1.2deg)}}
+.katze.sprung{animation:sprung .95s var(--aus)}
+@keyframes sprung{0%{transform:scaleX(-1)}30%{transform:scaleX(-1) translate(10vw,-5vh) rotate(-6deg)}62%{transform:scaleX(-1) translate(9vw,-1vh) rotate(2deg)}100%{transform:scaleX(-1)}}
+/* poeira no feixe, 3 planos (longe, meio, perto desfocado) */
+.staub{position:absolute;inset:0;pointer-events:none;z-index:8}
+.staub i{position:absolute;border-radius:50%;background:rgba(255,222,160,.9);opacity:0;animation:schweben var(--d,14s) linear var(--w,0s) infinite}
+.an .staub i{opacity:var(--o,.6)}
+.staub i.f{width:2px;height:2px;--o:.55}.staub i.m{width:4px;height:4px;--o:.45;filter:blur(.5px)}.staub i.n{width:22px;height:22px;--o:.18;filter:blur(6px)}
+@keyframes schweben{0%{transform:translate(0,0)}50%{transform:translate(var(--x,20px),var(--y,-30px))}100%{transform:translate(0,0)}}
+.held.taghell .staub{opacity:.2}
+.blase{position:absolute;z-index:9;right:15vw;bottom:33vh;background:var(--papier);color:var(--kakao);font:400 20px/1.1 "Fredoka",system-ui;padding:12px 18px;border-radius:20px 20px 6px 20px;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);opacity:0;transform:translateY(10px) scale(.6);transform-origin:100% 100%;transition:opacity .25s,transform .5s var(--feder);pointer-events:none;max-width:260px}
+.blase.zeigt{opacity:1;transform:none}
+/* texto do topo */
+.text{position:absolute;z-index:10;left:clamp(20px,6vw,96px);top:clamp(96px,15vh,160px);width:min(560px,42vw);pointer-events:none}
+.text a,.text button,.text p,.text h1{pointer-events:auto}
+.kicker{display:inline-flex;align-items:center;gap:10px;font:800 14px/1 "Nunito";letter-spacing:.14em;text-transform:uppercase;color:var(--honig)}
+.kicker::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--honig);box-shadow:0 0 12px var(--honig)}
+.held h1{font-size:clamp(40px,4.9vw,76px);line-height:.98;margin:18px 0 20px;text-shadow:0 4px 30px rgba(10,6,20,.5)}
+.held h1 .z{display:block}
+.held h1 em.v2{color:var(--honig);text-shadow:0 0 26px rgba(255,170,70,.5)}
+.wort{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.wort>span{display:inline-block;transform:translateY(105%);transition:transform .62s var(--aus) calc(.08s + var(--i)*.045s)}
+.an .wort>span{transform:none}
+.offen .wort{overflow:visible}
+.lead{font-size:clamp(17px,1.35vw,20px);max-width:520px;color:rgba(255,246,234,.9);margin:0 0 26px;opacity:0;transform:translateY(14px);transition:opacity .7s var(--aus) .45s,transform .7s var(--aus) .45s}
+.kauf{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;opacity:0;transform:translateY(14px);transition:opacity .7s var(--aus) .55s,transform .7s var(--aus) .55s}
+.an .lead,.an .kauf,.an .runde{opacity:1;transform:none}
+.preis{display:flex;flex-direction:column;line-height:1.15}
+.preis b{font:400 30px/1 "Fredoka";color:var(--papier)}
+.preis small{font-size:14px;line-height:1.35;font-weight:700;color:rgba(255,246,234,.92)}
+.mehr{font-weight:800;font-size:15px;color:var(--papier);text-decoration:none;border-bottom:2px solid rgba(255,198,92,.6);padding-bottom:2px}
+.runde{margin:22px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;opacity:0;transform:translateY(14px);transition:opacity .7s var(--aus) .7s,transform .7s var(--aus) .7s}
+.runde .tipp{font-size:15px;font-weight:700;color:var(--honig);display:flex;align-items:center;gap:8px}
+.runde .tipp::before{content:"";width:22px;height:22px;flex:none;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><g fill='%23ffc65c'><ellipse cx='12' cy='15.5' rx='5.2' ry='4.4'/><circle cx='5.2' cy='9.6' r='2.2'/><circle cx='9.2' cy='5.6' r='2.3'/><circle cx='14.8' cy='5.6' r='2.3'/><circle cx='18.8' cy='9.6' r='2.2'/></g></svg>") center/contain no-repeat}
+.schalter{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid rgba(255,246,234,.3);color:var(--papier);font:700 14px/1 "Nunito";padding:12px 14px;min-height:42px;border-radius:999px;cursor:pointer}
+.schalter i{width:26px;height:15px;border-radius:9px;background:rgba(255,246,234,.25);position:relative;transition:background .3s}
+.schalter i::after{content:"";position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:var(--papier);transition:transform .35s var(--feder)}
+.schalter[aria-pressed="true"] i{background:var(--honig)}
+.schalter[aria-pressed="true"] i::after{transform:translateX(11px)}
+.licht-hinweis{position:absolute;z-index:10;left:50%;bottom:20px;transform:translateX(-50%);font-size:14px;color:rgba(255,246,234,.75);display:none}
+.held.taghell .licht-hinweis{display:block;animation:einblenden .4s var(--aus)}
+@keyframes einblenden{from{opacity:0}}
+.held .rand{position:absolute;left:0;right:0;width:100%;bottom:-1px;height:clamp(40px,6vw,90px);z-index:11;pointer-events:none}
+@media (max-width:820px){
+ /* celular: o texto corre no alto; embaixo fica um palco fixo de 390 px com o chão, o projetor e o gato */
+ .held{height:auto;min-height:0;max-height:none;padding:92px 0 390px}
+ .text{position:relative;left:auto;top:auto;width:auto;padding:0 20px}
+ .held h1{font-size:clamp(36px,10.2vw,54px)}
+ .lead{font-size:16.5px;margin-bottom:20px}
+ .dunkel{background:linear-gradient(180deg,rgba(12,8,16,.62) 0%,rgba(12,8,16,.4) 52%,rgba(12,8,16,0) 76%)}
+ .stube{object-position:40% 100%}
+ .boden{left:2%;right:30%;top:auto;bottom:30px;height:280px}
+ .tier{width:34%}
+ .projektor{right:33%;bottom:232px;width:20vw;max-width:96px}
+ .schatten{right:31%;bottom:226px;width:25vw;max-width:120px}
+ .katze{width:50vw;right:-4vw;bottom:-8px}
+ .marke-anh{width:58px;height:58px;margin-left:-29px}
+ .marke-anh b{font-size:20px}
+ .hund{display:none}
+ .blase{right:28vw;bottom:200px;font-size:17px}
+ .kauf .knopf{width:100%}
+}
+/* celular estreito: o parágrafo longo sai do topo (a seção seguinte explica) para o jogo de luz entrar na primeira tela */
+@media (max-width:600px){
+ .held{padding-bottom:330px}
+ .held .lead{display:none}
+ .held h1{margin:14px 0 16px}
+ .kicker{letter-spacing:.08em}
+ .preis small br{display:none}
+ .runde{margin-top:14px}
+ .runde .schalter{display:none}
+ .boden{bottom:24px;height:240px}
+ .projektor{bottom:196px;width:18vw}
+ .schatten{bottom:190px}
+ .katze{width:46vw;bottom:22px}
+ .blase{bottom:168px}
+}
+
+/* ---------- seções claras ---------- */
+.sektion{position:relative;padding:clamp(72px,9vw,128px) clamp(20px,5vw,60px)}
+.innen{max-width:var(--maxw);margin:0 auto;position:relative}
+.sektion h2{font-size:clamp(36px,4.6vw,66px);line-height:1.02;max-width:16ch}
+.sektion h2 em.v2{color:var(--aprikose-d)}
+.k{display:inline-block;font:800 14px/1 "Nunito";letter-spacing:.16em;text-transform:uppercase;color:var(--aprikose-d);margin-bottom:16px}
+.sektion p{max-width:58ch}
+.revela{opacity:0;transform:translateY(26px);transition:opacity .9s var(--aus),transform .9s var(--aus)}
+.revela.sicht{opacity:1;transform:none}
+
+/* 2 · so spielt es */
+.so .raster{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,80px);align-items:start;margin-top:46px}
+/* a sala em três passos: o quadro fica preso enquanto os passos rolam ao lado; cada passo muda a sala */
+.raum{position:sticky;top:96px;margin:0;z-index:2}
+.raum-bild{position:relative;aspect-ratio:4/3;border-radius:28px;overflow:hidden;background:var(--nacht);isolation:isolate;box-shadow:0 40px 60px -30px rgba(46,29,22,.5)}
+.raum-bild::after{content:"";position:absolute;inset:0;z-index:9;pointer-events:none;opacity:.5;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .4  0 0 0 0 .3  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.r-stube{position:absolute;width:200%;max-width:none;height:auto;left:-80%;bottom:0;filter:brightness(.86) saturate(.95);transition:filter 1.1s var(--sinus)}
+.raum[data-s="3"] .raum-bild>.r-stube{filter:brightness(.28) saturate(.7) contrast(1.06)}
+.r-licht{position:absolute;inset:0;z-index:2;opacity:0;--rx:0%;--ry:0%;
+ -webkit-mask-image:radial-gradient(ellipse var(--rx) var(--ry) at 42% 76%,#000 40%,rgba(0,0,0,.55) 70%,transparent 100%);mask-image:radial-gradient(ellipse var(--rx) var(--ry) at 42% 76%,#000 40%,rgba(0,0,0,.55) 70%,transparent 100%);
+ transition:--rx 1.1s var(--aus) .45s,--ry 1.1s var(--aus) .45s,opacity .4s .45s}
+.r-licht .r-stube{filter:sepia(.45) saturate(1.4) brightness(1.08)!important}
+.raum[data-s="3"] .r-licht{opacity:1;--rx:46%;--ry:25%}
+.r-svg{position:absolute;inset:0;width:100%;height:100%;z-index:3;overflow:visible}
+.r-kegel{opacity:0;mix-blend-mode:screen;transition:opacity .8s var(--aus) .35s}
+.raum[data-s="3"] .r-kegel{opacity:.75}
+.r-kabel{fill:none;stroke:var(--honig);stroke-width:3px;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 4px rgba(255,198,92,.9));transition:stroke-dashoffset 1s var(--aus),stroke .6s}
+.raum[data-s="1"] .r-kabel{stroke-dashoffset:0}
+.raum[data-s="2"] .r-kabel,.raum[data-s="3"] .r-kabel{stroke-dashoffset:0;stroke:#3a2a22;filter:none}
+.r-flaeche{fill:rgba(255,198,92,.1);stroke:var(--honig);stroke-width:2.5px;vector-effect:non-scaling-stroke;stroke-dasharray:6 7;opacity:0;transition:opacity .5s}
+.raum[data-s="2"] .r-flaeche{opacity:1;animation:marsch 1.2s linear infinite}
+@keyframes marsch{to{stroke-dashoffset:-13}}
+.r-boden{position:absolute;left:6%;right:22%;top:57%;bottom:3%;z-index:4;transform:perspective(520px) rotateX(58deg);transform-origin:50% 100%;transform-style:preserve-3d}
+.r-boden .loch{width:15%;transition-delay:.9s}
+.raum[data-s="3"] .r-boden .loch{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.r-tier{position:absolute;width:34%;left:20%;top:62%;transform-origin:50% 100%;transform:translate(-50%,-92%) rotateX(-50deg) scale(.2);opacity:0;
+ filter:saturate(1.35) brightness(1.12) drop-shadow(0 0 1.5px rgba(70,28,0,.95)) drop-shadow(0 0 12px rgba(255,150,60,.75));transition:opacity .3s 1.3s,transform .5s var(--feder) 1.3s}
+.raum[data-s="3"] .r-tier{opacity:1;transform:translate(-50%,-92%) rotateX(-50deg) scale(1);animation:huschen 5.5s var(--sinus) 1.6s infinite}
+@keyframes huschen{0%,12%{left:20%;top:62%}30%,42%{left:48%;top:30%}60%,72%{left:74%;top:66%}90%,100%{left:20%;top:62%}}
+.r-proj{position:absolute;left:55%;bottom:47%;width:15%;z-index:5;filter:brightness(.92) drop-shadow(0 8px 8px rgba(0,0,0,.4));transition:filter 1s,transform .7s var(--feder)}
+.raum[data-s="1"] .r-proj{transform:translateY(-4%)}
+.raum[data-s="3"] .r-proj{filter:brightness(.6) sepia(.2) drop-shadow(-2px -2px 4px rgba(255,190,110,.35)) drop-shadow(0 8px 8px rgba(0,0,0,.5))}
+.r-linse{position:absolute;left:62.3%;top:44.6%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;z-index:6;background:radial-gradient(#fff 0 20%,#8fb0ff 40%,rgba(61,107,255,0) 72%);box-shadow:0 0 18px 7px rgba(61,107,255,.55);opacity:0;transform:scale(.3);transition:opacity .4s,transform .6s var(--feder)}
+.raum[data-s="3"] .r-linse{opacity:1;transform:scale(1)}
+.raum figcaption{margin-top:14px;font-size:16px;color:var(--kakao2)}
+.raum figcaption b{font:400 16px/1 "Fredoka";color:var(--aprikose-d);margin-right:4px}
+.schritte li{transition:opacity .45s var(--aus),transform .9s var(--aus)}
+@media (min-width:901px){.so.lauft .schritte li.sicht:not(.jetzt){opacity:.74}}
+.schritte li.jetzt .n{animation:hupf .5s var(--feder)}
+@keyframes hupf{40%{transform:scale(1.18) rotate(-4deg)}}
+.so .schritte{padding-top:8px}
+.so .schritte li{min-height:clamp(150px,22vh,230px)}
+.schritte{list-style:none;margin:0;padding:0;display:grid;gap:26px;counter-reset:s}
+.schritte li{display:grid;grid-template-columns:76px 1fr;gap:18px;align-items:start}
+.schritte .n{font:400 64px/.85 "Fredoka";color:var(--honig);-webkit-text-stroke:2px var(--kakao);text-shadow:4px 4px 0 var(--aprikose)}
+.schritte h3{font-size:27px;margin:4px 0 6px}
+.schritte p{margin:0;color:var(--kakao2)}
+.notiz{margin-top:30px;display:flex;gap:14px;align-items:flex-start;background:var(--papier2);border-radius:var(--r);padding:16px 18px;font-size:16px;max-width:560px}
+.notiz svg{flex:none;width:28px;height:28px}
+@media (max-width:900px){.so .raster{grid-template-columns:1fr;margin-top:30px}.raum{position:relative;top:auto}.so .schritte li{min-height:0}}
+
+/* 3 · a regra */
+.regel{background:linear-gradient(180deg,var(--papier) 0,#ffe2b3 18%,#ffd08a 100%);overflow:hidden;padding-bottom:0}
+/* a gata senta na borda de baixo da seção, como no chão: sem faixa de cor vazia embaixo */
+.regel .raster{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(20px,5vw,70px);align-items:end}
+.regel .raster>div{padding-bottom:clamp(56px,7vw,100px)}
+.regel .gatta{margin-bottom:-2px}
+.regel .gatta{width:100%;max-width:420px;filter:drop-shadow(0 30px 24px rgba(120,60,10,.25));transform-origin:50% 100%}
+.regel .gatta.schaut{animation:kopf 1.6s var(--sinus)}
+@keyframes kopf{30%{transform:rotate(-3deg)}65%{transform:rotate(2deg)}}
+.uhr{margin:40px 0 18px;position:relative;height:16px;border-radius:999px;background:rgba(46,29,22,.12);max-width:620px}
+.uhr .fuell{position:absolute;inset:0 auto 0 0;width:0;border-radius:999px;background:linear-gradient(90deg,var(--honig),var(--aprikose));box-shadow:0 0 18px rgba(240,138,75,.55)}
+.uhr .marke-z{position:absolute;top:26px;font:800 15px/1.25 "Nunito";color:var(--kakao);transform:translateX(-50%);white-space:nowrap}
+.uhr .marke-z::before{content:"";position:absolute;left:50%;top:-20px;width:2px;height:12px;background:rgba(46,29,22,.35)}
+.uhr .marke-z.an{color:var(--kakao)}
+.maus{position:absolute;right:-12px;top:-62px;width:62px;opacity:0;transform:translateY(-60px) rotate(-30deg);transition:opacity .2s,transform .7s var(--feder)}
+.maus.da{opacity:1;transform:translateY(0) rotate(0)}
+.fang-stempel{display:inline-block;margin-top:58px;font:400 22px/1 "Fredoka";color:var(--aprikose-d);border:3px solid var(--aprikose-d);padding:10px 16px;border-radius:14px;transform:rotate(-4deg) scale(.6);opacity:0;transition:transform .5s var(--feder),opacity .3s}
+.fang-stempel.da{opacity:1;transform:rotate(-4deg) scale(1)}
+@media (max-width:900px){.regel .raster{grid-template-columns:1fr}.regel .gatta{max-width:250px;order:2}.uhr .marke-z{white-space:normal;width:84px;text-align:center}
+ .uhr .marke-z[style="left:0"]{transform:none;text-align:left}.uhr .marke-z[style="left:0"]::before{left:0}
+ .uhr .marke-z[style="left:100%"]{transform:translateX(-100%);text-align:right}.uhr .marke-z[style="left:100%"]::before{left:auto;right:0}}
+
+/* 4 · comparação */
+/* duelo no mesmo chão da sala: à esquerda o ponto tremido que a mão segura, à direita o esquilo que corre sozinho */
+.duell{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,36px);margin-top:44px}
+.seite{background:#fffbf5;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(46,29,22,.5)}
+.seite.fangis{background:var(--kakao);color:var(--papier)}
+.feld{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--nacht);isolation:isolate}
+.feld::after{content:"";position:absolute;inset:0;z-index:9;pointer-events:none;opacity:.5;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .4  0 0 0 0 .3  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.f-stube{position:absolute;width:180%;max-width:none;height:auto;left:-36%;bottom:0;filter:brightness(.46) saturate(.8) contrast(1.05)}
+.l-punkt{position:absolute;z-index:3;left:30%;top:70%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#ff3030;box-shadow:0 0 8px 3px rgba(255,40,40,.75),0 0 30px 8px rgba(255,40,40,.35);animation:hand 4.2s linear infinite}
+.l-spur{position:absolute;z-index:2;left:30%;top:70%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:radial-gradient(rgba(255,40,40,.22),rgba(255,40,40,0) 70%);animation:hand 4.2s linear .08s infinite}
+@keyframes hand{0%{left:30%;top:70%}6%{left:33%;top:66%}9%{left:31%;top:69%}18%{left:58%;top:58%}21%{left:61%;top:62%}24%{left:57%;top:59%}36%{left:72%;top:82%}39%{left:69%;top:79%}42%{left:74%;top:84%}55%{left:44%;top:88%}58%{left:47%;top:85%}62%{left:43%;top:90%}75%{left:18%;top:60%}78%{left:22%;top:63%}82%{left:17%;top:58%}92%{left:26%;top:74%}100%{left:30%;top:70%}}
+.f-licht{position:absolute;inset:0;z-index:2;
+ -webkit-mask-image:radial-gradient(ellipse 44% 30% at 52% 74%,#000 40%,rgba(0,0,0,.55) 70%,transparent 100%);mask-image:radial-gradient(ellipse 44% 30% at 52% 74%,#000 40%,rgba(0,0,0,.55) 70%,transparent 100%)}
+.f-licht .f-stube{filter:sepia(.45) saturate(1.4) brightness(1.05)}
+.f-proj{position:absolute;z-index:4;left:13%;bottom:52%;width:11%;filter:brightness(.6) sepia(.2) drop-shadow(0 6px 6px rgba(0,0,0,.5))}
+.f-linse{position:absolute;z-index:5;left:18.4%;top:40.6%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:radial-gradient(#fff 0 22%,#8fb0ff 45%,rgba(61,107,255,0) 72%);box-shadow:0 0 14px 6px rgba(61,107,255,.5)}
+.f-boden{position:absolute;z-index:4;left:16%;right:12%;top:56%;bottom:4%;transform:perspective(520px) rotateX(56deg);transform-origin:50% 100%;transform-style:preserve-3d}
+.f-boden .loch{width:15%;opacity:1;transform:translate(-50%,-50%) scale(1)}
+.f-tier{position:absolute;width:32%;left:18%;top:60%;transform-origin:50% 100%;transform:translate(-50%,-92%) rotateX(-50deg);
+ filter:saturate(1.35) brightness(1.12) drop-shadow(0 0 1.5px rgba(70,28,0,.95)) drop-shadow(0 0 12px rgba(255,150,60,.75));animation:huschen2 5s var(--sinus) infinite}
+@keyframes huschen2{0%,14%{left:18%;top:60%}32%,46%{left:50%;top:28%}64%,78%{left:80%;top:62%}96%,100%{left:18%;top:60%}}
+.seite h3{display:flex;align-items:center;gap:10px;font-size:26px;padding:20px 24px 4px}
+.seite dl{margin:0;padding:0 24px 20px}
+.seite dl div{padding:12px 0;border-top:1px solid rgba(46,29,22,.1)}
+.seite.fangis dl div{border-color:rgba(255,246,234,.14)}
+.seite dt{font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--aprikose-d)}
+.seite.fangis dt{color:var(--honig)}
+.seite dd{margin:2px 0 0;font-weight:700;font-size:17px}
+@media (max-width:820px){.duell{grid-template-columns:1fr}}
+.punkt{width:12px;height:12px;border-radius:50%;background:#ff2a2a;box-shadow:0 0 10px 3px rgba(255,40,40,.6);animation:zittern 1.1s steps(6) infinite}
+@keyframes zittern{20%{transform:translate(6px,-3px)}40%{transform:translate(-5px,4px)}60%{transform:translate(8px,2px)}80%{transform:translate(-3px,-5px)}}
+.mini-tier{width:46px;filter:sepia(1) saturate(2.4) hue-rotate(-10deg) brightness(1.3) drop-shadow(0 0 6px rgba(255,180,80,.95))}
+
+/* 5 · gato e cão */
+.tiere{background:var(--papier2)}
+/* os dois bichos dentro da mesma poça de luz do jogo */
+.tiere .buehne::before{content:"";position:absolute;left:4%;right:4%;bottom:-40px;height:150px;border-radius:50%;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(255,190,100,.5),rgba(255,170,80,.18) 55%,rgba(255,170,80,0) 100%);pointer-events:none}
+.tiere .buehne{position:relative;margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:end;min-height:340px}
+.tiere figure{margin:0;position:relative}
+.tiere figure::after{content:"";position:absolute;left:12%;right:12%;bottom:-6px;height:22px;border-radius:50%;background:radial-gradient(rgba(91,59,44,.28),rgba(91,59,44,0) 70%)}
+.tiere .k1 img{transform:scaleX(-1);transform-origin:50% 80%}
+.tiere .k1.reagiert img{animation:sprung2 .9s var(--aus)}
+@keyframes sprung2{35%{transform:scaleX(-1) translate(-30px,-30px) rotate(-5deg)}}
+.tiere .k2 img{transform-origin:50% 100%}
+.tiere .k2.reagiert img{animation:hops .8s var(--feder)}
+@keyframes hops{40%{transform:translateY(-22px) rotate(-2deg)}}
+.tiere .unten{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,60px);margin-top:44px}
+.tiere .unten p{margin:0}
+.ehrlich{background:#fffbf5;border-radius:var(--r);padding:20px 22px;box-shadow:0 20px 40px -30px rgba(46,29,22,.4)}
+.ehrlich b{font:400 21px/1.2 "Fredoka";display:block;margin-bottom:6px}
+@media (max-width:820px){.tiere .unten{grid-template-columns:1fr}.tiere .buehne{min-height:0}}
+
+/* 6 · o objeto */
+/* o objeto nos dois estados: desligado é uma pata no claro; ligado, a seção apaga e a lente joga o jogo no chão à frente */
+.pfote{background:radial-gradient(ellipse at 50% 62%,#ffe3ae 0,#ffd590 22%,var(--papier) 58%);overflow:hidden;text-align:center;isolation:isolate;transition:color 1s var(--sinus)}
+.pfote::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 70% 55% at 50% 72%,#3b2c3c 0,var(--nacht) 72%);opacity:0;transition:opacity .6s var(--sinus)}
+.pfote.ein{color:var(--papier)}
+.pfote.ein::before{opacity:1}
+.pfote.ein .k,.pfote.ein em.ton{color:var(--honig)}
+.pfote h2{margin:0 auto;max-width:none}
+.pfote h2 .z{display:block}
+.pf-schalter{margin-top:22px;color:var(--kakao);border-color:rgba(46,29,22,.35)}
+.pfote.ein .pf-schalter{color:var(--papier);border-color:rgba(255,246,234,.4)}
+.objekt{position:relative;width:min(400px,74vw);margin:46px auto clamp(130px,12vw,170px)}
+.pfote{padding-bottom:clamp(30px,4vw,56px)}
+.produkt{position:relative}
+.produkt>img{width:100%;filter:drop-shadow(0 40px 30px rgba(120,60,10,.35));position:relative;z-index:2;transition:filter 1s var(--sinus)}
+.pfote.ein .produkt>img{filter:brightness(.62) sepia(.2) drop-shadow(-4px -4px 10px rgba(255,190,110,.25)) drop-shadow(0 30px 26px rgba(0,0,0,.55))}
+.objekt .podest{position:absolute;left:8%;right:8%;bottom:-4%;height:16%;border-radius:50%;background:radial-gradient(rgba(255,255,255,.9),rgba(255,255,255,0) 70%);z-index:1;transition:opacity 1s}
+.pfote.ein .podest{opacity:0}
+.p-linse{position:absolute;z-index:4;left:48.7%;top:62%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:radial-gradient(#fff 0 18%,#8fb0ff 40%,rgba(61,107,255,0) 72%);box-shadow:0 0 40px 16px rgba(61,107,255,.5);opacity:0;transform:scale(.3);transition:opacity .4s .15s,transform .6s var(--feder) .15s}
+.pfote.ein .p-linse{opacity:1;transform:scale(1)}
+.p-strahl{position:absolute;z-index:3;left:-12%;right:-12%;top:60%;height:66%;mix-blend-mode:screen;filter:blur(16px);opacity:0;pointer-events:none;
+ clip-path:polygon(45% 0,55% 0,82% 100%,18% 100%);background:linear-gradient(180deg,rgba(255,211,138,.6),rgba(255,170,90,.22) 70%,rgba(255,154,74,0));transition:opacity .7s var(--aus) .25s}
+.pfote.ein .p-strahl{opacity:.5}
+/* o chão à frente da pata: plano deitado com a borda de baixo fixa; visualmente ocupa a faixa logo abaixo da base */
+.p-boden{position:absolute;z-index:3;left:-55%;right:-55%;top:39%;height:106%;pointer-events:none;transform:perspective(800px) rotateX(62deg);transform-origin:50% 100%;transform-style:preserve-3d}
+.p-boden::before{content:"";position:absolute;inset:-4% 6%;border-radius:50%;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(255,206,130,.55),rgba(255,160,80,.2) 55%,rgba(255,150,70,0) 100%);opacity:0;transform:scale(.3);transition:opacity .6s var(--aus) .3s,transform .8s var(--aus) .3s}
+.pfote.ein .p-boden::before{opacity:1;transform:none}
+.p-boden .loch{width:8.5%;transition-delay:.5s}
+.pfote.ein .p-boden .loch{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.p-tier{position:absolute;width:15%;left:22%;top:58%;transform-origin:50% 100%;transform:translate(-50%,-92%) rotateX(-58deg) scale(.2);opacity:0;
+ filter:saturate(1.35) brightness(1.12) drop-shadow(0 0 1.5px rgba(70,28,0,.95)) drop-shadow(0 0 12px rgba(255,150,60,.75));transition:opacity .3s .7s,transform .5s var(--feder) .7s}
+.pfote.ein .p-tier{opacity:1;transform:translate(-50%,-92%) rotateX(-58deg) scale(1);animation:huschen3 5.2s var(--sinus) 1.1s infinite}
+@keyframes huschen3{0%,14%{left:22%;top:58%}32%,46%{left:50%;top:30%}64%,78%{left:78%;top:60%}96%,100%{left:22%;top:58%}}
+.pfote.ein .ruf path{stroke:var(--papier)}
+.ruf{position:absolute;z-index:3;font-size:16px;font-weight:700;text-align:left;width:200px;line-height:1.35}
+.ruf b{display:block;font:400 18px/1.1 "Fredoka";margin-bottom:3px}
+.ruf svg{position:absolute;overflow:visible}
+.ruf path{fill:none;stroke:var(--kakao);stroke-width:1.6;stroke-dasharray:200;stroke-dashoffset:200;transition:stroke-dashoffset 1.1s var(--aus)}
+.ruf.sicht path{stroke-dashoffset:0}
+.ruf.r1{left:-58%;top:8%}.ruf.r1 svg{left:100%;top:12px;width:120px;height:30px}
+.ruf.r2{right:-58%;top:44%}.ruf.r2 svg{right:100%;top:12px;width:110px;height:30px}
+.ruf.r3{left:-56%;top:68%}.ruf.r3 svg{left:100%;top:12px;width:120px;height:30px}
+.ruf.r4{right:-56%;top:86%}.ruf.r4 svg{right:100%;top:12px;width:100px;height:30px}
+@media (max-width:900px){.objekt{width:min(300px,70vw);margin-bottom:20px}.produkt{margin-bottom:150px}.p-boden{left:-16%;right:-16%}.p-boden .loch{width:13%}.p-tier{width:22%}.ruf{position:static;width:auto;text-align:center;margin:14px auto;max-width:30ch}.ruf svg{display:none}.rufe{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;max-width:640px;margin:0 auto}}
+
+/* 7 · perguntas */
+.fragen .liste{margin-top:36px;max-width:860px}
+.fragen details{border-top:2px solid rgba(46,29,22,.1);padding:4px 0}
+.fragen details:last-child{border-bottom:2px solid rgba(46,29,22,.1)}
+.fragen summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font:400 22px/1.25 "Fredoka"}
+.fragen summary::-webkit-details-marker{display:none}
+.fragen summary::after{content:"+";flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--honig);font:400 24px/1 "Fredoka";transition:transform .45s var(--feder)}
+.fragen details[open] summary::after{transform:rotate(45deg)}
+.fragen details p{margin:0 0 20px;color:var(--kakao2)}
+
+/* 8 · fecho */
+.fang{position:relative;min-height:88vh;display:grid;place-items:center;text-align:center;color:var(--papier);overflow:hidden;background:var(--nacht)}
+.fang .stube{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:none;filter:brightness(.42) saturate(.9)}
+.fang::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 60% 45% at 50% 38%,rgba(20,14,30,.62),rgba(20,14,30,.2) 100%)}
+.fang .loecher{position:absolute;z-index:2;left:18%;right:18%;bottom:6%;height:30%;transform:perspective(700px) rotateX(55deg);transform-origin:50% 100%}
+.fang .loch{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.fang .innen{z-index:3;padding:0 20px}
+.fang h2{font-size:clamp(46px,7vw,110px);line-height:.95}
+.fang h2 em.v2{color:var(--honig)}
+.fang p{margin:18px auto 30px;color:rgba(255,246,234,.85)}
+.fang .bilanz{font:400 18px/1.2 "Fredoka";color:var(--honig);min-height:1.2em}
+
+footer{background:var(--kakao);color:rgba(255,246,234,.8);padding:40px clamp(20px,5vw,60px) 120px;font-size:15px}
+footer .innen{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer nav{display:flex;gap:20px;flex-wrap:wrap}
+footer a{color:var(--papier);display:inline-block;padding:11px 0;min-height:44px}
+
+/* barra de compra, avisos */
+.leiste{position:fixed;left:50%;bottom:16px;z-index:60;display:flex;align-items:center;gap:16px;background:var(--kakao);color:var(--papier);padding:8px 8px 8px 20px;border-radius:999px;box-shadow:0 20px 40px -14px rgba(0,0,0,.5);transform:translate(-50%,140%);transition:transform .6s var(--feder)}
+.leiste.zeigt{transform:translate(-50%,0)}
+/* no computador o botão do cabeçalho já compra: a barra fica só no celular, e some enquanto o aviso de cookies está aberto */
+@media (min-width:821px){.leiste{display:none}}
+html.ck-offen .leiste{transform:translate(-50%,140%)!important}
+.leiste span{font:400 17px/1 "Fredoka";white-space:nowrap}
+.hinweis{position:fixed;left:50%;top:84px;z-index:70;transform:translateX(-50%);width:min(520px,calc(100% - 32px));background:var(--papier);color:var(--kakao);border-radius:20px;padding:18px 20px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);font-size:16px}
+.hinweis button{margin-top:10px}
+/* pata-cursor e luz que anda */
+.pfote-zeiger{position:fixed;left:0;top:0;width:44px;height:44px;z-index:3000;pointer-events:none;opacity:0;transition:opacity .2s;will-change:transform}
+.pfote-zeiger svg{width:100%;height:100%;transition:transform .25s var(--feder)}
+.pfote-zeiger.hieb svg{transform:scale(.8) rotate(-18deg)}
+html.mit-pfote,html.mit-pfote body{cursor:none}
+html.mit-pfote a,html.mit-pfote button,html.mit-pfote summary,html.mit-pfote [role=button]{cursor:pointer}
+.wander{position:fixed;left:0;bottom:12vh;z-index:40;width:92px;pointer-events:auto;cursor:none;opacity:0;filter:sepia(1) saturate(2.4) hue-rotate(-10deg) brightness(1.3) drop-shadow(0 0 7px rgba(255,170,70,.95)) drop-shadow(0 0 22px rgba(255,140,50,.6))}
+.wander.lauf{animation:lauf 2.6s var(--sinus) forwards}
+.wander.lauf.rueck{animation-name:laufzurueck}
+@keyframes lauf{0%{opacity:0;transform:translate(-120px,0)}8%{opacity:1}25%{transform:translate(22vw,-22px)}50%{transform:translate(48vw,0)}75%{transform:translate(74vw,-22px)}92%{opacity:1}100%{opacity:0;transform:translate(calc(100vw + 40px),0)}}
+@keyframes laufzurueck{0%{opacity:0;transform:translate(calc(100vw + 40px),0) scaleX(-1)}8%{opacity:1}25%{transform:translate(74vw,-22px) scaleX(-1)}50%{transform:translate(48vw,0) scaleX(-1)}75%{transform:translate(22vw,-22px) scaleX(-1)}92%{opacity:1}100%{opacity:0;transform:translate(-120px,0) scaleX(-1)}}
+.wander.erwischt{animation:none!important;opacity:0;transition:opacity .3s}
+/* no celular o esquilo que passa cobriria o texto: lá o jogo fica nas cenas (topo, sala, duelo, pata) */
+@media (max-width:820px){.wander{display:none}}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important}
+ .wander{display:none}
+ /* movimento reduzido: todo texto já aparece parado, sem esperar a entrada nem a rolagem */
+ .revela,.lead,.kauf,.runde,.wort>span{opacity:1!important;transform:none!important}
+ .fang-stempel{opacity:1!important;transform:rotate(-4deg)!important}
+}
+
+/* seletor de idioma (EN · DE · FR · IT): em linha no computador, menu compacto no celular */
+.kopf-r{display:flex;align-items:center;gap:14px}
+.kopf .sprachen{display:flex;align-items:center;gap:1px;font:800 13px/1 "Nunito",system-ui;letter-spacing:.06em}
+.kopf .sprachen a{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:36px;padding:0 6px;border-radius:999px;text-decoration:none;opacity:.72;border:1.5px solid transparent;transition:opacity .2s,border-color .2s}
+.kopf .sprachen a:hover{opacity:1}
+.kopf .sprachen a[aria-current]{opacity:1;border-color:currentColor}
+.kopf .sprachen span{opacity:.4}
+.sprache-m{display:none;position:relative}
+.sprache-m summary{list-style:none;display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 13px;border-radius:999px;border:1.5px solid currentColor;font:800 13px/1 "Nunito",system-ui;letter-spacing:.06em;cursor:pointer}
+.sprache-m summary::-webkit-details-marker{display:none}
+.sprache-m summary::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .25s}
+.sprache-m[open] summary::after{transform:translateY(1px) rotate(-135deg)}
+.sprache-m>div{position:absolute;right:0;top:calc(100% + 8px);min-width:176px;display:grid;gap:2px;padding:6px;background:var(--kakao);color:var(--papier);border-radius:16px;box-shadow:0 18px 40px -12px rgba(0,0,0,.55)}
+.sprache-m>div a{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:44px;padding:0 12px;border-radius:10px;text-decoration:none;font:700 15px/1 "Nunito",system-ui}
+.sprache-m>div a b{font-weight:800;font-size:12px;letter-spacing:.08em;opacity:.55}
+.sprache-m>div a[aria-current]{background:rgba(255,198,92,.16);color:var(--honig)}
+@media (max-width:1100px){.kopf nav:not(.sprachen){display:none}}
+@media (max-width:820px){.kopf .sprachen{display:none}.sprache-m{display:block}}
+@media (max-width:560px){.kopf .kp{display:none}.kopf-r{gap:10px}}
+@media (max-width:389px){.kopf{gap:10px}.kopf-r{gap:8px}.sprache-m summary{padding:0 9px;gap:5px}.kopf .knopf.klein{padding:12px 12px;font-size:14px}}
+@media (max-width:340px){.kopf .marke{font-size:21px;gap:7px}.kopf .marke svg{width:24px;height:24px}.sprache-m summary::after{display:none}}
+html[lang="en"] .held h1 .z{text-wrap:balance}
 </style>
 </head>
 <body>
+<a class="skip" href="#so">Aller au contenu</a>
+
+<header class="kopf" id="kopf">
+ <a class="marke" href="#spiel" translate="no" aria-label="FANGIS, retour en haut">
+  <svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="42" rx="15" ry="13" fill="currentColor"/><ellipse cx="14" cy="26" rx="6.5" ry="8" fill="currentColor"/><ellipse cx="25" cy="15" rx="6.5" ry="8.5" fill="currentColor"/><ellipse cx="39" cy="15" rx="6.5" ry="8.5" fill="currentColor"/><ellipse cx="50" cy="26" rx="6.5" ry="8" fill="currentColor"/><circle cx="32" cy="43" r="4.5" fill="#ffc65c"/></svg>
+  FANGIS
+ </a>
+ <nav aria-label="Navigation de la page"><a href="#so">Comment ça marche</a><a href="#regel">La règle</a><a href="#tiere">Chat &amp; chien</a><a href="#fragen">Questions</a></nav>
+ <div class="kopf-r">
+  <nav class="sprachen" aria-label="Langue"><a href="../" hreflang="en" lang="en" data-lang="en">EN</a><span aria-hidden="true">·</span><a href="../de/" hreflang="de" lang="de-CH" data-lang="de">DE</a><span aria-hidden="true">·</span><a href="./" hreflang="fr" lang="fr-CH" data-lang="fr" aria-current="page">FR</a><span aria-hidden="true">·</span><a href="../it/" hreflang="it" lang="it-CH" data-lang="it">IT</a></nav>
+  <details class="sprache-m"><summary aria-label="Langue: Français">FR</summary><div><a href="../" hreflang="en" lang="en" data-lang="en">English <b>EN</b></a><a href="../de/" hreflang="de" lang="de-CH" data-lang="de">Deutsch <b>DE</b></a><a href="./" hreflang="fr" lang="fr-CH" data-lang="fr" aria-current="page">Français <b>FR</b></a><a href="../it/" hreflang="it" lang="it-CH" data-lang="it">Italiano <b>IT</b></a></div></details>
+  <a class="knopf klein" href="#kaufen" data-compra><span class="kp" data-preis>CHF 34.–</span><span><span class="kp">· </span>Commander</span></a>
+ </div>
+</header>
+
 <main>
-<h1>FANGIS</h1>
-<p>Ce produit n’est plus disponible.</p><p>Merci de votre intérêt.</p>
-<p class="mehr"><a href="/fangis/legal/impressum.html">Impressum</a> · <a href="/fangis/legal/datenschutz.html">Datenschutz</a> · <a href="/fangis/legal/agb.html">AGB</a></p>
+<!-- 1 · TOPO -->
+<section class="held" id="spiel" aria-label="Jeu de lumière FANGIS">
+ <div class="szene" aria-hidden="true">
+  <img class="stube" src="../img/stube-abend.webp" alt="" width="2880" height="1586" fetchpriority="high">
+  <div class="dunkel"></div>
+  <div class="lichtkreis" id="lichtkreis"><img class="stube" src="../img/stube-abend.webp" alt="" width="2880" height="1586"></div>
+  <svg class="kegel" id="kegel" preserveAspectRatio="none"><defs><linearGradient id="kg" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffd38a" stop-opacity=".75"/><stop offset="1" stop-color="#ff9a4a" stop-opacity="0"/></linearGradient><filter id="kb"><feGaussianBlur stdDeviation="10"/></filter></defs><polygon id="kegel-p" fill="url(#kg)" filter="url(#kb)" points="0,0 0,0 0,0"/></svg>
+  <img class="hund" id="hund" src="../img/hund.webp" alt="" width="930" height="700">
+  <div class="schatten"></div>
+  <img class="projektor" id="projektor" src="../img/projektor.webp" alt="" width="760" height="840">
+  <span class="linse" id="linse"></span>
+  <div class="staub" id="staub"></div>
+  <div class="katze" id="katze"><img src="../img/katze-sprung.webp" alt="" width="870" height="600"><span class="marke-anh"><span class="oese"></span><small>Prises</small><b id="zahl">0</b></span></div>
+ </div>
+ <div class="boden" id="boden">
+  <img class="tier" id="tier" src="../img/hoernchen.webp" alt="Écureuil de lumière – touchez-le pour l'attraper" width="760" height="540" role="button" tabindex="0">
+ </div>
+ <div class="blase" id="blase" role="status" aria-live="polite"></div>
+ <div class="demo-pfote" id="demo" aria-hidden="true"><svg viewBox="0 0 64 64"><g fill="#ffc65c" stroke="#2e1d16" stroke-width="3"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="14" cy="27" rx="6" ry="7.5"/><ellipse cx="25" cy="16" rx="6" ry="8"/><ellipse cx="39" cy="16" rx="6" ry="8"/><ellipse cx="50" cy="27" rx="6" ry="7.5"/></g></svg></div>
+
+ <div class="text">
+  <span class="kicker">Jeu de lumière pour chats et chiens</span>
+  <h1 id="titel"><span class="z">Vous restez sur le canapé.</span><span class="z">Votre chat part à la <em class="v2">chasse.</em></span></h1>
+  <p class="lead"><span translate="no">FANGIS</span> est un petit projecteur en forme de patte. Branchez, allumez, tamisez la lumière – et <span data-m="lead">un écureuil de lumière file sur le sol entre des trous lumineux</span>. Rien à tenir, rien à agiter.</p>
+  <div class="kauf" id="kaufen">
+   <a class="knopf" href="#kaufen" data-compra>Commander FANGIS – <span data-preis>CHF 34.–</span></a>
+   <div class="preis"><small>TVA incluse · Livraison gratuite <br>avec suivi</small></div>
+  </div>
+  <p class="runde" id="runde"><span class="tipp" id="tipp"><span data-m="tipp">Essayez vous-même : attrapez l'écureuil.</span></span>
+   <button class="schalter" id="schalter" type="button" aria-pressed="false"><i></i>Allumer la lumière</button></p>
+ </div>
+ <p class="licht-hinweis" id="licht-hinweis">En pleine lumière, le jeu pâlit – c'est pourquoi <span translate="no">FANGIS</span> est un jeu pour le soir.</p>
+ <svg class="rand" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60 C 180 20, 330 88, 520 58 S 860 10, 1040 52 S 1300 86, 1440 40 V90 H0Z" fill="#fff6ea"/></svg>
+</section>
+
+<!-- 2 · SO SPIELT ES -->
+<section class="sektion papier so" id="so" data-wander>
+ <div class="innen">
+  <span class="k">Comment ça marche</span>
+  <h2 class="revela">En trois gestes, le sol devient un <em class="ton">terrain de jeu.</em></h2>
+  <div class="raster">
+   <figure class="raum" id="raum" data-s="1">
+    <div class="raum-bild" aria-hidden="true">
+     <img class="r-stube" src="../img/stube-abend.webp" alt="" width="2880" height="1586" loading="lazy">
+     <div class="r-licht"><img class="r-stube" src="../img/stube-abend.webp" alt="" width="2880" height="1586" loading="lazy"></div>
+     <svg class="r-svg" viewBox="0 0 100 75" preserveAspectRatio="none"><defs><linearGradient id="rk" x1="62" y1="33" x2="40" y2="70" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffd38a" stop-opacity=".7"/><stop offset="1" stop-color="#ff9a4a" stop-opacity="0"/></linearGradient><filter id="rb"><feGaussianBlur stdDeviation="1.6"/></filter></defs>
+      <polygon class="r-kegel" points="61.5,33.6 9,50 6,73 80,73 84,50 63,33.6" fill="url(#rk)" filter="url(#rb)"/>
+      <path class="r-kabel" pathLength="1" d="M68.5 39.6 C 76 41.5, 86 37.5, 101 41.5"/>
+      <ellipse class="r-flaeche" cx="42" cy="57" rx="34" ry="11"/></svg>
+     <div class="r-boden"><span class="loch" style="left:20%;top:62%"></span><span class="loch" style="left:48%;top:30%"></span><span class="loch" style="left:74%;top:66%"></span><img class="r-tier" data-m-src src="../img/hoernchen.webp" alt="" width="760" height="540"></div>
+     <img class="r-proj" src="../img/projektor.webp" alt="" width="760" height="840" loading="lazy">
+     <span class="r-linse"></span>
+    </div>
+    <figcaption><b>Étape</b> <span id="raum-t">1 sur 3 · Brancher</span></figcaption>
+   </figure>
+   <div>
+    <ol class="schritte">
+     <li class="revela"><span class="n" aria-hidden="true">1</span><div><h3>Brancher</h3><p>Le câble USB se branche sur un chargeur de téléphone, une batterie externe ou l'ordinateur portable. Pas besoin de piles.</p></div></li>
+     <li class="revela"><span class="n" aria-hidden="true">2</span><div><h3>Poser</h3><p>Posez la patte sur le sol ou sur une étagère basse, la lentille tournée vers un espace dégagé.</p></div></li>
+     <li class="revela"><span class="n" aria-hidden="true">3</span><div><h3>Tamiser la lumière</h3><p data-m="schritt3">C'est dans une pièce sombre que le jeu brille le plus. Alors l'écureuil détale – et votre chat à ses trousses.</p></div></li>
+    </ol>
+    <div class="notiz revela"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="7" fill="#ffc65c"/><g stroke="#c8541c" stroke-width="2.4" stroke-linecap="round"><path d="M16 2v4M16 26v4M2 16h4M26 16h4M6 6l3 3M23 23l3 3M26 6l-3 3M9 23l-3 3"/></g></svg><span>En plein jour, l'image lumineuse est faible. <b><span translate="no">FANGIS</span> est un jeu pour le soir</b> – ou pour un jour de pluie, rideaux tirés.</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 3 · A REGRA -->
+<section class="sektion regel" id="regel" data-wander>
+ <div class="innen">
+  <div class="raster">
+   <img class="gatta revela" id="gatta" src="../img/katze-schaut.webp" alt="Un chat gris est assis, attentif, et regarde le sol" width="660" height="900" loading="lazy">
+   <div>
+    <span class="k">La règle FANGIS</span>
+    <h2 class="revela">Chaque partie se termine par une <em class="v2">prise.</em></h2>
+    <p class="revela">On peut chasser la lumière, mais pas l'attraper. Alors chez nous, <span translate="no">FANGIS</span> se joue comme ça : une dizaine de minutes de chasse à la lumière, puis vous lancez une petite souris-jouet ou donnez une friandise. Votre chat termine ainsi sur une réussite, au lieu de chercher encore longtemps la lumière.</p>
+    <div class="uhr" id="uhr" aria-hidden="true">
+     <div class="fuell" id="fuell"></div>
+     <span class="marke-z" style="left:0">Lumière allumée</span>
+     <span class="marke-z" style="left:50%">chasser, guetter, bondir</span>
+     <span class="marke-z" style="left:100%">env. 10 min</span>
+     <svg class="maus" id="maus" viewBox="0 0 64 40"><ellipse cx="30" cy="24" rx="20" ry="13" fill="#9a8a80"/><circle cx="47" cy="14" r="7" fill="#b9a89c"/><circle cx="50" cy="22" r="2" fill="#2e1d16"/><circle cx="56" cy="25" r="2.4" fill="#e78b8b"/><path d="M10 26 C -2 30, 2 38, 14 36" stroke="#9a8a80" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+    </div>
+    <span class="fang-stempel" id="stempel">Prise! Puis on éteint et on débranche.</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 4 · COMPARAÇÃO -->
+<section class="sektion papier vergleich" id="vergleich" data-wander>
+ <div class="innen">
+  <span class="k">Pointeur laser ou FANGIS</span>
+  <h2 class="revela">Pas de point rouge à <em class="ton">tenir.</em></h2>
+  <div class="duell">
+   <article class="seite laser revela" aria-labelledby="d-laser">
+    <div class="feld" aria-hidden="true">
+     <img class="f-stube" src="../img/stube-abend.webp" alt="" width="2880" height="1586" loading="lazy">
+     <span class="l-spur"></span><span class="l-punkt"></span>
+    </div>
+    <h3 id="d-laser"><span class="punkt" aria-hidden="true"></span>Pointeur laser</h3>
+    <dl>
+     <div><dt>Qui fait bouger la lumière?</dt><dd>Votre main, tout le temps</dd></div>
+     <div><dt>Où tombe la lumière?</dt><dd>Là où la main vise à ce moment</dd></div>
+     <div><dt>Que voit votre chat?</dt><dd>Un point</dd></div>
+     <div><dt>Comment se termine le jeu?</dt><dd>Le point disparaît, le chat cherche</dd></div>
+    </dl>
+   </article>
+   <article class="seite fangis revela" aria-labelledby="d-fangis">
+    <div class="feld" aria-hidden="true">
+     <img class="f-stube" src="../img/stube-abend.webp" alt="" width="2880" height="1586" loading="lazy">
+     <div class="f-licht"><img class="f-stube" src="../img/stube-abend.webp" alt="" width="2880" height="1586" loading="lazy"></div>
+     <img class="f-proj" src="../img/projektor.webp" alt="" width="760" height="840" loading="lazy"><span class="f-linse"></span>
+     <div class="f-boden"><span class="loch" style="left:18%;top:60%"></span><span class="loch" style="left:50%;top:28%"></span><span class="loch" style="left:80%;top:62%"></span><img class="f-tier" data-m-src src="../img/hoernchen.webp" alt="" width="760" height="540"></div>
+    </div>
+    <h3 id="d-fangis"><img class="mini-tier" data-m-src src="../img/hoernchen.webp" alt="" width="760" height="540"><span translate="no">FANGIS</span></h3>
+    <dl>
+     <div><dt>Qui fait bouger la lumière?</dt><dd>Elle bouge toute seule</dd></div>
+     <div><dt>Où tombe la lumière?</dt><dd>Sur le sol devant la patte</dd></div>
+     <div><dt>Que voit votre chat?</dt><dd data-m="sieht">Un écureuil entre des trous lumineux</dd></div>
+     <div><dt>Comment se termine le jeu?</dt><dd>Par une vraie prise</dd></div>
+    </dl>
+   </article>
+  </div>
+ </div>
+</section>
+
+<!-- 5 · GATO E CÃO -->
+<section class="sektion papier tiere" id="tiere" data-wander>
+ <div class="innen">
+  <span class="k">Pour chats et chiens</span>
+  <h2 class="revela">Les chats guettent. Les chiens veulent <em class="ton">courir aussi.</em></h2>
+  <div class="buehne">
+   <figure class="k1 revela" id="tier-k"><img src="../img/katze-sprung.webp" alt="Un chat tigré bondit, pattes tendues" width="870" height="600" loading="lazy"></figure>
+   <figure class="k2 revela" id="tier-h"><img src="../img/hund.webp" alt="Un beagle se baisse, le nez au sol" width="930" height="700" loading="lazy"></figure>
+  </div>
+  <div class="unten">
+   <p class="revela"><span translate="no">FANGIS</span> est fait pour les deux : le chat guette au bord et bondit au bon moment, le chien se baisse et se lance à sa poursuite. Plusieurs animaux d'un même foyer jouent souvent ensemble – il y a alors deux friandises à la fin, tout simplement.</p>
+   <div class="ehrlich revela"><b>Soyons honnêtes</b>Tous les animaux n'aiment pas les jeux de lumière. Certains bondissent tout de suite, d'autres regardent d'abord un moment. Si le vôtre n'en veut pas, renvoyez <span translate="no">FANGIS</span> dans les 14 jours.</div>
+  </div>
+ </div>
+</section>
+
+<!-- 6 · O OBJETO -->
+<section class="sektion pfote" id="pfote" data-wander>
+ <div class="innen">
+  <span class="k">Ce que vous recevez</span>
+  <h2 class="revela"><span class="z">Éteint : une patte sur l'étagère.</span> <span class="z">Allumé : un <em class="ton">terrain de jeu</em> au sol.</span></h2>
+  <p class="revela" style="margin:16px auto 0">Éteint, <span translate="no">FANGIS</span> n'a pas l'air d'un appareil technique. Allumé, la lentille à l'avant projette l'image lumineuse sur le sol.</p>
+  <button class="schalter pf-schalter revela" id="pfote-schalter" type="button" aria-pressed="false"><i></i>Allumer</button>
+  <div class="objekt">
+   <div class="produkt">
+    <img src="../img/projektor.webp" alt="Le projecteur FANGIS : patte blanche aux coussinets noirs, lentille bleue à l'avant, socle noir" width="760" height="840" loading="lazy">
+    <span class="podest" aria-hidden="true"></span>
+    <span class="p-strahl" aria-hidden="true"></span>
+    <span class="p-linse" aria-hidden="true"></span>
+    <div class="p-boden" aria-hidden="true"><span class="loch" style="left:22%;top:58%"></span><span class="loch" style="left:50%;top:30%"></span><span class="loch" style="left:78%;top:60%"></span><img class="p-tier" data-m-src src="../img/hoernchen.webp" alt="" width="760" height="540"></div>
+   </div>
+   <div class="rufe">
+    <div class="ruf r1 revela"><b>Forme de patte</b>Blanche, aux coussinets noirs<svg viewBox="0 0 120 30"><path d="M0 14 H70 L118 28"/></svg></div>
+    <div class="ruf r2 revela"><b>Lentille à l'avant</b>C'est d'ici que sort l'image lumineuse<svg viewBox="0 0 110 30"><path d="M110 14 H50 L2 4"/></svg></div>
+    <div class="ruf r3 revela"><b>Socle</b>Tient bien sur le sol ou sur une étagère<svg viewBox="0 0 120 30"><path d="M0 14 H80 L118 6"/></svg></div>
+    <div class="ruf r4 revela"><b>Alimentation USB</b>Chargeur, batterie externe ou ordinateur<svg viewBox="0 0 100 30"><path d="M100 14 H40 L2 2"/></svg></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 7 · PERGUNTAS -->
+<section class="sektion papier fragen" id="fragen">
+ <div class="innen">
+  <span class="k">Questions</span>
+  <h2 class="revela">Avant de <em class="ton">commander.</em></h2>
+  <div class="liste">
+   <details><summary>Est-ce que ça marche aussi en journée?</summary><p>C'est dans une pièce sombre ou le soir que l'image brille le plus. En plein jour, elle est faible, comme avec tout projecteur. Essayez en haut de cette page : allumez la lumière.</p></details>
+   <details><summary>La lumière est-elle dangereuse pour les yeux?</summary><p>L'image lumineuse tombe en biais sur le sol, pas dans les yeux. Mais comme pour toute lampe, votre animal ne doit pas regarder directement dans la lentille. Vous non plus.</p></details>
+   <details><summary>FANGIS peut-il fonctionner en mon absence?</summary><p>Non. <span translate="no">FANGIS</span> est un jeu à partager : vous allumez, vous regardez, puis vous éteignez. Débranchez-le quand vous quittez la pièce.</p></details>
+   <details><summary>Les figures sortent-elles du sol?</summary><p>Non. L'image lumineuse est plate, comme un petit cinéma au sol, et elle ne réagit pas au toucher. La chasse a lieu quand même – et à la fin vient la vraie prise.</p></details>
+   <details><summary>Faut-il des piles?</summary><p>Non. Le courant passe par le câble USB, par exemple depuis un chargeur de téléphone, une batterie externe ou l'ordinateur portable.</p></details>
+   <details><summary>Sur quel sol joue-t-on le mieux?</summary><p>Sur une surface dégagée et plane : parquet, carrelage, stratifié ou tapis à poils ras.</p></details>
+   <details><summary>Comment se passe l'envoi?</summary><p>La livraison est gratuite. Dès que votre colis est en route, vous recevez le numéro de suivi par e-mail.</p></details>
+   <details><summary>Et si mon animal n'aime pas?</summary><p>Vous avez 14 jours pour renvoyer <span translate="no">FANGIS</span>. Écrivez à <a href="mailto:hello@kinorastudio.ch">hello@kinorastudio.ch</a> – nous vous expliquons comment.</p></details>
+  </div>
+ </div>
+</section>
+
+<!-- 8 · FECHO -->
+<section class="fang" id="fang" data-wander>
+ <img class="stube" src="../img/stube-abend.webp" alt="" width="2880" height="1586" loading="lazy">
+ <div class="loecher" aria-hidden="true"><span class="loch" style="left:22%;top:50%"></span><span class="loch" style="left:50%;top:30%"></span><span class="loch" style="left:78%;top:55%"></span></div>
+ <div class="innen">
+  <p class="bilanz" id="bilanz"></p>
+  <h2>Ce soir, on joue à <em class="v2"><span translate="no">Fangis</span>.</em></h2>
+  <p>Livraison gratuite avec suivi · retour possible sous 14 jours · paiement sécurisé par carte</p>
+  <a class="knopf" href="#kaufen" data-compra>Commander FANGIS – <span data-preis>CHF 34.–</span></a>
+ </div>
+</section>
 </main>
+
+<footer>
+ <div class="innen">
+  <span><span translate="no">FANGIS</span> est une boutique de <span translate="no">Kinora</span>, Suisse. Illustrations : <span translate="no">Kinora</span>.</span>
+  <nav aria-label="Informations légales"><a href="../legal/impressum.html" hreflang="de">Mentions légales</a><a href="../legal/datenschutz.html" hreflang="de">Protection des données</a><a href="../legal/agb.html" hreflang="de">CGV &amp; retours</a></nav>
+ </div>
+</footer>
+
+<div class="leiste" id="leiste" aria-hidden="true"><span translate="no">FANGIS · <span data-preis>CHF 34.–</span></span><a class="knopf klein" href="#kaufen" data-compra tabindex="-1">Commander</a></div>
+<div class="hinweis" id="aviso-loja" role="alert" hidden><b>Encore un petit instant.</b><br>Notre boutique ouvre bientôt. Écrivez à <a href="mailto:hello@kinorastudio.ch">hello@kinorastudio.ch</a> – nous vous mettons une patte de côté.<br><button class="knopf klein dunkel" type="button" id="aviso-zu">Compris</button></div>
+<div class="hinweis" id="obrigado" role="status" hidden><b>Merci!</b><br>Votre commande est confirmée. Le numéro de suivi vous parviendra par e-mail. Ce soir, on joue à <span translate="no">Fangis</span>.<br><button class="knopf klein dunkel" type="button" id="danke-zu">Fermer</button></div>
+
+<div class="pfote-zeiger" id="zeiger" aria-hidden="true"><svg viewBox="0 0 64 64"><g fill="#ffc65c" stroke="#2e1d16" stroke-width="3"><ellipse cx="32" cy="42" rx="14" ry="12"/><ellipse cx="14" cy="27" rx="6" ry="7.5"/><ellipse cx="25" cy="16" rx="6" ry="8"/><ellipse cx="39" cy="16" rx="6" ry="8"/><ellipse cx="50" cy="27" rx="6" ry="7.5"/></g></svg></div>
+<img class="wander" id="wander" src="../img/hoernchen.webp" alt="" width="760" height="540" aria-hidden="true">
+
+<script type="application/json" id="kinora-teste">[
+ {"nome":"Kaufknopf ohne Stripe-Link zeigt den Hinweis","passos":[{"clicar":".kauf .knopf"},{"esperar":500},{"visivel":"#aviso-loja"}]},
+ {"nome":"Stubenlicht-Schalter wechselt","passos":[{"esperar":3200},{"clicar":"#schalter"},{"esperar":400},{"texto":["#schalter","Éteindre la lumière"]}]},
+ {"nome":"Lichttier fangen zählt","passos":[{"esperar":4200},{"clicar":"#tier"},{"esperar":600},{"muda":"#zahl"}]},
+ {"nome":"Pfote schaltet ein und aus","passos":[{"rolar":"#pfote"},{"esperar":1600},{"texto":["#pfote-schalter","Éteindre"]},{"clicar":"#pfote-schalter"},{"esperar":400},{"texto":["#pfote-schalter","Allumer"]}]},
+ {"nome":"Frage öffnet","passos":[{"rolar":"#fragen"},{"clicar":"#fragen summary"},{"esperar":300},{"visivel":"#fragen details[open] p"}]}
+]</script>
+<script>/* textos que o JS escreve (idioma desta página) */window.FANGIS_TXT={"chf": "CHF {v}.–", "eur": "{v} €", "ck": ["Pixel Meta pour mesurer nos publicités – seulement avec votre accord.", "Protection des données", "Refuser", "Accepter"], "mot": {"hoernchen": {"lead": "un écureuil de lumière file sur le sol entre des trous lumineux", "tipp": "Essayez vous-même : attrapez l'écureuil.", "schritt3": "C'est dans une pièce sombre que le jeu brille le plus. Alors l'écureuil détale – et votre chat à ses trousses.", "sieht": "Un écureuil entre des trous lumineux", "alt": "Écureuil de lumière – touchez-le pour l'attraper"}, "koi": {"lead": "des carpes koï de lumière glissent dans un étang lumineux sur le sol", "tipp": "Essayez vous-même : attrapez le poisson.", "schritt3": "C'est dans une pièce sombre que le jeu brille le plus. Alors les poissons filent – et votre chat à leurs trousses.", "sieht": "Des poissons dans un étang lumineux", "alt": "Poisson de lumière – touchez-le pour l'attraper"}}, "spruch": ["Attrapé!", "Deux! Votre minou serait fier.", "Trois – il ne manque plus que la friandise.", "Miaou! On refait une partie?"], "licht": ["Allumer la lumière", "Éteindre la lumière"], "wo": "Hum. Où est-il passé?", "plus": "+1 prise", "passo": ["Brancher", "Poser", "Tamiser la lumière"], "von": "sur", "pfote": ["Allumer", "Éteindre"], "base": "../","bilanz":function(n){return "Vous avez déjà fait "+(n===1?"une prise":n+" prises")+" aujourd'hui. Maintenant, c'est au tour de votre chat."}};</script>
+<script src="../config.js"></script>
+<script src="../js/fangis.js"></script>
+<script src="../consent.js"></script>
 </body>
 </html>
