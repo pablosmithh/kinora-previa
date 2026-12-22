@@ -6,7 +6,7 @@
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var C=window.FANGIS||{},MOTIV=C.motiv==="koi"?"koi":"hoernchen";
 var T=window.FANGIS_TXT||{},B=T.base||"";
-var LANG=(document.documentElement.lang||"de").slice(0,2).toLowerCase();if(!/^(en|de|fr|it)$/.test(LANG))LANG="de";
+var LANG=(document.documentElement.lang||"de").slice(0,2).toLowerCase();if(!/^(en|de|fr|it|pt|es)$/.test(LANG))LANG="de";
 /* seletor de idioma: guarda a escolha (a raiz em inglês só redireciona sozinha se não houver escolha) e leva a query (utm) junto */
 $$("[data-lang]").forEach(function(a){a.addEventListener("click",function(){
  try{localStorage.setItem("fangis-lang",a.dataset.lang)}catch(e){}
