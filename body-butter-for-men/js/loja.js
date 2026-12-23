@@ -8,7 +8,7 @@ function lim(v,a,b){return v<a?a:v>b?b:v}
 
 /* cabeçalho e idioma */
 var cab=$("#cabeca"),topo=$("#topo"),lin=$("#linguas");
-function rola(){cab.classList.toggle("desce",W.scrollY>(topo?topo.offsetHeight-90:4))}
+function rola(){cab.classList.toggle("desce",W.scrollY>(topo?topo.offsetHeight-W.innerHeight+24:4))}
 $$("[data-lang]").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("bbfm-lang",a.dataset.lang)}catch(e){}if(W.location.search&&!a.search)a.search=W.location.search})});
 D.addEventListener("click",function(e){if(lin&&lin.open&&!lin.contains(e.target))lin.open=false});D.addEventListener("keydown",function(e){if(e.key==="Escape"&&lin&&lin.open){lin.open=false;$("summary",lin).focus()}});
 

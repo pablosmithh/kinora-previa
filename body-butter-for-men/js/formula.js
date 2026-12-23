@@ -68,7 +68,7 @@ function liga(im){if(!monta(im)){desiste();return}sec.classList.remove("espera")
   if(W.matchMedia("(hover:hover) and (pointer:fine)").matches)sec.addEventListener("pointermove",function(e){var r=sec.getBoundingClientRect();ax=(e.clientX-r.left)/r.width*2-1;ay=(e.clientY-r.top)/r.height*2-1;pede()})}
 /* no arquivo aberto do disco, o navegador não deixa ler a foto: usa a cópia embutida */
 function busca(){var im=new Image(),f=function(){D.fonts.load("600 100px 'Caslon C'").then(function(){liga(im)},function(){liga(im)})};im.onload=f;im.onerror=desiste;sec.classList.add("espera");
-  if(W.location.protocol==="file:"){var s=D.createElement("script");s.src=(D.querySelector('script[src$="formula.js"]').getAttribute("src")).replace("formula.js","manteiga-dado.js");s.onload=function(){im.src=W.MANTEIGA};D.body.appendChild(s)}else im.src=img.currentSrc||img.src}
+  if(W.location.protocol==="file:"){var s=D.createElement("script");s.src=(D.querySelector('script[src$="formula.js"]').getAttribute("src")).replace("formula.js","manteiga-dado.js");s.onerror=desiste;s.onload=function(){im.src=W.MANTEIGA};D.body.appendChild(s)}else im.src=img.currentSrc||img.src}
 poeMarca();W.addEventListener("resize",poeMarca);if(D.fonts&&D.fonts.ready)D.fonts.ready.then(poeMarca);
 new IntersectionObserver(function(e){perto=e[0].isIntersecting},{threshold:.35}).observe(sec);
 if(!calmo.matches){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();busca()}},{rootMargin:"60% 0px"});o.observe(sec)}
