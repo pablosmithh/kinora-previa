@@ -60,9 +60,9 @@ h1,h2,h3,.frase,.dito{font-family:Italiana,"Times New Roman",serif;font-weight:4
   .tilt{position:absolute;left:50%;top:calc(505 * var(--u));transform-style:preserve-3d;transform:rotateX(calc(-11deg + var(--my,0deg))) rotateY(var(--mx,0deg))}
   .veu{position:absolute;width:calc(4600 * var(--u));height:calc(2400 * var(--u));left:calc(-2300 * var(--u));top:calc(-1200 * var(--u));transform:rotateX(11deg) translateZ(calc(-60 * var(--u)));background:rgba(246,236,219,.66)}
   .pal{position:absolute;left:0;top:0;transform-style:preserve-3d;transform:rotateX(11deg)}
-  .roda{position:absolute;transform-style:preserve-3d;transform:rotateY(12deg)}
+  .roda{position:absolute;transform-style:preserve-3d;transform:translateZ(calc(-82 * var(--u))) rotateY(12deg)}
   /* medida do desenho: 476 × 268. Montado no dobro e reduzido à metade para o navegador desenhar nítido o cartão que chega perto */
-  .p{position:absolute;width:calc(952 * var(--u));height:calc(536 * var(--u));left:calc(-476 * var(--u));top:calc(-268 * var(--u));transform-style:preserve-3d;transform:rotateY(calc(var(--i) * 360deg / 13)) translateZ(calc(1080 * var(--u))) scale(.5);cursor:pointer}
+  .p{position:absolute;width:calc(952 * var(--u));height:calc(536 * var(--u));left:calc(-476 * var(--u));top:calc(-268 * var(--u));transform-style:preserve-3d;transform:rotateY(calc(var(--i) * 360deg / 14)) translateZ(calc(1162 * var(--u))) scale(.5);cursor:pointer}
   .p img,.p .vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:calc(14 * var(--u));backface-visibility:hidden;-webkit-backface-visibility:hidden}
   .p img{box-shadow:0 calc(60 * var(--u)) calc(100 * var(--u)) rgba(70,40,15,.28)}
   .p img + img{transform:rotateY(180deg)}

@@ -8,7 +8,7 @@ const suave = x => x * x * (3 - 2 * x), faixa = (p, a, b) => suave(lim((p - a) /
 let calmo = mqCalmo.matches, parado = calmo, u = 1, vw = 0, vh = 0;
 raiz.classList.toggle('calmo', calmo);
 
-/* os 13 sites (marcas inventadas pelo estúdio) */
+/* os 14 sites (marcas inventadas pelo estúdio) */
 const S = {
   perfume: ['Nácar', 'Perfumes', 'Seis perfumes, seis mundos de cor. Quem escolhe o frasco muda a página inteira.'],
   chocolate: ['Casa Breu', 'Chocolates', 'A barra quebra no clique e dá para ouvir o estalo.'],
@@ -22,9 +22,10 @@ const S = {
   noiva: ['Véspera', 'Penteados de noiva', 'Doze penteados na mesma noiva, um ao lado do outro.'],
   barbearia: ['Bastião', 'Barbearia', 'A cadeira gira conforme a página desce e a luz da sala acende.'],
   vasos: ['Caolina', 'Cerâmica', 'O vaso se parte e volta inteiro para mostrar como é feito.'],
-  perucas: ['Mélisande', 'Perucas', 'O espelho do salão veste a peruca que você escolher.']
+  perucas: ['Mélisande', 'Perucas', 'O espelho do salão veste a peruca que você escolher.'],
+  beleza: ['Antessala', 'Casa de beleza', 'Você diz a hora de sair e o relógio responde a hora de chegar.']
 };
-const ORDEM = 'perfume chocolate dentista trancas caneta confeitaria unhas creme advogado noiva barbearia vasos perucas'.split(' ');
+const ORDEM = 'perfume chocolate dentista trancas caneta confeitaria unhas creme advogado noiva barbearia vasos beleza perucas'.split(' ');
 const poster = (n, g) => pc() ? `img/d-${n}-${g ? 1600 : 960}.webp` : `img/m-${n}.webp`, filme = n => `vid/${pc() ? 'd' : 'm'}-${n}.mp4`;
 const zap = nome => 'https://wa.me/41762443776?text=' + encodeURIComponent(nome ? `Olá, Kinora! Quero ver a demonstração do site do meu negócio: ${nome}.` : 'Olá, Kinora! Quero ver a demonstração do site do meu negócio.');
 
@@ -70,12 +71,12 @@ class Anel {
     pool.limpa(this); this.pc = pc(); this.el.textContent = ''; this.nome = document.createElement('div'); this.nome.className = 'bronze';
     if (this.pc) {
       this.el.innerHTML = '<div class="cena"><div class="tilt"><div class="veu"></div><div class="pal"></div><div class="roda"></div></div></div>'; this.tilt = $('.tilt', this.el); this.roda = $('.roda', this.el); $('.pal', this.el).append(this.nome);
-      this.roda.innerHTML = ORDEM.map((n, i) => `<div class="p" style="--i:${i};--o:${(i + 6) % 13}"><img src="${poster(n)}" alt="" decoding="async"><img src="${poster(n)}" alt="" decoding="async"></div>`).join('');
+      this.roda.innerHTML = ORDEM.map((n, i) => `<div class="p" style="--i:${i};--o:${(i + 6) % 14}"><img src="${poster(n)}" alt="" decoding="async"><img src="${poster(n)}" alt="" decoding="async"></div>`).join('');
       this.cards = $$('.p', this.roda);
     } else {
       this.nome.classList.add('no-meio'); this.el.innerHTML = ORDEM.map((n, i) => `<div class="c" style="--o:${i}"><img src="${poster(n)}" alt="" decoding="async"></div>`).join(''); this.cards = $$('.c', this.el); this.el.append(this.nome);
     }
-    this.cards.forEach((c, i) => pool.add(c, `vid/${this.pc ? 'a' : 'b'}-${ORDEM[i]}${this.pc && ORDEM[i] === 'chocolate' ? '-v3' : ''}.mp4`, () => { if (!this.vivo) return 0; const d = Math.abs(((i * 360 / 13 + this.ang()) % 360 + 540) % 360 - 180); return d < (this.pc ? 46 : 42) ? 1.6 - d / 100 : 0; }, this));
+    this.cards.forEach((c, i) => pool.add(c, `vid/${this.pc ? 'a' : 'b'}-${ORDEM[i]}${this.pc && ORDEM[i] === 'chocolate' ? '-v3' : ''}.mp4`, () => { if (!this.vivo) return 0; const d = Math.abs(((i * 360 / 14 + this.ang()) % 360 + 540) % 360 - 180); return d < (this.pc ? 46 : 42) ? 1.6 - d / 100 : 0; }, this));
     this.camadas(); this.desenha();
   }
   ang() { return (this.pc ? 12 - this.t * 9 : 14 - this.t * 10) + this.giro; }
@@ -83,11 +84,11 @@ class Anel {
   desenhaNome() { const t = this.q0; this.nome.style.setProperty('--b', `${100 - (t * 14) % 100}%`); this.nome.style.setProperty('--q', ((t * 430) + 500) % 3000 - 300); }
   desenha() {
     const a0 = this.ang();
-    if (this.pc) { this.roda.style.transform = `rotateY(${a0}deg)`; return; }
+    if (this.pc) { this.roda.style.transform = `translateZ(${-82 * u}px) rotateY(${a0}deg)`; return; }
     const H = this.el.clientHeight / u, aperto = lim((770 - H) / 110), Y0 = (384 - 22 * aperto) + (this.dy || 0), R = 322, PS = 1000, K = .56 - .05 * aperto;
     this.nome.style.top = `${(Y0 + 15) * u}px`;
     this.cards.forEach((e, i) => {
-      const g = i * 360 / 13 + a0, a = g * Math.PI / 180, z = R * Math.cos(a), x = R * Math.sin(a), s = PS / (PS - z), y = Y0 + z * K * s, d = ((g % 360) + 540) % 360 - 180, ad = Math.abs(d), ry = d > 90 ? d - 180 : d < -90 ? d + 180 : d;
+      const g = i * 360 / 14 + a0, a = g * Math.PI / 180, z = R * Math.cos(a), x = R * Math.sin(a), s = PS / (PS - z), y = Y0 + z * K * s, d = ((g % 360) + 540) % 360 - 180, ad = Math.abs(d), ry = d > 90 ? d - 180 : d < -90 ? d + 180 : d;
       e.style.transform = `translate(${x * s * u}px,${y * u}px) scale(${s / 1.5}) perspective(${1050 * u}px) rotateY(${ry * (ad > 90 ? .9 : .8)}deg)`;
       e.style.zIndex = z > 0 ? 600 + Math.round(z) + (this.frente ? 300 : 0) : 100 + Math.round(z + R); e.style.setProperty('--v', z > 0 ? 0 : Math.min(.55, .2 - z / R * .4)); e.style.visibility = ad > 76 && ad < 104 ? 'hidden' : '';
     });
@@ -212,7 +213,7 @@ $('#para').addEventListener('click', e => { parado = !parado; e.currentTarget.se
 /* ── montagem ── */
 medir(); montaAtos(); trocaAto(0);
 const A1 = new Anel($('#anel1'), 'KINORA'), A2 = new Anel($('#anel2'), 'SEU NOME');
-const F1 = new Fila($('#fa'), { pc: 'perfume dentista chocolate caneta trancas vasos'.split(' '), cel: 'noiva chocolate unhas dentista vasos perfume'.split(' ') }, -1), F2 = new Fila($('#fb'), { pc: 'creme unhas advogado confeitaria perucas noiva barbearia'.split(' '), cel: 'caneta trancas creme advogado confeitaria perucas barbearia'.split(' ') }, 1);
+const F1 = new Fila($('#fa'), { pc: 'perfume dentista chocolate caneta trancas beleza vasos'.split(' '), cel: 'noiva chocolate unhas dentista vasos beleza perfume'.split(' ') }, -1), F2 = new Fila($('#fb'), { pc: 'creme unhas advogado confeitaria perucas noiva barbearia'.split(' '), cel: 'caneta trancas creme advogado confeitaria perucas barbearia'.split(' ') }, 1);
 /* a prancha mostra a tela do aparelho de quem visita; a outra chega na entrega */
 let modoComo = '';
 function montaComo() {
