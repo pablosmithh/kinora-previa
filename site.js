@@ -27,6 +27,7 @@ const S = {
 };
 const ORDEM = 'perfume chocolate dentista trancas caneta confeitaria unhas creme advogado noiva barbearia vasos beleza perucas'.split(' ');
 const poster = (n, g) => pc() ? `img/d-${n}-${g ? 1600 : 960}.webp` : `img/m-${n}.webp`, filme = n => `vid/${pc() ? 'd' : 'm'}-${n}.mp4`;
+const VV = '?v=16';                           // muda junto com os vídeos, para ninguém ver o antigo guardado no aparelho
 const zap = nome => 'https://wa.me/41762443776?text=' + encodeURIComponent(nome ? `Olá, Kinora! Quero ver a demonstração do site do meu negócio: ${nome}.` : 'Olá, Kinora! Quero ver a demonstração do site do meu negócio.');
 
 /* ── medidas ── */
@@ -38,14 +39,16 @@ const pool = {
   add(el, src, peso, dono) { this.itens.push({ el, src, peso, dono, v: null }); },
   limpa(dono) { this.itens = this.itens.filter(i => { if (i.dono !== dono) return true; this.solta(i); return false; }); },
   solta(i) { if (!i.v) return; i.v.pause(); i.v.removeAttribute('src'); i.v.load(); i.v.remove(); i.v = null; },
-  liga(i) {
+  liga(i, toca = true) {
     const v = document.createElement('video'); v.className = 'vid'; v.muted = v.defaultMuted = v.loop = v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.tabIndex = -1; v.setAttribute('aria-hidden', 'true'); v.disablePictureInPicture = true; v.preload = 'auto';
-    v.addEventListener('playing', () => v.classList.add('vivo'), { once: true }); v.src = i.src; i.el.append(v); i.v = v; const p = v.play(); if (p) p.catch(() => {});
+    v.addEventListener(toca ? 'playing' : 'loadeddata', () => v.classList.add('vivo'), { once: true }); v.src = i.src + VV; i.el.append(v); i.v = v; if (toca) { const p = v.play(); if (p) p.catch(() => {}); }
   },
   roda() {
     const teto = this.preso || calmo ? 0 : pc() ? 10 : 6;
-    const l = this.itens.map(i => [i, i.peso()]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, teto).map(x => x[0]);
-    for (const i of this.itens) if (i.v && !l.includes(i)) this.solta(i);
+    const ps = this.itens.map(i => [i, i.peso()]), l = ps.filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, teto).map(x => x[0]);
+    const prontos = teto ? ps.filter(x => x[1] < 0).sort((a, b) => a[1] - b[1]).slice(0, pc() ? 5 : 1).map(x => x[0]) : [];   // carregados e parados no começo, esperando a vez
+    for (const i of this.itens) if (i.v && !l.includes(i)) { if (!prontos.includes(i)) this.solta(i); else if (!i.v.paused) { i.v.pause(); i.v.currentTime = 0; } }
+    for (const i of prontos) if (!i.v) this.liga(i, false);
     for (const i of l) if (!i.v) this.liga(i); else if (i.v.paused && !parado) i.v.play().catch(() => {});
     if (parado) for (const i of l) i.v && i.v.pause();
   }
@@ -135,16 +138,16 @@ const ATOS = [
   ['confeitaria', 'As velas', 'apagam.', '#511f0f', 'o-confeitaria', 'Na Alfenim, a festa começa na página: é quem visita que sopra.'],
   ['advogado', 'A balança', 'nivela.', '#13233c', 'o-advogado', 'Na Fiel & Prumo, ela começa torta. Quem chegou com um problema entende sem ler.']
 ];
-let ato = -1;
+let ato = -1, atoAntes = -1, atoHora = 0;
 function montaAtos() {
-  $('#quadro').innerHTML = ATOS.map((a, i) => `<figure style="--cor:${a[3]};--f:${i ? .5 : .92}"><div><img src="img/${a[4]}.webp" alt="" loading="lazy" decoding="async"></div></figure>`).join('');
+  $('#quadro').innerHTML = ATOS.map((a, i) => `<figure style="--cor:${a[3]};--f:${i ? .5 : .92}"><div><img src="img/${a[4]}.webp${VV}" alt="" loading="lazy" decoding="async"></div></figure>`).join('');
   $('#frases').innerHTML = ATOS.map(a => `<h3 class="frase"><span class="l l1"><span>${a[1]} </span></span><span class="l l2"><span>${a[2]}</span></span></h3>`).join('');
   $('#sobres').innerHTML = ATOS.map(a => `<div class="sobre"><p>${esc(a[5])}</p><button class="linha-a" type="button" data-ver="${a[0]}">Ver o site da ${esc(S[a[0]][0])}</button></div>`).join('');
-  $('#minis').innerHTML = ATOS.map((a, i) => `<li><button type="button" data-ato="${i}" aria-label="${S[a[0]][1]}: ${a[1].toLowerCase()} ${a[2]}"><img src="img/${a[4]}.webp" alt="" loading="lazy" decoding="async"></button></li>`).join('');
-  $$('#quadro figure>div').forEach((d, i) => pool.add(d, `vid/${ATOS[i][4]}.mp4`, () => i === ato && aVista(d) ? 1.9 : 0, 'atos'));
+  $('#minis').innerHTML = ATOS.map((a, i) => `<li><button type="button" data-ato="${i}" aria-label="${S[a[0]][1]}: ${a[1].toLowerCase()} ${a[2]}"><img src="img/${a[4]}.webp${VV}" alt="" loading="lazy" decoding="async"></button></li>`).join('');
+  $$('#quadro figure>div').forEach((d, i) => pool.add(d, `vid/${ATOS[i][4]}${pc() ? '' : '-cel'}.mp4`, () => { const o = aVista($('#oficio'), vh * .8); if (!o) return 0; return aVista(d) && (i === ato || i === atoAntes && performance.now() - atoHora < 1100) ? 1.9 : -(9 - Math.abs(i - ato) + (i > ato ? .5 : 0)); }, 'atos'));
 }
 function trocaAto(n) {
-  if (n === ato) return; ato = n; $('#oficio').style.backgroundColor = ATOS[n][3];
+  if (n === ato) return; atoAntes = ato; atoHora = performance.now(); ato = n; pool.roda(); $('#oficio').style.backgroundColor = ATOS[n][3];
   $$('#quadro figure').forEach((f, i) => f.classList.toggle('aberto', i <= n)); $$('.frase').forEach((f, i) => { f.classList.toggle('agora', i === n); f.classList.toggle('foi', i < n); f.setAttribute('aria-hidden', i !== n); });
   $$('.sobre').forEach((s, i) => s.classList.toggle('agora', i === n)); $$('#minis button').forEach((b, i) => b.setAttribute('aria-current', i === n));
 }
@@ -184,7 +187,7 @@ function matriz(w, h, q) {                      // retângulo w×h → quatro ca
 }
 function montaFones() {
   const m = pc() ? 'pc' : 'cel', f = $('#foto'), w = f.offsetWidth, h = f.offsetHeight, src = `img/fones-${m}.webp`; if (f.dataset.modo !== m) {
-    f.dataset.modo = m; $('#fones').src = src; pool.limpa('fones'); $$('.tl').forEach(t => { t.style.backgroundImage = `url(img/m-${t.dataset.tl}.webp)`; pool.add(t, `vid/${t.dataset.tl === 'noiva' ? 'b' : 'm'}-${t.dataset.tl}.mp4`, () => aVista(t) ? 1.85 : 0, 'fones'); });
+    f.dataset.modo = m; $('#fones').src = src; pool.limpa('fones'); $$('.tl').forEach(t => { t.style.backgroundImage = `url(img/m-${t.dataset.tl}.webp)`; pool.add(t, `vid/m-${t.dataset.tl}.mp4`, () => aVista(t) ? 1.85 : 0, 'fones'); });
   }
   $$('.tl').forEach((t, i) => { t.style.transform = matriz(300, 600, TELAS[m][i].map(p => [p[0] * w, p[1] * h])); t.style.borderRadius = '38px'; });
 }
@@ -199,7 +202,7 @@ const como = { vivo: false, duplo: false };
 
 /* ── janelas ── */
 let aberto = null, aba = 'pc';
-function mostra() { const m = $('#mostra'), v = document.createElement('video'); $$('video', m).forEach(x => { x.pause(); x.removeAttribute('src'); x.load(); }); v.src = aba === 'pc' ? `vid/${aberto}-1080.mp4` : `vid/m-${aberto}.mp4`; v.poster = aba === 'pc' ? `img/d-${aberto}-1600.webp` : `img/m-${aberto}.webp`; v.controls = true; v.muted = v.playsInline = v.loop = v.autoplay = true; v.setAttribute('playsinline', ''); if (aba === 'cel') v.style.height = '100%'; m.replaceChildren(v); v.play().catch(() => {}); $$('[data-aba]').forEach(b => b.setAttribute('aria-pressed', b.dataset.aba === aba)); }
+function mostra() { const m = $('#mostra'), v = document.createElement('video'); $$('video', m).forEach(x => { x.pause(); x.removeAttribute('src'); x.load(); }); v.src = aba === 'pc' ? `vid/${aberto}-1080.mp4` : `vid/m-${aberto}.mp4${VV}`; v.poster = aba === 'pc' ? `img/d-${aberto}-1600.webp` : `img/m-${aberto}.webp`; v.controls = true; v.muted = v.playsInline = v.loop = v.autoplay = true; v.setAttribute('playsinline', ''); if (aba === 'cel') v.style.height = '100%'; m.replaceChildren(v); v.play().catch(() => {}); $$('[data-aba]').forEach(b => b.setAttribute('aria-pressed', b.dataset.aba === aba)); }
 function abreSite(n) { aberto = n; aba = pc() ? 'pc' : 'cel'; $('#v-nome').textContent = S[n][0]; $('#v-ramo').textContent = S[n][1] + ' · marca inventada pelo estúdio'; $('#v-frase').textContent = S[n][2]; pool.preso = true; pool.roda(); $('#ver').showModal(); mostra(); }
 $('#ver').addEventListener('close', () => { $$('#mostra video').forEach(v => { v.pause(); v.removeAttribute('src'); v.load(); v.remove(); }); pool.preso = false; });
 document.addEventListener('click', e => {
