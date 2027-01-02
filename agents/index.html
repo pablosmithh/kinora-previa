@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KINORA AI Agents · Eight AI agents that answer your customers</title>
+<meta name="description" content="Customers write after you close. Eight AI agents answer questions, book, quote, sell and help with faults, in five languages. Nothing binding leaves without your OK.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="KINORA AI Agents"><meta property="og:title" content="KINORA AI Agents · Eight AI agents that answer your customers"><meta property="og:description" content="Customers write after you close. Eight AI agents answer questions, book, quote, sell and help with faults, in five languages. Nothing binding leaves without your OK."><meta property="og:url" content="https://kinorastudio.ch/agents/"><meta property="og:image" content="https://kinorastudio.ch/agents/capa.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#cbc6be">
+<link rel="alternate" hreflang="en" href="https://kinorastudio.ch/agents/?lang=en"><link rel="alternate" hreflang="de-CH" href="https://kinorastudio.ch/agents/?lang=de"><link rel="alternate" hreflang="fr" href="https://kinorastudio.ch/agents/?lang=fr"><link rel="alternate" hreflang="it" href="https://kinorastudio.ch/agents/?lang=it"><link rel="alternate" hreflang="pt-BR" href="https://kinorastudio.ch/agents/?lang=pt"><link rel="alternate" hreflang="x-default" href="https://kinorastudio.ch/agents/?lang=en">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="casa.css?v=b815cf50">
+<link rel="stylesheet" href="pagina.css?v=91ef74ea">
+</head>
+<body>
+<a class="pula" href="#dor" data-t="pula">Skip to content</a>
+<header class="topo" id="cabeca">
+  <a class="marca" href="#topo" translate="no"><svg viewBox="0 0 30 22" aria-hidden="true"><g fill="currentColor"><path d="M0 0h5v9H0zM8.300 0h5v9h-5zM16.600 0h5v9h-5zM25 0h5v9h-5zM0 13h5v9H0zM8.300 13h5v9h-5zM25 13h5v9h-5z"/></g><path d="M16.600 13h5v9h-5z" fill="#e9a23b"/></svg>KINORA AI Agents</a>
+  <nav aria-label="KINORA AI Agents"><a href="#agentes" data-t="n_oito">The eight agents</a><a href="#ok" data-t="n_ok">Your OK</a><a href="#plataforma" data-t="n_plat">Platform</a><a href="#duvidas" data-t="n_duv">Questions</a></nav>
+  <label><span class="so-leitor" data-t="idioma">Language</span><select class="lingua" id="lingua" translate="no"><option value="en">EN</option><option value="de">DE</option><option value="fr">FR</option><option value="it">IT</option><option value="pt">PT</option></select></label>
+  <a class="bot fio peq" href="app.html" data-t="abrir">Open the platform</a>
+</header>
+
+<main>
+<section class="fachada" id="topo">
+  <div class="palco" id="palco">
+    <div class="cena" id="cena">
+      <h1 class="so-leitor" translate="no">KINORA AI Agents</h1><p class="so-leitor" id="cena-alt">Stone façade with the name KINORA AI Agents in bronze and eight tall windows, one for each agent</p>
+      <picture><source media="(max-aspect-ratio:1/1)" srcset="arte/alta-sombra-v2.webp"><img src="arte/fachada-sombra-v2.webp" alt="" fetchpriority="high"></picture>
+      <picture><source media="(max-aspect-ratio:1/1)" srcset="arte/alta-sol-v2.webp"><img class="c-sol" src="arte/fachada-sol-v2.webp" alt="" fetchpriority="high"></picture>
+      <picture><source media="(max-aspect-ratio:1/1)" srcset="arte/alta-apagada-v2.webp"><img class="c-apagada" src="arte/fachada-apagada-v2.webp" alt=""></picture>
+      <div class="cheia" id="luzes" aria-hidden="true"></div>
+      <picture><source media="(max-aspect-ratio:1/1)" srcset="arte/alta-noite.webp"><img class="c-noite" src="arte/fachada-noite.webp" alt=""></picture>
+      <ol class="janelas cheia" id="janelas"></ol>
+      <div class="faixa">
+        <div class="b1 vale"><p class="gr" data-t="promessa">Your customers write after you close. Eight AI agents answer them.</p><div class="acoes"><a class="bot cheio" href="https://wa.me/41762443776" target="_blank" rel="noopener"><span class="so-gr" data-t="whats">Write to us on WhatsApp</span><span class="so-peq" translate="no">WhatsApp</span></a><a class="bot fio" href="app.html" data-t="abrir">Open the platform</a></div></div>
+        <div class="b2" id="b-noite"><span class="hora" id="hora-n">17:58</span><div><p class="gr" data-t="noite_t">You've closed. They're still writing.</p><p class="p-noite" data-t="noite_p">Nobody answers tonight. By tomorrow they've asked someone else.</p><p class="momento" id="m-noite"></p></div></div>
+        <div class="b2" id="b-luz"><span class="hora" id="hora-l">18:12</span><div><p class="gr" data-t="luz_t">Eight agents stay.</p><p class="p-luz" data-t="luz_p">Each one answers with your prices, your calendar and your rules. In the morning you say yes or no.</p><p class="momento" id="m-luz"></p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dor" id="dor">
+  <div class="dor-p" id="dor-p">
+    <figure class="mesa" aria-hidden="true"><div class="mesa-i">
+      <img src="arte/mesa-noite.webp" width="1920" height="2400" alt="" loading="lazy">
+      <img class="m-manha" src="arte/mesa-manha.webp" width="1920" height="2400" alt="" loading="lazy">
+      <div class="visor"><p class="v-hora"><span id="v-dia"></span><b id="v-hora"></b></p><ol id="avisos"></ol></div>
+    </div></figure>
+    <div class="dor-t">
+      <h2><span class="t-a" data-t="dor_t">You know these days.</span><span class="t-b" data-t="dor_t2">The same days, with eight agents.</span></h2>
+      <ol class="pares">
+        <li><p class="antes" data-t="d1a">Someone writes while you're with a customer.</p><p class="depois"><i class="jan-i acesa" aria-hidden="true"></i><span data-t="d1d">An agent answers. You stay with your customer.</span></p></li>
+        <li><p class="antes" data-t="d2a">Three people ask the same question before lunch.</p><p class="depois"><i class="jan-i acesa" aria-hidden="true"></i><span data-t="d2d">It's answered from your own notes, in the customer's language.</span></p></li>
+        <li><p class="antes" data-t="d5a">A promise was made that nobody checked with you.</p><p class="depois"><i class="jan-i acesa" aria-hidden="true"></i><span data-t="d5d">Whatever binds your company waits for your OK.</span></p></li>
+        <li><p class="antes" data-t="d4a">Someone asked on Friday night and bought elsewhere.</p><p class="depois"><i class="jan-i acesa" aria-hidden="true"></i><span data-t="d4d">The answer went out on Friday night.</span></p></li>
+        <li><p class="antes" data-t="d3a">The quote you meant to write on Sunday.</p><p class="depois"><i class="jan-i acesa" aria-hidden="true"></i><span data-t="d3d">It's ready on Monday, added up from your price list.</span></p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="parede" id="parede-s">
+  <div class="cab surge"><h2 data-t="parede_t">Eight companies, one evening, nobody waiting.</h2><p data-aviso data-t="parede_p">A simulation with invented companies. The replies are real: the agents write them in your browser while you watch.</p></div>
+  <div class="parede-g" id="parede"></div>
+  <div class="parede-pe"><button type="button" class="bot fio peq" id="pausa" aria-pressed="false">Pause</button></div>
+</section>
+
+<section class="agentes" id="agentes">
+  <div class="cab surge"><h2 data-t="ag_t">One example for each agent.</h2><p data-t="ag_p">Eight invented companies, eight everyday problems. Write to any of them yourself and the agent answers.</p></div>
+  <div id="lista-ag"></div>
+</section>
+
+<section class="ok" id="ok">
+  <img class="tampo" src="arte/tampo.webp" width="2880" height="1800" alt="" loading="lazy">
+  <div class="cab surge"><h2 data-t="ok_t">Nothing binding leaves without your OK.</h2><p data-t="ok_p">Bookings, quotes and orders wait here. Meanwhile the customer knows it isn't fixed yet. Once you trust one kind of request, you can let that kind through on its own.</p></div>
+  <div class="mesa-ok" id="mesa-ok"></div>
+  <div class="ok-fim" id="ok-fim" aria-live="polite"></div>
+</section>
+
+<section class="sabe" id="sabe">
+  <div class="cab surge"><h2 data-t="sabe_t">When they don't know, they ask you. Once.</h2><p data-t="sabe_p">An agent never fills a gap with a guess. The question lands on your list, you answer it in your own words, and the customer hears back straight away. The next one doesn't have to wait.</p></div>
+  <div class="licao" id="licao"></div>
+</section>
+
+<section class="plataforma escuro" id="plataforma">
+  <div class="cab surge"><h2 data-t="plat_t">Everything they do, on one screen.</h2><div><p data-t="plat_p">This is the working platform, loaded with an invented bike shop. Take over a chat, approve a quote, change a price, and see what the agents say next.</p><a class="bot cheio" href="app.html" data-t="abrir">Open the platform</a></div></div>
+  <div class="telas" role="tablist" aria-label="KINORA AI Agents" id="abas"></div>
+  <figure class="tela" id="tela-f" hidden><iframe id="tela" title="KINORA AI Agents" loading="lazy" tabindex="-1" inert></iframe><a href="app.html" id="tela-a"><span class="bot cheio" data-t="abrir">Open the platform</span></a></figure>
+</section>
+
+<section class="rece" id="recebe">
+  <div class="surge"><h2 class="h3" style="margin-top:0" data-t="rece_t">What you get</h2></div>
+  <ol><li><h3 data-t="re1">Agents that know your company</h3><p data-t="re1p">We enter your hours, prices and rules, and test every agent together with you.</p></li><li><h3 data-t="re2">A place on your website</h3><p data-t="re2p">A chat button, or a link for your profile and your e-mails. Your own software connects through an interface.</p></li><li><h3 data-t="re3">A platform for your team</h3><p data-t="re3p">Conversations, calendar, quotes, orders and tickets in one place, in five languages.</p></li><li><h3 data-t="re4">A fixed monthly price</h3><p data-t="re4p">One set-up fee, one monthly amount, AI costs included. You get the quote after the demo.</p></li></ol>
+  <figure class="sala" id="foto-sala"><img src="arte/sala.webp" width="2880" height="1500" alt="" loading="lazy"></figure>
+  <h2 class="h3" data-t="com_t">How we start</h2>
+  <ol><li class="passo"><h3 data-t="com1">You tell us what customers keep asking</h3><p data-t="com1p">A chat on WhatsApp is enough to start.</p></li><li class="passo"><h3 data-t="com2">We write down your hours, prices and rules</h3><p data-t="com2p">The agents only use what's on that list. You can change it any day.</p></li><li class="passo"><h3 data-t="com3">You try to trip them up</h3><p data-t="com3p">Write like your most difficult customer. We fix what you don't like.</p></li><li class="passo"><h3 data-t="com4">They go on your website</h3><p data-t="com4p">One line of code, or a link you can share.</p></li></ol>
+</section>
+
+<section class="duvidas" id="duvidas">
+  <h2 data-t="duv_t">What owners ask first</h2>
+  <div><details open><summary data-t="q1">Does the customer know it's an AI?</summary><p data-t="r1">Yes. The first message says so, in every language, and you can't switch that off. Whoever asks for a person gets one: the AI goes quiet and your team is called.</p></details><details><summary data-t="q2">Can it quote a wrong price?</summary><p data-t="r2">It can only read prices from your list; there is no way to type one into a chat. If your list is out of date, so is the answer, which is why every price sits on one page that you can change in seconds.</p></details><details><summary data-t="q3">Where do they answer?</summary><p data-t="r3">On your website, through a link you share, and in your own software through an interface. WhatsApp, e-mail and phone need an account in your company's name. We plan that with you; it isn't part of this demo.</p></details><details><summary data-t="q4">What happens to the conversations?</summary><p data-t="r4">You choose how long they're kept; 90 days is the starting point. After that the chat is deleted and the name comes off the record. You can export or delete everything yourself. Where the data is hosted and who processes it goes into a written agreement before launch.</p></details><details><summary data-t="q5">What does it cost?</summary><p data-t="r5">After the demo you get a quote: one set-up fee and a fixed monthly amount, with the AI costs included. It depends on how many agents you want and what they need to connect to.</p></details></div>
+</section>
+
+<section class="fecho escuro" id="contato">
+  <figure id="foto-fecho"><img src="arte/perto-1.webp" width="2880" height="1414" alt="" loading="lazy"></figure>
+  <div class="contato">
+    <div><h2 data-t="fecho">Tonight someone will write to you.</h2><p data-t="con_p">Pick the agents you'd like to see. Your message opens in WhatsApp, and you send it yourself.</p><p class="fone"><a href="https://wa.me/41762443776" target="_blank" rel="noopener" translate="no">+41 76 244 37 76</a></p></div>
+    <form id="pedido" novalidate>
+      <h3 data-t="con_t">What do your customers keep asking?</h3>
+      <label class="campo"><span data-t="f_nome">Your name</span><input name="nome" autocomplete="name" maxlength="80" required></label>
+      <label class="campo"><span data-t="f_empresa">Company</span><input name="empresa" autocomplete="organization" maxlength="80"></label>
+      <fieldset><legend data-t="f_agentes">Agents</legend><div id="fichas"></div></fieldset>
+      <label class="campo largo"><span data-t="f_msg">What they keep asking</span><textarea name="msg" maxlength="600" required></textarea></label>
+      <p class="erro" id="pedido-erro" role="alert" hidden data-t="f_falta">Please write your name and one question.</p>
+      <button class="bot cheio" data-t="f_abre">Open my message in WhatsApp</button>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="pe"><span class="marca" translate="no">KINORA AI Agents</span><p><a href="https://kinorastudio.ch/" translate="no">kinorastudio.ch</a> &nbsp; <a href="mailto:hello@kinorastudio.ch" translate="no">hello@kinorastudio.ch</a></p><p data-t="pe_nav">What you type in these examples stays in your browser.</p></footer>
+
+<script src="nucleo/entende.js?v=28e1987f"></script>
+<script src="nucleo/falas.js?v=fc82615b"></script>
+<script src="nucleo/agentes.js?v=91da58b2"></script>
+<script src="nucleo/armazem.js?v=6d7bfd78"></script>
+<script src="nucleo/ferramentas.js?v=d293cb53"></script>
+<script src="nucleo/cerebro-local.js?v=11e0cc06"></script>
+<script src="nucleo/conversa.js?v=2342d771"></script>
+<script src="nucleo/exemplo.js?v=50b74264"></script>
+<script src="nucleo/api.js?v=8ce9350a"></script>
+<script src="textos.js?v=93032bd8"></script>
+<script src="textos-pagina.js?v=af824141"></script>
+<script src="ia.js?v=3a7e9e99"></script>
+<script src="ui.js?v=c7c50375"></script>
+<script src="casos.js?v=e791c16f"></script>
+<script src="fachada.js?v=a0fedc06"></script>
+<script src="pagina.js?v=c0423e0d"></script>
+</body>
+</html>
